@@ -1317,11 +1317,13 @@ if (typeof module!=='undefined') module.exports = Sim;
 const $=id=>document.getElementById(id);
 // Paste your Firebase web-app settings here after creating a Firebase project.
 const FIREBASE_CONFIG = {
- apiKey: "PASTE_API_KEY_HERE",
- authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
- databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.europe-west1.firebasedatabase.app",
- projectId: "YOUR_PROJECT_ID",
- appId: "PASTE_APP_ID_HERE"
+ apiKey: "AIzaSyDnBtDE-IJWkp32ERWqSJC1sTMjmGVPIYA",
+ authDomain: "turnfight-dojo.firebaseapp.com",
+ databaseURL: "https://turnfight-dojo-default-rtdb.europe-west1.firebasedatabase.app",
+ projectId: "turnfight-dojo",
+ storageBucket: "turnfight-dojo.firebasestorage.app",
+ messagingSenderId: "100423427488",
+ appId: "1:100423427488:web:58d4fd21a4f82ebe67f0c5"
 };
 const net={app:null,auth:null,db:null,uid:null,ref:null,code:null,slot:null,active:false,submitted:false,turn:null,round:0,room:null,roomHandler:null,turnHandler:null,matchHandler:null,connRef:null,connHandler:null,playingTurn:null,restoring:false};
 const onlineReady=()=>FIREBASE_CONFIG.apiKey!=="PASTE_API_KEY_HERE"&&FIREBASE_CONFIG.projectId!=="YOUR_PROJECT_ID"&&(FIREBASE_CONFIG.databaseURL.includes(".firebaseio.com")||FIREBASE_CONFIG.databaseURL.includes(".firebasedatabase.app"));
