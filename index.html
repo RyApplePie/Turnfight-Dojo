@@ -1358,9 +1358,13 @@ function attachRoom(code,slot){
   netStatus(room.status==='playing'?'Connected. '+(otherName||'Opponent')+' is in the match.':(slot===0?'Room created. Share the code and wait for your opponent.': 'Joined successfully. Waiting for the host to start.'));
   $('startOnline').hidden=slot!==0||room.status!=='waiting'||!room.players||!room.players[1];
   if(room.config){$('onlineArena').value=room.config.arena||'dojo';$('onlineStyle').value=room.config.style||'kick'}
+  // The room listener receives the complete room object, including the match
+  // snapshot. Use it as a second path to enter the fight if the child listener
+  // is delayed or its initial event was missed during connection recovery.
+  if(room.status==='playing'&&room.match)syncOnlineMatch(room.match);
  };
  net.ref.on('value',net.roomHandler);
- net.matchHandler=snap=>{const match=snap.val();if(!match||!match.snapshot||!net.active)return;
+ const syncOnlineMatch=match=>{if(!match||!match.snapshot||!net.active)return;
   if(phase!=='play'&&phase!=='replay'&&(net.turn===null||match.round>net.round||(match.round===net.round&&match.turn>net.turn))){
    net.restoring=true;net.round=match.round;net.turn=match.turn;G=match.snapshot;history=match.history||[];orders=[null,null];net.submitted=false;net.playingTurn=null;
    $('arena').value=G.arena;$('foe').value='human';beginPlanning(net.slot);
@@ -1369,6 +1373,7 @@ function attachRoom(code,slot){
    net.ref.child('turns').once('value').then(net.turnHandler).catch(netError);
   }
  };
+ net.matchHandler=snap=>syncOnlineMatch(snap.val());
  net.ref.child('match').on('value',net.matchHandler);
  net.turnHandler=snap=>{if(!net.active||net.turn===null||phase==='play'||phase==='replay')return;
   const data=snap.child(net.round+'/'+net.turn).val()||{};
