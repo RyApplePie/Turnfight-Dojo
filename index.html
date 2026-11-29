@@ -504,8 +504,13 @@ function throwOpponent(g,i,d,power){
   hurt(g,1-i,Math.round(7*power),'throw',v.p[1]);
 }
 
-function gripsBy(g,i){ return g.grips.filter(k=>k.by===i); }
-function gripOf(g,i,limb){ return g.grips.find(k=>k.by===i && k.limb===limb); }
+function gripsBy(g,i){
+  return (g.grips||[]).filter(k=>k.by===i);
+}
+
+function gripOf(g,i,limb){
+  return (g.grips||[]).find(k=>k.by===i && k.limb===limb);
+}
 
 // Can this limb get to a point this turn, counting the automatic step in?
 function inReach(g, i, limb, point){
@@ -1366,7 +1371,34 @@ function attachRoom(code,slot){
  net.ref.on('value',net.roomHandler);
  const syncOnlineMatch=match=>{if(!match||!match.snapshot||!net.active)return;
   if(phase!=='play'&&phase!=='replay'&&(net.turn===null||match.round>net.round||(match.round===net.round&&match.turn>net.turn))){
-   net.restoring=true;net.round=match.round;net.turn=match.turn;G=match.snapshot;history=match.history||[];orders=[null,null];net.submitted=false;net.playingTurn=null;
+   net.restoring=true;
+net.round=match.round;
+net.turn=match.turn;
+
+// Restore the incoming game state safely
+G=match.snapshot;
+
+// Ensure required game-state arrays exist
+G.grips=Array.isArray(G.grips)?G.grips:[];
+G.events=Array.isArray(G.events)?G.events:[];
+G.fighters=Array.isArray(G.fighters)?G.fighters:[];
+
+// Restore fighter arrays
+for(const f of G.fighters){
+  f.p=Array.isArray(f.p)?f.p:[];
+  f.v=Array.isArray(f.v)?f.v:[];
+  f.weak=Array.isArray(f.weak)?f.weak:new Array(15).fill(0);
+  f.lean=Array.isArray(f.lean)?f.lean:[0,0];
+  f.leanGoal=Array.isArray(f.leanGoal)?f.leanGoal:[0,0];
+  f.snap=Array.isArray(f.snap)?f.snap:[0,0];
+  f.snapGoal=Array.isArray(f.snapGoal)?f.snapGoal:[0,0];
+  f.slide=Array.isArray(f.slide)?f.slide:[0,0];
+}
+
+history=match.history||[];
+orders=[null,null];
+net.submitted=false;
+net.playingTurn=null;
    $('arena').value=G.arena;$('foe').value='human';beginPlanning(net.slot);
    if(match.finished){phase='over';message=match.message||'Match finished';refresh()}
    show(null);netStatus('Match synchronised. '+(net.slot===0?'You are AKA.':'You are AO.'));net.restoring=false;
