@@ -34,6 +34,11 @@ body.alleyHub #app #watchbar{visibility:hidden}
 #wardrobe{background:linear-gradient(90deg,#080c14f5,rgba(8,12,20,.55) 32%,transparent 65%);align-items:flex-start;justify-content:center;overflow:auto}
 .wardrobePanel{width:min(310px,90%);display:grid;gap:12px;padding:18px;background:#101824db;border-left:3px solid #d9ac59}.wardColors{display:grid;gap:5px}.wardColors label{font-size:12px}.wardColors input[type=color]{width:42px;min-height:26px}.wardColors button{min-height:26px;font-size:10px;padding:3px 6px}.wardActions{display:flex;gap:6px}.wardActions button{flex:1}.wardrobePanel{gap:7px;max-height:100%;overflow:auto;box-sizing:border-box}.wardrobePanel h1{font-size:38px;margin:0}.wardrobePanel label{display:flex;justify-content:space-between;align-items:center;gap:12px}.wardrobePanel select,.wardrobePanel input{width:145px;min-height:32px;background:#222c3b;color:#eee;border:1px solid #677384}.wardrobePanel input[type=color]{padding:2px}.wardrobePanel button{min-height:35px}
 @media(max-width:700px){#wardrobe{justify-content:flex-end;background:linear-gradient(0deg,#080c14f5,transparent 90%)}.wardrobePanel{width:100%;gap:5px;padding:8px}.wardrobePanel h1{font-size:24px}.wardrobePanel p{display:none}}
+
+body.busLobby #online{background:linear-gradient(90deg,#080c14f2,rgba(8,12,20,.78) 30%,transparent 64%)}
+body.busLobby #online>div{max-width:330px;overflow-y:auto;max-height:95vh}
+#lobbyPlayers{font-weight:700;color:#e9d6a7;line-height:1.6} #lobbyTaunts{display:flex;gap:6px} #lobbyTaunts button{flex:1;font-size:13px} #online .online-settings{grid-template-columns:1fr} #busLabels{position:fixed;inset:0;pointer-events:none;z-index:4} #busLabels span{position:absolute;transform:translate(-50%,-100%);padding:4px 9px;background:#101b29cc;border-bottom:2px solid #d9ac59;color:#fff;font-weight:800;white-space:nowrap;text-shadow:0 1px 3px #000}
+@media(max-width:700px){body.busLobby #online{background:linear-gradient(0deg,#080c14f5,transparent 95%);padding-top:45vh}body.busLobby #online>div{max-width:none;max-height:53vh}}
 </style></head><body>
 <title>Turnfight Dojo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -330,7 +335,7 @@ h1,h2,h3{margin:0}
  <div id="watchbar"><output id="wstatus"></output><button class="arc" id="hold">Hold</button><button class="arc" id="pace">Speed 1×</button></div>
 </div>
 
-<div id="hubLabels" hidden></div><section class="screen" id="title" aria-label="Main menu">
+<div id="hubLabels" hidden></div><div id="busLabels" hidden><span></span><span></span></div><section class="screen" id="title" aria-label="Main menu">
  <div><h1>Turnfight <span>Dojo</span></h1><p>Plan your move. Watch it land.</p></div>
  <nav class="stack">
   <button class="arc" data-foe="cpu">Vs computer</button>
@@ -349,20 +354,22 @@ h1,h2,h3{margin:0}
 <label>Hands <select id="wardHands"><option value="none">None</option><option value="wraps">Wraps</option><option value="gloves">Gloves</option><option value="fingerless">Fingerless gloves</option></select></label>
 <div class="wardColors" id="wardColors"></div><label>Taunt 1 <select id="wardTaunt1"></select></label><label>Taunt 2 <select id="wardTaunt2"></select></label><small>Taunts use a full turn while standing.</small><div class="wardActions"><button id="wardRandom">Randomise</button><button id="wardTurn">Rotate preview</button></div><label>Local player 2 <select id="wardP2"><option value="default">Default</option><option value="0">Outfit 1</option><option value="1">Outfit 2</option><option value="2">Outfit 3</option><option value="3">Outfit 4</option></select></label><label>Outfit slot <select id="wardSlot"><option value="0">Outfit 1</option><option value="1">Outfit 2</option><option value="2">Outfit 3</option><option value="3">Outfit 4</option></select></label><div class="wardActions"><button id="wardStore">Save slot</button><button id="wardLoad">Load slot</button></div><small id="wardStatus" aria-live="polite"></small><button id="wardReset">Reset to default</button><button class="arc" id="wardBack">Back</button></div></section>
 <section class="screen" id="online" hidden aria-label="Online multiplayer"><div class="stack center">
- <h1>Online <span class="gold">multiplayer</span></h1>
- <p>Play Turnfight Dojo with someone on another device.</p>
+ <h1 id="onlineHeading">Online <span class="gold">multiplayer</span></h1>
+ <p id="onlineIntro">Play Turnfight Dojo with someone on another device.</p><div id="onlineEntry" style="width:100%">
  <label class="online-label" for="onlineName">Your display name</label>
  <input id="onlineName" maxlength="18" value="Player" autocomplete="nickname">
  <div class="online-grid">
   <button class="arc primary" id="createRoom">Create room</button>
   <div class="online-join"><input id="roomCode" maxlength="6" placeholder="ROOM CODE" autocomplete="off" aria-label="Room code"><button class="arc" id="joinRoom">Join room</button></div>
  </div>
+ </div>
+ <p id="onlineStatus" role="status">Choose Create room or enter a room code.</p>
  <div id="roomPanel" hidden>
   <div class="room-code-wrap"><small>ROOM CODE</small><strong id="roomCodeDisplay">------</strong><button id="copyRoomCode">Copy code</button></div>
-  <p id="onlineStatus" role="status">Connecting…</p>
+  
   <div class="online-settings" id="hostSettings">
-   <label>Arena <select id="onlineArena"><option value="dojo">Dojo</option><option value="ring">Ring</option><option value="roof">Rooftop</option><option value="alley">Alley</option></select></label>
-   <label>Fighting styles <select id="onlineStyle"><option value="kick">Kickboxing vs Kickboxing</option><option value="box">Boxing vs Boxing</option><option value="wres">Wrestling vs Wrestling</option></select></label>
+   <label id="lobbyArenaLabel">Arena <select id="onlineArena"><option value="dojo">Dojo</option><option value="ring">Ring</option><option value="roof">Rooftop</option><option value="alley">Alley</option></select></label>
+   <label>Your fighting style <select id="onlineStyle"><option value="kick">Kickboxing</option><option value="box">Boxing</option><option value="wres">Wrestling</option></select></label><div id="lobbyPlayers"></div><div id="lobbyTaunts"><button id="lobbyTaunt0"></button><button id="lobbyTaunt1"></button></div>
   </div>
   <button class="arc primary" id="startOnline" hidden>Start fight</button>
  </div>
@@ -1303,17 +1310,36 @@ function pose(g, i, t){
     }
   }
   if(run.taunt&&canTaunt(g,i)){
-    const w=Math.sin(Math.PI*t)**0.65, wave=Math.sin(t*Math.PI*8), beat=Math.sin(t*Math.PI*6);
-    for(const n of ['lh','rh']){const L=LIMBS[n], side=L.side;let target;
+    // Fast anticipation, expressive middle, then a controlled return to guard.
+    const ease=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
+    const w=ease(t/.14)*ease((1-t)/.23);
+    const pulse=Math.sin(t*Math.PI*2), wave=Math.sin(t*Math.PI*6);
+    let sway=0, lift=0, forward=0, twist=0, spread=0;
+    switch(run.taunt){
+      case 'beckon': sway=.09; forward=.12*wave; twist=.22; lift=.025; break;
+      case 'flex': lift=.065+.045*pulse; forward=-.10; spread=.05; twist=.09*pulse; break;
+      case 'salute': lift=.055; forward=-.08; twist=-.13; sway=.06; break;
+      case 'shrug': lift=.08+.04*wave; forward=-.06; spread=.06; sway=.08*pulse; break;
+      case 'victory': lift=.06+.055*wave; forward=-.09; spread=.04; sway=.07*pulse; break;
+      case 'chest': forward=.10*wave; twist=.20*wave; lift=.035*wave; spread=.025; break;
+    }
+    // Move the torso and shoulders, with the feet kept planted.
+    for(const j of [0,1,2,3,6,9,12]){
+      const k=j===0?1:j===1||j===3||j===6?.85:.25;
+      const side=j===3?-1:j===6?1:0;
+      T[j]=add(T[j],add(mul(r,w*(sway*k+side*spread)),add(mul(fw,w*(forward*k+side*twist*.5)),[0,w*lift*k,0])));
+      power[j]=Math.max(power[j],.42*w);
+    }
+    for(const n of ['lh','rh']){const L=LIMBS[n], side=L.side;let target, pole=add(mul(r,side),[0,-.35,0]);
       switch(run.taunt){
-      case 'beckon': target=n==='rh'?[.28,1.40+.08*wave,.46+.11*wave]:[-.27,1.05,.12];break;
-      case 'flex':target=[side*.43,1.73,.03];break;
-      case 'salute':target=n==='rh'?[.15,1.72,.16]:[-.27,1.02,.02];break;
-      case 'shrug':target=[side*.48,1.26,.22];break;
-      case 'victory':target=[side*.32,2.02,.10];break;
-      case 'chest':target=[side*.10,1.40,.22+.14*Math.max(0,side*beat)];break;
+      case 'beckon': target=n==='rh'?[.29+.10*wave,1.42+.17*wave,.40+.19*wave]:[-.33,1.02,.08];break;
+      case 'flex':target=[side*(.41+.09*pulse),1.72+.13*wave,-.04];pole=add(mul(r,side),[0,.25,0]);break;
+      case 'salute': {const snap=ease((t-.10)/.13)*ease((.79-t)/.14);target=n==='rh'?[.18+.30*(1-snap),1.69-.49*(1-snap),.13+.14*(1-snap)]:[-.28,1.02,.02];pole=add(mul(r,side),[0,.05,0]);break;}
+      case 'shrug':target=[side*(.52+.07*wave),1.30+.18*wave,.24];break;
+      case 'victory':target=[side*(.29+.11*pulse),1.92+.15*Math.max(0,side*wave),.08];break;
+      case 'chest':{const hit=(1+side*wave)/2;target=[side*(.12+.21*(1-hit)),1.39+.08*(1-hit),.19+.30*(1-hit)];break;}
       }
-      if(target){const end=lerp(T[L.end],toWorld(f,target),w);const a=ik(T[L.root],end,L.a,L.b,add(mul(r,side),[0,-.4,0]));T[L.mid]=a.mid;T[L.end]=a.end;}
+      if(target){const end=lerp(T[L.end],toWorld(f,target),w);const a=ik(T[L.root],end,L.a,L.b,pole);T[L.mid]=a.mid;T[L.end]=a.end;power[L.mid]=Math.max(power[L.mid],.85*w);power[L.end]=Math.max(power[L.end],.95*w);}
     }
   }
   return {T, power};
@@ -2178,19 +2204,32 @@ async function initFirebase(){
  net.uid=net.auth.currentUser.uid;
 }
 function detachRoom(){
- if(net.ref){if(net.roomHandler)net.ref.off('value',net.roomHandler);if(net.turnHandler)net.ref.child('turns').off('value',net.turnHandler);if(net.matchHandler)net.ref.child('match').off('value',net.matchHandler)}
+ if(net.ref){if(net.slot!==null)net.ref.child('players/'+net.slot).onDisconnect().cancel().catch(()=>{});if(net.roomHandler)net.ref.off('value',net.roomHandler);if(net.turnHandler)net.ref.child('turns').off('value',net.turnHandler);if(net.matchHandler)net.ref.child('match').off('value',net.matchHandler)}
  if(net.connRef&&net.connHandler)net.connRef.off('value',net.connHandler);net.connRef=net.connHandler=null;
  net.ref=null;net.roomHandler=net.turnHandler=net.matchHandler=null;net.active=false;net.submitted=false;net.turn=null;net.round=0;net.playingTurn=null;net.slot=null;net.code=null;net.room=null;
 }
+const validStyle=v=>['kick','box','wres'].includes(v)?v:'kick';
+const validArena=v=>['dojo','ring','roof','alley'].includes(v)?v:'dojo';
+const paired=()=>!!(net.room?.players?.[0]&&net.room?.players?.[1]);
+const busOn=()=>screen==='online'&&net.active&&net.room?.status==='waiting'&&paired();
+function onlineNames(){for(let i=0;i<2;i++)NAME[i]=net.active?String(net.room?.players?.[i]?.name|| (i?'Guest':'Host')).slice(0,18):['AKA','AO'][i];}
 function showOnlineRoom(){
  $('roomPanel').hidden=false;$('roomCodeDisplay').textContent=net.code;
  $('startOnline').hidden=net.slot!==0||!net.room||!net.room.players||!net.room.players[1];
- $('hostSettings').hidden=net.slot!==0;
+ const lobby=net.room?.status==='waiting'&&paired();
+ $('hostSettings').hidden=!lobby; $('lobbyArenaLabel').hidden=net.slot!==0; $('onlineEntry').hidden=net.active;
+ $('onlineHeading').textContent=lobby?'Night bus • Lobby':'Online multiplayer'; $('onlineIntro').textContent=lobby?'Choose your style. Your next fight awaits.':'Share your room code or join a friend.';
+ $('leaveOnline').textContent=lobby?'Leave lobby':'Back to title';
+ const me=net.room?.players?.[net.slot], other=net.room?.players?.[1-net.slot];
+ $('onlineArena').value=validArena(net.room?.config?.arena); $('onlineStyle').value=validStyle(me?.style||net.room?.config?.style);
+ $('lobbyPlayers').textContent=other?`${other.name||'Opponent'} • ${Sim.STYLES[validStyle(other.style)].name}${other.connected===false?' (disconnected)':''}`:'';
+ const o=cleanOutfit(me?.outfit||outfit);[o.taunt1,o.taunt2].forEach((k,i)=>{$('lobbyTaunt'+i).textContent=TAUNTS[k];$('lobbyTaunt'+i).disabled=!lobby;});
+ document.body.classList.toggle('busLobby',busOn());
 }
 function restoreFirebaseArrays(value){
  if(Array.isArray(value))return value.map(restoreFirebaseArrays);
  if(!value||typeof value!=='object')return value;
- const keys=Object.keys(value), numeric=keys.length>0&&keys.every(k=>/^(0|[1-9]\\d*)$/.test(k));
+ const keys=Object.keys(value), numeric=keys.length>0&&keys.every(k=>/^(0|[1-9]\d*)$/.test(k));
  const contiguous=numeric&&keys.map(Number).sort((a,b)=>a-b).every((n,i)=>n===i);
  if(contiguous)return keys.map(k=>restoreFirebaseArrays(value[k]));
  const out={};for(const k of keys)out[k]=restoreFirebaseArrays(value[k]);return out;
@@ -2210,38 +2249,34 @@ function normalizeGameSnapshot(snapshot){
 function attachRoom(code,slot){
  detachRoom();net.code=code;net.slot=slot;net.active=true;net.ref=net.db.ref('rooms/'+code);localStorage.setItem('tfdojoOnlineRoom',code);
  const syncOnlineMatch=match=>{
-  if(!match||!match.snapshot||!net.active)return;
-  if(phase!=='play'&&phase!=='replay'&&phase!=='think'&&(net.turn===null||match.round>net.round||(match.round===net.round&&match.turn>net.turn))){
-   try{
-    net.restoring=true;net.round=match.round;net.turn=match.turn;
-    G=normalizeGameSnapshot(match.snapshot);history=restoreFirebaseArrays(match.history||[]);
-    if(!Array.isArray(history))history=[];
-    orders=[null,null];net.submitted=false;net.playingTurn=null;
-    $('arena').value=G.arena||'dojo';$('foe').value='human';
-    beginPlanning(net.slot);
-    if(match.finished){phase='over';message=match.message||'Match finished';refresh()}
-    show(null);netStatus('Match synchronised. '+(net.slot===0?'You are AKA.':'You are AO.'));
-    net.ref.child('turns').once('value').then(net.turnHandler).catch(netError);
-   }catch(e){netError(e)}
-   finally{net.restoring=false}
-  }
+  if(!match?.snapshot||!net.active||net.room?.status!=='playing')return;
+  const fresh=match.round!==net.round||net.turn===null;
+  if(!fresh&&(['play','replay','think'].includes(phase)||match.turn<net.turn))return;
+  if(!fresh&&match.turn===net.turn&&(!match.finished||phase==='over'))return;
+  try{
+   net.restoring=true;
+   if(fresh){gen++;thinking=null;live=null;settle=false;acc=0;resetFx();clearBlood();clearWounds();cam.touched=false;cam.yaw=0;cam.pitch=.2;for(const el of document.querySelectorAll('.pop'))el.remove();}
+   net.round=match.round;net.turn=match.turn;G=normalizeGameSnapshot(match.snapshot);history=restoreFirebaseArrays(match.history||[]);if(!Array.isArray(history))history=[];
+   orders=[null,null];net.submitted=false;net.playingTurn=null;
+   $('arena').value=G.arena||'dojo';$('foe').value='human';$('style').value='both';G.fighters.forEach((f,i)=>$('fs'+i).value=f.style);
+   onlineNames();beginPlanning(net.slot);
+   if(match.finished){phase='over';message=match.message||'Match finished';refresh()}
+   show(null);net.ref.child('turns').once('value').then(snap=>{if(net.turnHandler)net.turnHandler(snap)}).catch(netError);
+  }catch(e){netError(e)}finally{net.restoring=false}
  };
  net.roomHandler=snap=>{
-  const room=snap.val();if(!room){netStatus('This room no longer exists.');return}net.room=room;
-  showOnlineRoom();
-  if(room.status==='closed'){netStatus('The host closed this room.');return}
-  const other=room.players&&room.players[1-slot];
-  const otherName=other&&other.name?other.name:'Waiting for another player…';
-  netStatus(room.status==='playing'?'Connected. '+otherName+' is in the match.':(slot===0?'Room created. Share the code and wait for your opponent.':'Joined successfully. Waiting for the host to start.'));
-  $('startOnline').hidden=slot!==0||room.status!=='waiting'||!room.players||!room.players[1];
-  if(room.config){$('onlineArena').value=room.config.arena||'dojo';$('onlineStyle').value=room.config.style||'kick'}
-  if(room.status==='playing'&&room.match)syncOnlineMatch(room.match);
+  const room=snap.val();if(!room||room.status==='closed'){detachRoom();localStorage.removeItem('tfdojoOnlineRoom');onlineNames();show('online');$('roomPanel').hidden=true;$('onlineEntry').hidden=false;$('onlineEntry').hidden=false;netStatus('Room closed.');return;}
+  const prior=net.room?.status;net.room=room;onlineNames();
+  if(room.status==='waiting'){
+   if(prior==='playing'||screen!=='online'){gen++;thinking=null;live=null;settle=false;net.turn=null;net.submitted=false;net.playingTurn=null;phase='plan';resetFx();show('online');}
+   netStatus(paired()?'Both players are in the lobby.':`Room created. Share ${net.code} with your opponent.`);
+  }
+  showOnlineRoom();$('startOnline').hidden=net.slot!==0||room.status!=='waiting'||!paired()||room.players[1].connected===false;
+  if(room.status==='playing'&&room.match){syncOnlineMatch(room.match);if(net.slot===0&&room.match.finished&&room.rematchRequests?.[room.match.round])startOnlineMatch(true);}
  };
  net.ref.on('value',net.roomHandler);
- net.matchHandler=snap=>syncOnlineMatch(snap.val());
- net.ref.child('match').on('value',net.matchHandler);
  net.turnHandler=snap=>{
-  if(!net.active||net.turn===null||phase==='play'||phase==='replay'||phase==='think')return;
+  if(!net.active||net.room?.status!=='playing'||net.turn===null||phase==='play'||phase==='replay'||phase==='think')return;
   const data=snap.child(net.round+'/'+net.turn).val()||{};
   if(data[String(net.slot)]&&(!data['0']||!data['1'])){net.submitted=true;phase='waiting';refresh();netStatus('Your move is saved. Waiting for your opponent…')}
   if(data['0']&&data['1']&&net.playingTurn!==net.round+':'+net.turn){
@@ -2255,7 +2290,7 @@ function attachRoom(code,slot){
   const playerRef=net.ref&&net.ref.child('players/'+slot);
   if(snap.val()&&playerRef){
    playerRef.onDisconnect().update({connected:false,lastSeen:firebase.database.ServerValue.TIMESTAMP});
-   playerRef.update({connected:true,name:cleanName(),outfit:cleanOutfit(outfit)}).catch(netError);
+   playerRef.update({connected:true}).catch(netError);
   }else if(!snap.val())netStatus('Connection interrupted. Reconnecting automatically…');
  };
  net.connRef.on('value',net.connHandler);
@@ -2265,7 +2300,7 @@ async function createOnlineRoom(){
  try{
   netStatus('Connecting to Firebase…');await initFirebase();
   const code=roomCode(),ref=net.db.ref('rooms/'+code);
-  await ref.set({hostUid:net.uid,status:'waiting',createdAt:firebase.database.ServerValue.TIMESTAMP,players:{0:{uid:net.uid,name:cleanName(),outfit:cleanOutfit(outfit),connected:true}},config:{arena:$('onlineArena').value,style:$('onlineStyle').value}});
+  await ref.set({hostUid:net.uid,status:'waiting',createdAt:firebase.database.ServerValue.TIMESTAMP,players:{0:{uid:net.uid,name:cleanName(),outfit:cleanOutfit(outfit),style:validStyle($('onlineStyle').value),connected:true}},config:{arena:$('onlineArena').value,style:'kick'}});
   attachRoom(code,0);
  }catch(e){netError(e)}
 }
@@ -2275,11 +2310,11 @@ async function joinOnlineRoom(){
   if(code.length!==6){netStatus('Enter the six-character room code.');return}
   netStatus('Joining room…');await initFirebase();
   const ref=net.db.ref('rooms/'+code),snap=await ref.once('value'),room=snap.val();
-  if(!room){netStatus('Room not found. Check the code and try again.');return}
+  if(!room||room.status==='closed'){netStatus('Room not found or closed. Check the code and try again.');return}
   const existing=room.players||{};
   const slot=existing[0]&&existing[0].uid===net.uid?0:existing[1]&&existing[1].uid===net.uid?1:1;
   if(slot===1){
-   const result=await ref.child('players/1').transaction(current=>current===null?{uid:net.uid,name:cleanName(),outfit:cleanOutfit(outfit),connected:true}:current&&current.uid===net.uid?{...current,name:cleanName(),outfit:cleanOutfit(outfit),connected:true}:undefined);
+   const result=await ref.child('players/1').transaction(current=>current===null?{uid:net.uid,name:cleanName(),outfit:cleanOutfit(outfit),style:'kick',connected:true}:current&&current.uid===net.uid?{...current,name:cleanName(),outfit:cleanOutfit(outfit),connected:true}:undefined);
    if(!result.committed){netStatus('That room already has two players.');return}
   }else await ref.child('players/0').update({connected:true,name:cleanName(),outfit:cleanOutfit(outfit)});
   attachRoom(code,slot);
@@ -2290,7 +2325,7 @@ async function resumeOnlineRoom(){
  try{
   await initFirebase();const ref=net.db.ref('rooms/'+code),snap=await ref.once('value'),room=snap.val();if(!room)return;
   const slot=room.players&&room.players[0]&&room.players[0].uid===net.uid?0:room.players&&room.players[1]&&room.players[1].uid===net.uid?1:null;
-  if(slot===null)return;attachRoom(code,slot);show('online');
+  if(slot===null||room.status==='closed')return;$('onlineName').value=room.players[slot].name||'Player';show('online');attachRoom(code,slot);
  }catch(e){console.warn('Automatic room recovery:',e)}
 }
 async function submitOnlineOrder(order){
@@ -2302,17 +2337,32 @@ async function submitOnlineOrder(order){
 function saveOnlineSnapshot(finished=false){
  if(!net.active||net.slot!==0||!net.ref)return;
  const match={round:net.round,turn:net.turn,snapshot:clone(G),history:clone(history),finished:!!finished,message:message||''};
- net.ref.child('match').set(match).catch(netError);
+ net.ref.child('match').transaction(old=>old&&old.round===match.round&&old.turn<=match.turn&&!old.finished?match:undefined).catch(netError);
 }
-async function startOnlineMatch(){
- if(!net.active||net.slot!==0)return;
+async function startOnlineMatch(rematch=false){
+ if(!net.active||!net.ref||(!rematch&&net.slot!==0)||net.starting)return;
+ net.starting=true;const ref=net.ref,slot=net.slot,round=net.round;
  try{
-  const config={arena:$('onlineArena').value,style:$('onlineStyle').value};
-  $('arena').value=config.arena;$('fs0').value=$('fs1').value=config.style;$('style').value='both';$('foe').value='human';
-  newFight();const players=(await net.ref.child('players').once('value')).val()||{};G.fighters.forEach((f,i)=>f.outfit=cleanOutfit(players[i]?.outfit));net.round=(net.round||0)+1;net.turn=0;net.submitted=false;net.playingTurn=null;
-  await net.ref.update({status:'playing',config,match:{round:net.round,turn:0,snapshot:clone(G),history:[],finished:false}});
-  beginPlanning(0);show(null);netStatus('Fight started. You are AKA.');
- }catch(e){netError(e)}
+  await ref.transaction(room=>{
+   if(!room||!room.players?.[0]||!room.players?.[1]||room.players[0].connected===false||room.players[1].connected===false)return;
+   if(rematch){if(room.status!=='playing'||room.match?.round!==round||!room.match?.finished)return;}
+   else if(slot!==0||!['waiting','playing'].includes(room.status)||(room.status==='playing'&&room.match?.round!==round))return;
+   const arena=validArena(room.config?.arena), styles=[0,1].map(i=>validStyle(room.players[i].style||room.config?.style));
+   const game=Sim.newGame(arena,styles);game.fighters.forEach((f,i)=>f.outfit=cleanOutfit(room.players[i].outfit));
+   const next=Math.max(room.roundCounter||0,room.match?.round||0,round||0)+1;
+   room.roundCounter=next;room.status='playing';room.match={round:next,turn:0,snapshot:game,history:[],finished:false};return room;
+  });
+ }catch(e){netError(e)}finally{net.starting=false}
+}
+async function returnOnlineLobby(){
+ if(!net.active||net.slot!==0||!net.ref)return;
+ try{await net.ref.transaction(room=>{if(!room||room.status!=='playing')return;room.status='waiting';room.roundCounter=Math.max(room.roundCounter||0,room.match?.round||0);delete room.match;delete room.turns;return room;});}catch(e){netError(e)}
+}
+async function requestRematch(){
+ if(!net.active||!net.ref)return;
+ // The guest can finish playback a little before the host publishes the result.
+ const ref=net.ref,round=net.round;
+ try{const snap=await ref.child('match').once('value');if(snap.val()?.round!==round)return;if(snap.val()?.finished)await startOnlineMatch(true);else{await ref.child('rematchRequests/'+round+'/'+net.slot).set(true);$('rmsg').textContent='Rematch requested…';}}catch(e){netError(e)}
 }
 
 const cv=$('c'), gl=cv.getContext('webgl',{antialias:true});
@@ -2484,7 +2534,7 @@ function watchButtons(){
 }
 
 function lockIn(){
- if(G.over){if(net.active){if(net.slot===0)startOnlineMatch();return}newFight();return}
+ if(G.over){if(net.active){requestRematch();return}newFight();return}
  if(phase!=='plan')return;
  if(net.active){submitOnlineOrder(clone(mine()));return}
  if(watching())return;
@@ -2499,7 +2549,7 @@ function play(o){
  history.push(clone(o));phase='play';ghost=null;message='';Sim.startTurn(G,o);seen=0;acc=0;resetTurnFx();refresh()}
 function afterTurn(){
  if(phase==='replay'){ replayI++; if(replayI<history.length){Sim.startTurn(G,history[replayI]);seen=0;resetTurnFx();return} G=live.G; const back=live; live=null; restoreBlood(back.blood); restoreWounds(back.wounds);
-   if(!G.over){beginPlanning(back.planner);orders[back.planner]=back.orders;refresh();return} }
+   if(net.active){if(G.over){phase='over';refresh();return}beginPlanning(back.planner);if(back.orders)orders[back.planner]=back.orders;if(net.submitted)phase='waiting';refresh();if(net.ref)net.ref.child('turns').once('value').then(snap=>net.turnHandler?.(snap)).catch(netError);return}if(!G.over){beginPlanning(back.planner);orders[back.planner]=back.orders;refresh();return} }
  noteTries();
  if(G.over){phase='over';const fell=G.fighters.map(f=>f.fell); message=fell[0]&&fell[1]?'Both went over: a draw':fell.some(x=>x)&&G.over.winner>=0?NAME[G.over.winner]+' wins: '+NAME[1-G.over.winner]+' fell':G.over.winner<0?(G.fighters.some(f=>f.ko)?'Double knockout':'Draw'):NAME[G.over.winner]+(G.fighters.some(f=>f.ko)?' wins by knockout':' wins');if(net.active&&net.slot===0)saveOnlineSnapshot(true);refresh();return}
  if(net.active){net.turn++;net.submitted=false;net.playingTurn=null;if(net.slot===0)saveOnlineSnapshot(false);beginPlanning(net.slot);return}
@@ -2507,7 +2557,7 @@ function afterTurn(){
 }
 function startReplay(){
  if(practice()||!history.length||phase==='play'||phase==='replay'||phase==='think')return;
- live={G,planner,orders:phase==='plan'?mine():null,blood:saveBlood(),wounds:saveWounds()}; clearBlood(); clearWounds(); G=Sim.newGame(G.arena,G.fighters.map(f=>f.style)); G.fighters.forEach((f,i)=>{f.outfit=cleanOutfit(live.G.fighters[i]?.outfit);}); replayI=0; phase='replay'; ghost=null; seen=0; resetFx(); Sim.startTurn(G,history[0]); refresh();
+ live={G,planner,phase,orders:phase==='plan'?mine():null,blood:saveBlood(),wounds:saveWounds()}; clearBlood(); clearWounds(); G=Sim.newGame(G.arena,G.fighters.map(f=>f.style)); G.fighters.forEach((f,i)=>{f.outfit=cleanOutfit(live.G.fighters[i]?.outfit);}); replayI=0; phase='replay'; ghost=null; seen=0; resetFx(); Sim.startTurn(G,history[0]); refresh();
 }
 
 /* ---------- planning ---------- */
@@ -2749,12 +2799,12 @@ function refresh(){
  buttons($('feet'),Object.entries(Sim.FOOTWORK).map(([v,l])=>[v,l,planning&&o.foot===v,!feetOk]),setFoot);
  drawStick();
  specialRows();
- $('go').textContent=G.over?'New fight':!planning?(phase==='replay'?'Replaying…':phase==='think'?'Thinking…':'Fighting…'):alt()||cpu()?'Fight':planner===0?'Lock in AKA':'Lock in AO';
+ $('go').textContent=G.over?'New fight':!planning?(phase==='replay'?'Replaying…':phase==='think'?'Thinking…':'Fighting…'):alt()||cpu()?'Fight':'Lock in '+NAME[planner];
  $('go').disabled=!planning&&!G.over; $('go').classList.toggle('long',$('go').textContent.length>6);
  $('trainbtn').hidden=!practice(); $('replay').hidden=practice();
  $('replay').disabled=practice()||!history.length||phase==='play'||phase==='replay'||phase==='think';
- $('n1').textContent=practice()?'DUMMY':cpu()?'AO (CPU)':'AO';
- $('n0').textContent=watching()?'AKA (CPU)':'AKA';
+ $('n1').textContent=net.active?NAME[1]:practice()?'DUMMY':cpu()?'AO (CPU)':'AO';
+ $('n0').textContent=net.active?NAME[0]:watching()?'AKA (CPU)':'AKA';
  G.fighters.forEach((f,i)=>$('y'+i).textContent=Sim.STYLES[f.style].name+(watching()||cpu()&&!practice()&&i===1?' · '+AI.LEVELS[level(i)]:''));
  $('app').classList.toggle('watching',watching());
  watchButtons();
@@ -3773,7 +3823,7 @@ function stepFall(dt){
   if(audio){noise(audio.currentTime,.5,500,.8,1,90);noise(audio.currentTime+.04,.35,1600,1,.5,300)}
   const at=add(f.centre,fallState(f).offset);
   splats.push(makeSplat(at[0],at[2]));
-  $('ko').hidden=false; const el=$('brk'); el.innerHTML=`OVER THE EDGE<small>${NAME[f.i]} fell</small>`; el.hidden=false;
+  $('ko').hidden=false; const el=$('brk'); el.textContent='OVER THE EDGE';const tag=document.createElement('small');tag.textContent=NAME[f.i]+' fell';el.append(tag); el.hidden=false;
  }
  if(f.t>=FALL_LEN)endFall();
 }
@@ -3971,7 +4021,7 @@ function hubDecor(){
  if(view.eye[2]<2.4){capsule([-.85,2.85,2.14],[-.85,2.40,2.14],.025,[.43,.46,.49],1,false);capsule([-.85,.92,2.14],[-.85,2.23,2.14],.23,[.35,.12,.15],1,false);for(const y of [1.05,2.12])box([-.85,y,2.14],.46,.055,.46,[.10,.12,.16]);
  box([.85,.48,2.05],.48,.08,.48,[.32,.25,.19]);box([.85,.88,2.27],.48,.52,.07,[.32,.25,.19]);for(const x of [.65,1.05])for(const zz of [1.85,2.25])box([x,.24,zz],.045,.48,.045,[.25,.29,.32]);}
  // Wall-mounted payphone and connected-room indicator.
- if(screen!=='wardrobe' && view.eye[0]>-2.4){const x=-2.43;box([x,1.65,0],.19,1.05,.72,[.12,.22,.29]);box([x+.12,1.65,0],.07,.87,.55,[.36,.40,.43]);box([x+.17,1.88,.08],.025,.20,.28,[.05,.12,.16],1,.7);capsule([x+.20,1.48,-.19],[x+.20,1.92,-.19],.065,[.06,.08,.10],1,false);for(let a=0;a<3;a++)for(let b=0;b<4;b++)box([x+.17,1.43+b*.065,.02+a*.07],.025,.04,.045,[.08,.10,.13]);const ready=net.active&&net.room?.players?.[0]?.connected!==false&&!!net.room?.players?.[1]&&net.room.players[1].connected!==false;ball([x+.18,2.08,.20],.055,ready?[.15,1,.35]:[.20,.25,.24],1,ready?1:0);}
+ if(screen!=='wardrobe' && view.eye[0]>-2.4){const x=-2.43;box([x,1.65,0],.19,1.05,.72,[.12,.22,.29]);box([x+.12,1.65,0],.07,.87,.55,[.36,.40,.43]);box([x+.17,1.88,.08],.025,.20,.28,[.05,.12,.16],1,.7);capsule([x+.20,1.48,-.19],[x+.20,1.92,-.19],.065,[.06,.08,.10],1,false);for(let a=0;a<3;a++)for(let b=0;b<4;b++)box([x+.17,1.43+b*.065,.02+a*.07],.025,.04,.045,[.08,.10,.13]);const ready=net.active&&!!net.room&&net.room.status!=='closed';ball([x+.18,2.08,.20],.055,ready?[.15,1,.35]:[.20,.25,.24],1,ready?1:0);}
 }
 // Menu visuals are isolated from match/replay state, including GPU stain buffers.
 function hubImpact(e){
@@ -3982,7 +4032,32 @@ function hubImpact(e){
  burst(e.at,e.dir||[0,-1,0],e.dmg,e.kind==='block');
  if(e.kind==='floor'||e.kind==='throw')dust(e.at,14);
 }
+const bus={game:null,keys:['',''],acc:0,seen:['',''],pending:[null,null]};
+function busRender(dt){
+ const players=net.room.players, signature=net.code+':'+[0,1].map(i=>validStyle(players[i]?.style)).join(':');
+ if(!bus.game||bus.signature!==signature){bus.signature=signature;bus.game=Sim.newGame('alley',[0,1].map(i=>validStyle(players[i]?.style)));bus.game.props=[];bus.game.menuDemo=true;bus.game.practice={freeStamina:true};bus.acc=0;bus.pending=[null,null];bus.game.fighters.forEach((f,i)=>{f.x=i? .92:-.92;f.z=0;f.fx=i?-.18:.18;f.fz= Math.sqrt(1-f.fx*f.fx);f.p=Sim.STYLES[f.style].stand.map(l=>Sim.toWorld(f,l));});}
+ const old=G,oldH=headHurt;G=bus.game;headHurt=[0,0];
+ try{
+ G.fighters.forEach((f,i)=>{const p=players[i];f.outfit=cleanOutfit(p?.outfit);const ev=p?.lobbyTaunt;if(ev?.id&&bus.seen[i]!==ev.id){bus.seen[i]=ev.id;if([f.outfit.taunt1,f.outfit.taunt2].includes(ev.key)&&Date.now()-(ev.at||0)<10000)bus.pending[i]=ev.key;}});
+ bus.acc+=dt/Sim.DT;while(bus.acc>=1){bus.acc--;if(!G.run){const orders=G.fighters.map((f,i)=>{const o=Sim.defaultOrders();if(bus.pending[i])o.taunt=bus.pending[i];bus.pending[i]=null;return o});Sim.startTurn(G,orders);}if(!Sim.tick(G)){G.run=null;G.after=false;G.over=null;}G.events=[];}
+ const mobile=W/H<1.05;const eye=mobile?[0,1.85,5.5]:[-2.5,1.9,5.5],target=mobile?[0,1.1,0]:[-1.65,1.1,0];setCamera(eye,target);stepWeather(dt,1);
+ gl.clearColor(...sky(),1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(true);
+ box([0,-.12,0],22,.22,14,[.13,.16,.20]);box([0,-.05,2.1],22,.18,3.1,[.075,.09,.12]);box([0,.015,1.0],22,.13,.12,[.43,.43,.40]);
+ for(let x=-10;x<=10;x+=2)box([x,.05,3],.8,.012,.055,[.64,.56,.34]);
+ for(let x=-9;x<=9;x+=3){box([x,2,-4.1],2.85,4,1.7,[.10,.14,.20]);for(let y=1;y<4;y+=1)box([x+.35,y,-3.22],.45,.5,.02,[.31,.29,.23],1,.65);}
+ // Street shelter: steel frame, roof, glass, bench and timetable.
+ for(const x of [-2.35,2.35])for(const z of [-1.35,.75])box([x,1.25,z],.10,2.5,.10,[.31,.38,.43]);
+ box([0,2.51,-.3],4.95,.16,2.35,[.19,.26,.31]);box([0,2.37,.87],4.9,.13,.08,[.56,.65,.64],1,.8);box([0,1.38,-1.4],4.6,1.9,.07,[.15,.23,.29]);
+ for(const x of [-1.45,0,1.45])box([x,1.56,-1.34],1.34,1.43,.025,[.26,.36,.41],1,.4);
+ box([0,.52,-.98],3.7,.12,.48,[.31,.27,.21]);for(const x of [-1.5,1.5])box([x,.26,-.98],.12,.5,.31,[.24,.30,.34]);
+ box([2.25,1.65,-1.22],.52,.78,.10,[.08,.12,.16]);box([2.25,1.65,-1.15],.44,.68,.03,[.75,.78,.68],1,.7);for(let y=1.42;y<1.9;y+=.09)box([2.25,y,-1.13],.32,.023,.015,[.15,.25,.33]);
+ box([3.15,1.45,-.15],.08,2.9,.08,[.36,.42,.47]);box([3.15,2.75,-.15],.48,.48,.09,[.16,.42,.62],1,.8);box([3.15,2.75,-.09],.30,.20,.02,[.85,.9,.93],1,1);
+ G.fighters.forEach((f,i)=>fighter(f.p,i,1,null));drawWeather();
+ const labels=$('busLabels');labels.hidden=false;G.fighters.forEach((f,i)=>{const [x,y,d]=project(add(f.p[0],[0,.30,0]));const el=labels.children[i];el.textContent=String(players[i]?.name||'Player').slice(0,18);el.style.left=x+'px';el.style.top=y+'px';el.style.display=d>0?'block':'none';});
+ }finally{G=old;headHurt=oldH;}
+}
 function hubRender(dt){
+ if(busOn()){ $('hubLabels').hidden=true;busRender(dt);return; }$('busLabels').hidden=true;
  if(!hub.game)hubNew();
  if(!hub.visuals)hub.visuals={fx:{parts:[],trails:{},ropes:[],jolts:[],shake:0,punch:0},pools:makeBloodPools().map(s=>({...s,cap:6000})),drops:[],wounds:[[],[]],headHurt:[0,0]};
  const old=G, saved={fx,pools,drops,wounds,headHurt}, v=hub.visuals;
@@ -4117,14 +4192,15 @@ function sound(){try{
 const paused=()=>screen!==null||!$('helpbox').hidden;
 function syncInert(){$('app').inert=paused();$('results').inert=paused()}
 function show(name){
- screen=name; drag=null; sticking=false; document.body.classList.toggle('alleyHub',hubOn());$('hubLabels').hidden=true;
+ screen=name; drag=null; sticking=false;$('busLabels').hidden=true;document.body.classList.toggle('busLobby',busOn()); document.body.classList.toggle('alleyHub',hubOn());$('hubLabels').hidden=true;
  for(const id of ['title','select','pause','training','online','wardrobe'])$(id).hidden=id!==name;
  $('app').classList.toggle('menu',name==='title'||name==='select'||name==='online'||name==='wardrobe');
  syncInert();
- $('replay').disabled=practice()||!history.length||phase==='replay';
+ $('replay').disabled=practice()||!history.length||['play','replay','think'].includes(phase);for(const id of ['new','how2','change'])$(id).hidden=net.active&&net.slot!==0;$('rarena').hidden=net.active&&net.slot!==0;
  showResults();
 }
 function showResults(){
+ $('rarena').hidden=net.active&&net.slot!==0;
  const on=phase==='over'&&!screen;
  if(on){if(fx.fin)endFinale();const ko=G.fighters.some(f=>f.ko);$('rbig').textContent=ko?'K.O.':'TIME';$('rmsg').textContent=message;$('ko').hidden=true;$('brk').hidden=true}
  $('results').hidden=!on; $('app').classList.toggle('over',phase==='over');
@@ -4145,8 +4221,8 @@ function openSelect(back){from=back;oldStyle=$('style').value;oldFs=styles();old
 function toTitle(){
  if(net.active){
   if(net.slot===0&&net.ref)net.ref.update({status:'closed'}).catch(()=>{});
-  else if(net.ref&&net.slot!==null)net.ref.child('players/'+net.slot).update({connected:false}).catch(()=>{});
-  detachRoom();localStorage.removeItem('tfdojoOnlineRoom');
+  else if(net.ref&&net.slot!==null)net.ref.transaction(room=>{if(!room)return;delete room.players[1];room.status='waiting';delete room.match;delete room.turns;return room;}).catch(()=>{});
+  detachRoom();localStorage.removeItem('tfdojoOnlineRoom');onlineNames();
  }
  // leave the old fight behind so nothing from it carries on under the menu
  if(practice()||watching()){$('foe').value='human'}
@@ -4193,10 +4269,10 @@ $('copyRoomCode').onclick=()=>{
  else netStatus('Share this room code: '+net.code);
 };
 $('startOnline').onclick=()=>startOnlineMatch();
-$('leaveOnline').onclick=()=>{
- if(net.active&&net.slot===0&&net.room&&net.room.status==='waiting')net.ref.update({status:'closed'}).catch(()=>{});
- detachRoom();localStorage.removeItem('tfdojoOnlineRoom');show('title');
-};
+$('leaveOnline').onclick=toTitle;
+$('onlineArena').onchange=()=>{if(net.active&&net.slot===0&&net.room?.status==='waiting')net.ref.child('config/arena').set(validArena($('onlineArena').value)).catch(netError)};
+$('onlineStyle').onchange=()=>{if(net.active&&net.room?.status==='waiting')net.ref.child('players/'+net.slot+'/style').set(validStyle($('onlineStyle').value)).catch(netError)};
+for(let i=0;i<2;i++)$('lobbyTaunt'+i).onclick=()=>{if(!busOn())return;const o=cleanOutfit(net.room.players[net.slot].outfit),key=i?o.taunt2:o.taunt1;net.ref.child('players/'+net.slot+'/lobbyTaunt').set({key,id:roomCode()+Date.now(),at:firebase.database.ServerValue.TIMESTAMP}).catch(netError)};
 
 for(const b of $('cards').children)b.onclick=()=>{$('arena').value=b.dataset.arena;pickCards()};
 for(const b of $('lvrows').querySelectorAll('button'))b.onclick=()=>{$('lv'+b.parentNode.dataset.side).value=b.dataset.lv;pickCards()};
@@ -4212,24 +4288,24 @@ $('fight').onclick=()=>{sound();startFight()};
 for(const id of ['how','how2'])$(id).onclick=()=>{$('helpbox').hidden=false;$('helpbox').scrollTop=0;syncInert()};
 $('start').onclick=()=>{$('helpbox').hidden=true;sound();syncInert()};
 $('pausebtn').onclick=()=>show('pause');
-$('resume').onclick=()=>show(null);
+$('resume').onclick=()=>{show(null);if(net.active&&net.ref)net.ref.child('turns').once('value').then(snap=>net.turnHandler?.(snap)).catch(netError)};
 $('new').onclick=()=>{
  if(net.active){if(net.slot===0)startOnlineMatch();else netStatus('Only the host can start a new round.')}
  else{newFight();show(null)}
 };
 $('replay').onclick=()=>{show(null);startReplay()};
-$('change').onclick=()=>{if(!net.active)openSelect('pause')};
+$('change').onclick=()=>{if(net.active){if(net.slot===0)returnOnlineLobby()}else openSelect('pause')};
 $('quit').onclick=toTitle;
 $('trainbtn').onclick=()=>show('training');
 $('closetrain').onclick=()=>show(null);
 $('training').onclick=e=>{if(e.target===$('training'))show(null)};
 $('leave').onclick=toTitle;
 $('rematch').onclick=()=>{
- if(net.active){if(net.slot===0)startOnlineMatch();else netStatus('Waiting for the host to start a rematch.')}
+ if(net.active){requestRematch()}
  else startFight();
 };
 $('watch').onclick=startReplay;
-$('rarena').onclick=()=>openSelect('results');
+$('rarena').onclick=()=>{if(net.active){if(net.slot===0)returnOnlineLobby()}else openSelect('results')};
 $('rtitle').onclick=toTitle;
 $('go').onclick=()=>{sound();lockIn()};
 $('preset').onclick=()=>{if(phase==='plan'){newFight();show(null)}};
