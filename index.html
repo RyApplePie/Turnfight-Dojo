@@ -2369,7 +2369,7 @@ function afterTurn(){
    if(!G.over){beginPlanning(back.planner);orders[back.planner]=back.orders;refresh();return} }
  noteTries();
  if(G.over){phase='over';const fell=G.fighters.map(f=>f.fell); message=fell[0]&&fell[1]?'Both went over: a draw':fell.some(x=>x)&&G.over.winner>=0?NAME[G.over.winner]+' wins: '+NAME[1-G.over.winner]+' fell':G.over.winner<0?(G.fighters.some(f=>f.ko)?'Double knockout':'Draw'):NAME[G.over.winner]+(G.fighters.some(f=>f.ko)?' wins by knockout':' wins');if(net.active&&net.slot===0)saveOnlineSnapshot(true);refresh();return}
- if(net.active){net.turn++;if(net.slot===0)saveOnlineSnapshot(false);beginPlanning(net.slot);return}
+ if(net.active){net.turn++;net.submitted=false;net.playingTurn=null;if(net.slot===0)saveOnlineSnapshot(false);beginPlanning(net.slot);return}
  if(alt()){const next=1-planner; if(next===1&&cpu()){planner=1;if(practice())play([blank(0),cpuOrders()]);else consider([1],o=>play([blank(0),o[1]]));return} beginPlanning(next)} else beginPlanning(0);
 }
 function startReplay(){
