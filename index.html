@@ -372,9 +372,10 @@ h1,h2,h3{margin:0}
 <label title="Restore the original pause between replay turns">Legacy replay pauses <input id="setLegacyReplay" type="checkbox"></label>
 <button id="settingsReset">Restore defaults</button><button id="settingsBack">Back</button></div></section>
 <section class="screen" id="wardrobe" hidden aria-label="Customisation"><div class="wardrobePanel"><h1>Wardrobe</h1><p>Your fighter · changes save automatically</p><label>Skin <input type="color" id="wardSkin" value="#dead85"></label>
-<label>Head <select id="wardHead"><option value="bald">Bald</option><option value="bandana">Bandana</option><option value="cap">Cap</option><option value="top">Top hat</option><option value="beanie">Beanie</option><option value="headband">Headband</option><option value="bucket">Bucket hat</option></select></label>
+<label>Head <select id="wardHead"><option value="bald">Bald</option><option value="bandana">Bandana</option><option value="cap">Cap</option><option value="backcap">Backwards cap</option><option value="top">Top hat</option><option value="beanie">Beanie</option><option value="headband">Headband</option><option value="bucket">Bucket hat</option><option value="cowboy">Cowboy hat</option></select></label>
+<label>Face <select id="wardFace"><option value="none">None</option><option value="blindfold">Blindfold</option><option value="eyepatch">Eye patch</option><option value="glasses">Glasses</option></select></label>
 <label>Shirt <select id="wardShirt"><option value="none">None</option><option value="vest">Vest</option><option value="tee">T shirt</option><option value="suit">Suit</option><option value="long">Long sleeve</option><option value="hoodie">Hoodie</option><option value="jersey">Sports jersey</option></select></label>
-<label>Legs <select id="wardLegs"><option value="boxers">Boxers</option><option value="shorts">Shorts</option><option value="jeans">Jeans</option><option value="fancy">Fancy pants</option><option value="track">Track pants</option><option value="cargo">Cargo trousers</option></select></label>
+<label>Legs <select id="wardLegs"><option value="boxers">Boxers</option><option value="shorts">Shorts</option><option value="jeans">Jeans</option><option value="fancy">Fancy pants</option><option value="track">Track pants</option><option value="cargo">Cargo trousers</option><option value="camo">Camo pants</option></select></label>
 <label>Hands <select id="wardHands"><option value="none">None</option><option value="wraps">Wraps</option><option value="gloves">Gloves</option><option value="fingerless">Fingerless gloves</option></select></label>
 <div class="wardColors" id="wardColors"></div><label>Taunt 1 <select id="wardTaunt1"></select></label><label>Taunt 2 <select id="wardTaunt2"></select></label><small>Taunts use a full turn while standing.</small><div class="wardActions"><button id="wardRandom">Randomise</button><button id="wardTurn">Rotate preview</button></div><label>Local player 2 <select id="wardP2"><option value="default">Default</option><option value="0">Outfit 1</option><option value="1">Outfit 2</option><option value="2">Outfit 3</option><option value="3">Outfit 4</option></select></label><label>Outfit slot <select id="wardSlot"><option value="0">Outfit 1</option><option value="1">Outfit 2</option><option value="2">Outfit 3</option><option value="3">Outfit 4</option></select></label><div class="wardActions"><button id="wardStore">Save slot</button><button id="wardLoad">Load slot</button></div><small id="wardStatus" aria-live="polite"></small><button id="wardReset">Reset to default</button><button class="arc" id="wardBack">Back</button></div></section>
 <section class="screen" id="online" hidden aria-label="Online multiplayer"><div class="stack center">
@@ -487,10 +488,10 @@ h1,h2,h3{margin:0}
 </div>
 <script>
 // Pure, deterministic fight simulation. No DOM, no randomness.
-const WARD_COLORS=['headColor','shirtColor','legsColor','handsColor','accentColor'];
+const WARD_COLORS=['headColor','faceColor','shirtColor','legsColor','handsColor','accentColor'];
 const TAUNTS={beckon:"Come on!",flex:"Flex",salute:"Salute",shrug:"Shrug",victory:"Victory pose",chest:"Chest beat"};
-const DEFAULT_OUTFIT={taunt1:"beckon",taunt2:"flex",headColor:'auto',shirtColor:'auto',legsColor:'auto',handsColor:'auto',accentColor:'auto',skin:'#dead85',head:'bandana',shirt:'vest',legs:'shorts',hands:'none'};
-function cleanOutfit(v){v=v||{};const o={...DEFAULT_OUTFIT};if(typeof v.skin==='string'&&/^#[0-9a-f]{6}$/i.test(v.skin))o.skin=v.skin;for(const [k,opts] of Object.entries({head:['bald','bandana','cap','top','beanie','headband','bucket'],shirt:['none','vest','tee','suit','long','hoodie','jersey'],legs:['boxers','shorts','jeans','fancy','track','cargo'],hands:['none','wraps','gloves','fingerless']}))if(opts.includes(v[k]))o[k]=v[k];for(const k of WARD_COLORS)if(typeof v[k]==='string'&&/^#[0-9a-f]{6}$/i.test(v[k]))o[k]=v[k];for(const k of ["taunt1","taunt2"])if(Object.hasOwn(TAUNTS,v[k]))o[k]=v[k];if(o.taunt1===o.taunt2)o.taunt2=Object.keys(TAUNTS).find(k=>k!==o.taunt1);return o;}
+const DEFAULT_OUTFIT={taunt1:"beckon",taunt2:"flex",headColor:'auto',faceColor:'auto',shirtColor:'auto',legsColor:'auto',handsColor:'auto',accentColor:'auto',skin:'#dead85',head:'bandana',face:'none',shirt:'vest',legs:'shorts',hands:'none'};
+function cleanOutfit(v){v=v||{};const o={...DEFAULT_OUTFIT};if(typeof v.skin==='string'&&/^#[0-9a-f]{6}$/i.test(v.skin))o.skin=v.skin;for(const [k,opts] of Object.entries({head:['bald','bandana','cap','backcap','top','beanie','headband','bucket','cowboy'],face:['none','blindfold','eyepatch','glasses'],shirt:['none','vest','tee','suit','long','hoodie','jersey'],legs:['boxers','shorts','jeans','fancy','track','cargo','camo'],hands:['none','wraps','gloves','fingerless']}))if(opts.includes(v[k]))o[k]=v[k];for(const k of WARD_COLORS)if(typeof v[k]==='string'&&/^#[0-9a-f]{6}$/i.test(v[k]))o[k]=v[k];for(const k of ["taunt1","taunt2"])if(Object.hasOwn(TAUNTS,v[k]))o[k]=v[k];if(o.taunt1===o.taunt2)o.taunt2=Object.keys(TAUNTS).find(k=>k!==o.taunt1);return o;}
 let outfit=cleanOutfit(null);try{outfit=cleanOutfit(JSON.parse(localStorage.getItem('tfdojoOutfit')))}catch(e){}
 const RULE_DEFAULTS=Object.freeze({turnLimit:50,health:100,stamina:true,fractures:true,damage:1,attackForce:1,knockbackForce:1,head:'normal',arms:'normal',glass:false});
 function cleanRules(v){v=v||{};const r={...RULE_DEFAULTS};for(const [k,vals] of Object.entries({turnLimit:[30,50,100],health:[50,75,100,150,200],damage:[.5,1,1.5,2],attackForce:[.5,1,1.5,2],knockbackForce:[.5,1,1.5,2],head:['normal','big','small'],arms:['normal','one','none']}))if(vals.includes(v[k]))r[k]=v[k];for(const k of ['stamina','fractures','glass'])if(typeof v[k]==='boolean')r[k]=v[k];return r;}
@@ -2055,7 +2056,7 @@ function collide(g, vel){
 // the extra force of a bone-breaking hit: off their feet and away
 function gentlemanBrace(g,i,joint){return g.tourSpecial==='gentleman'&&i===1&&joint===0&&!g.fighters[i].hatLost&&g.fighters[i].outfit?.head==='top';}
 function detachHat(g,i,joint,dir){
- const f=g.fighters[i], kind=f.outfit?.head;if(f.kelly&&f.kellyPhase===1)return;if(joint!==0||f.hatLost||!['cap','top','bucket'].includes(kind))return;
+ const f=g.fighters[i], kind=f.outfit?.head;if(f.kelly&&f.kellyPhase===1)return;if(joint!==0||f.hatLost||!['cap','backcap','top','bucket','cowboy'].includes(kind))return;
  f.hatLost=true;if(g.tourSpecial==='gentleman'&&i===1){f.meter=FINALE_FULL;f.sta=100;}const p=f.p[0];(g.hats||(g.hats=[])).push({kind,scale:headScale(f),color:f.outfit.headColor,x:p[0],y:p[1]+.15*headScale(f),z:p[2],vx:(dir[0]||0)*2.8,vy:2.5,vz:(dir[1]||0)*2.8,yaw:Math.atan2(f.fx,f.fz),spin:5,tilt:0,team:i});
 }
 function stepHats(g){for(const h of g.hats||[]){h.vy-=9.8*DT;h.x+=h.vx*DT;h.y+=h.vy*DT;h.z+=h.vz*DT;h.yaw+=h.spin*DT;h.tilt+=h.spin*DT;const edge=ARENAS[g.arena]?.half;if(['alley','ring','inferno'].includes(g.arena)){const lim=edge-.24;for(const [k,v] of [['x','vx'],['z','vz']])if(Math.abs(h[k])>lim){h[k]=Math.sign(h[k])*lim;h[v]*=-.4;}}if(g.arena==='subway'&&Math.abs(h.x)>5.75){h.x=Math.sign(h.x)*5.75;h.vx*=-.4;}if(h.y<.035&&!(g.arena==='subway'&&Math.abs(h.z)>2.25)&&!(g.arena==='roof'&&(Math.abs(h.x)>edge||Math.abs(h.z)>edge))){h.y=.035;h.vy=Math.abs(h.vy)>.6?-h.vy*.28:0;h.vx*=.92;h.vz*=.92;h.spin*=.90;h.tilt*=.94;for(const f of g.fighters)for(const j of [11,14]){const q=f.p[j],dx=h.x-q[0],dz=h.z-q[2],d=Math.hypot(dx,dz);if(q[1]<.3&&d<.22&&d>.001){h.vx+=dx/d*.15;h.vz+=dz/d*.15;h.x+=dx/d*.015;h.z+=dz/d*.015;}}}}g.hats=(g.hats||[]).filter(h=>h.y> -20);}
@@ -2766,7 +2767,7 @@ const TOUR_STYLE={kick:'Kickboxing',box:'Boxing',wres:'Wrestling'}, TOUR_ARENA={
 const tourOwner=()=>profile.uid||'guest';
 const tourKey=owner=>'tfdojoTournament:'+owner;
 function tourSave(t=tournament){if(!t)return false;try{localStorage.setItem(tourKey(t.owner),JSON.stringify(t));return true;}catch(e){console.warn('Tournament checkpoint could not be saved',e);return false;}}
-function tourLoad(){try{const t=JSON.parse(localStorage.getItem(tourKey(tourOwner()))||'null');if(!t||t.owner!==tourOwner()||!TOUR_LEVELS[t.difficulty]||!TOUR_STYLE[t.style]||typeof t.id!=='string'||!Number.isInteger(t.index)||t.index<0||t.index>=TOUR_LEVELS[t.difficulty].length||t.roster?.length!==TOUR_LEVELS[t.difficulty].length||!t.roster.every(o=>TOUR_STYLE[o.style]&&TOUR_ARENA[o.arena])||t.status!=='active')return null;if(!t.roster.at(-1).bossId)t.roster[t.roster.length-1]=chudOpponent(TOUR_LEVELS[t.difficulty].at(-1));for(const [i,o] of t.roster.entries()){if(o.bossId){o.arena='inferno';if(o.bossId==='bigliam')o.ability=bigLiamOpponent(o.level).ability;}o.level=TOUR_LEVELS[t.difficulty][i];o.rules=tourRules(o);}t.practiceRun=!!t.practiceRun||t.roster.some(o=>o.devBoss);t.resolved=false;t.outcome=null;return t;}catch(e){return null;}}
+function tourLoad(){try{const t=JSON.parse(localStorage.getItem(tourKey(tourOwner()))||'null');if(!t||t.owner!==tourOwner()||!TOUR_LEVELS[t.difficulty]||!TOUR_STYLE[t.style]||typeof t.id!=='string'||!Number.isInteger(t.index)||t.index<0||t.index>=TOUR_LEVELS[t.difficulty].length||t.roster?.length!==TOUR_LEVELS[t.difficulty].length||!t.roster.every(o=>TOUR_STYLE[o.style]&&TOUR_ARENA[o.arena])||t.status!=='active')return null;if(!t.roster.at(-1).bossId)t.roster[t.roster.length-1]=chudOpponent(TOUR_LEVELS[t.difficulty].at(-1));for(const [i,o] of t.roster.entries()){if(o.bossId){o.arena='inferno';if(o.bossId==='bigliam')o.ability=bigLiamOpponent(o.level).ability;if(o.bossId==='bigliam'&&o.outfit?.head==='darts')o.outfit={...o.outfit,head:'bandana'};}o.level=TOUR_LEVELS[t.difficulty][i];o.rules=tourRules(o);}t.practiceRun=!!t.practiceRun||t.roster.some(o=>o.devBoss);t.resolved=false;t.outcome=null;return t;}catch(e){return null;}}
 function tourClear(owner){try{localStorage.removeItem(tourKey(owner));}catch(e){}}
 function tourData(d){return {wins:profileNumber(d?.wins),losses:profileNumber(d?.losses),medals:{...(d?.medals||{})}};}
 function tourGuestData(){try{return tourData(JSON.parse(localStorage.getItem('tfdojoGuestMedals')||'null'));}catch(e){return tourData();}}
@@ -2828,7 +2829,7 @@ function tourOpponent(index,total,levels,used){
  if(index<total-1&&Math.random()<.2){const special=tourSpecial(index,levels,used);if(special)return special;}
  const boss=index===total-1, name=tourPick(TOUR_NAMES.filter(n=>!used.includes(n)));
  const palette=tourPick([['#35465b','#a7b7c4','#d6aa55'],['#632e40','#302b39','#c59a79'],['#41634f','#263934','#b6c8a4'],['#b06933','#34343d','#e0c187'],['#534367','#292b3b','#ac9ccf']]);
- const o=cleanOutfit({skin:tourPick(['#f6dfcf','#f2d1b8','#edc4ab','#e9bca1','#e4b18d','#dead85','#d6a078','#ce946c','#c68a65','#bc815d','#b77a50','#a76d49','#a06345','#935b40','#80513b','#754734','#68402f','#583426','#482c22','#38221c']),head:tourPick(['bald','bandana','cap','top','beanie','headband','bucket']),shirt:tourPick(['none','vest','tee','suit','long','hoodie','jersey']),legs:tourPick(['boxers','shorts','jeans','fancy','track','cargo']),hands:tourPick(['none','wraps','gloves','fingerless']),headColor:palette[1],shirtColor:palette[0],legsColor:palette[1],handsColor:palette[2],accentColor:palette[2]});
+ const o=cleanOutfit({skin:tourPick(['#f6dfcf','#f2d1b8','#edc4ab','#e9bca1','#e4b18d','#dead85','#d6a078','#ce946c','#c68a65','#bc815d','#b77a50','#a76d49','#a06345','#935b40','#80513b','#754734','#68402f','#583426','#482c22','#38221c']),head:tourPick(['bald','bandana','cap','backcap','top','beanie','headband','bucket','cowboy']),face:Math.random()<.12?tourPick(['blindfold','eyepatch','glasses']):'none',shirt:tourPick(['none','vest','tee','suit','long','hoodie','jersey']),legs:tourPick(['boxers','shorts','jeans','fancy','track','cargo','camo']),hands:tourPick(['none','wraps','gloves','fingerless']),headColor:palette[1],shirtColor:palette[0],legsColor:palette[1],handsColor:palette[2],accentColor:palette[2]});
  return {name:boss?'Finalist '+name:name,baseName:name,boss,style:tourPick(['kick','box','wres']),arena:tourPick(['dojo','ring','roof','alley','subway']),level:levels[index],outfit:o};
 }
 function tourBegin(difficulty,style){
@@ -4357,8 +4358,8 @@ function endFall(){
 /* ---------- drawing ---------- */
 const SKIN=[.87,.68,.52], BELT=[.08,.08,.11], WHITE=[.95,.93,.88], GOLD=[.96,.76,.3];
 const GI=[[.82,.24,.19],[.22,.46,.86]];
-function drawHat(kind,base,up,front,col,alpha=1,scale=1){const right=mul(norm(cross(front,up)),scale), fw=mul(norm(cross(up,right)),scale);up=mul(up,scale);const hat=col;const disc=(center,r,h,color)=>{draw(CYL,mul(right,r),mul(up,h),mul(fw,r),center,color,alpha);draw(SPH,mul(right,r),mul(up,.008),mul(fw,r),add(center,mul(up,h)),color,alpha);};
- if(kind==='top'){disc(base,.205,.025,hat);disc(add(base,mul(up,.025)),.13,.22,hat);disc(add(base,mul(up,.035)),.136,.035,[.37,.28,.19]);}else if(kind==='bucket'){disc(base,.19,.035,hat);disc(add(base,mul(up,.03)),.145,.105,hat);}else if(kind==='beanie'){draw(SPH,mul(right,.143),mul(up,.125),mul(fw,.143),add(base,mul(up,.04)),hat,alpha);disc(base,.146,.035,hat);}else{draw(SPH,mul(right,.145),mul(up,.11),mul(fw,.145),add(base,mul(up,.035)),hat,alpha);draw(SPH,mul(right,.135),mul(up,.018),mul(fw,.145),add(base,mul(fw,.13)),hat,alpha);}}
+function drawHat(kind,base,up,front,col,alpha=1,scale=1){if(kind==='backcap'){front=mul(front,-1);kind='cap';}const right=mul(norm(cross(front,up)),scale), fw=mul(norm(cross(up,right)),scale);up=mul(up,scale);const hat=col;const disc=(center,r,h,color)=>{draw(CYL,mul(right,r),mul(up,h),mul(fw,r),center,color,alpha);draw(SPH,mul(right,r),mul(up,.008),mul(fw,r),add(center,mul(up,h)),color,alpha);};
+ if(kind==='top'){disc(base,.205,.025,hat);disc(add(base,mul(up,.025)),.13,.22,hat);disc(add(base,mul(up,.035)),.136,.035,[.37,.28,.19]);}else if(kind==='bucket'){disc(base,.19,.035,hat);disc(add(base,mul(up,.03)),.145,.105,hat);}else if(kind==='cowboy'){disc(add(base,mul(up,.008)),.24,.018,hat);disc(add(base,mul(up,.024)),.152,.085,hat);draw(SPH,mul(right,.17),mul(up,.035),mul(fw,.12),add(base,mul(up,.10)),hat,alpha);}else if(kind==='beanie'){draw(SPH,mul(right,.143),mul(up,.125),mul(fw,.143),add(base,mul(up,.04)),hat,alpha);disc(base,.146,.035,hat);}else{draw(SPH,mul(right,.145),mul(up,.11),mul(fw,.145),add(base,mul(up,.035)),hat,alpha);draw(SPH,mul(right,.135),mul(up,.018),mul(fw,.145),add(base,mul(fw,.13)),hat,alpha);}}
 function drawLooseHats(){for(const h of G.hats||[]){const up=[Math.sin(h.tilt)*Math.cos(h.yaw),Math.cos(h.tilt),Math.sin(h.tilt)*Math.sin(h.yaw)],front=norm(cross([-Math.sin(h.yaw),0,Math.cos(h.yaw)],up));drawHat(h.kind,[h.x,h.y,h.z],up,front,wardRGB(h.color,h.kind==='top'?[.065,.075,.095]:(GI[h.team]||GI[0])),1,h.scale||1);}}
 function wardRGB(value,fallback){return typeof value==='string'&&/^#[0-9a-f]{6}$/i.test(value)?[1,3,5].map(k=>parseInt(value.slice(k,k+2),16)/255):fallback;}
 function wrestlerVisualState(g,i){
@@ -4400,7 +4401,7 @@ function drawWrestlerAura(p,i){
 }
 function fighter(p,i,alpha,active){
  if(G.fighters[i].kellyExploded&&!(fx.scene?.kind==='kellyExplosion'&&fx.scene.t<.95))return;
- const f=G.fighters[i], o=cleanOutfit(f.outfit), skin=[1,3,5].map(k=>parseInt(o.skin.slice(k,k+2),16)/255), g=GI[i], dark=g.map(v=>v*.68), shirt=o.shirt==='none'?skin:wardRGB(o.shirtColor,o.shirt==='suit'?[.10,.12,.16]:g), pants=wardRGB(o.legsColor,o.legs==='jeans'?[.17,.29,.43]:o.legs==='fancy'?[.13,.14,.18]:dark), headCol=wardRGB(o.headColor,o.head==='top'?[.065,.075,.095]:g), handCol=wardRGB(o.handsColor,o.hands==='wraps'?WHITE:g), accent=wardRGB(o.accentColor,g), un=alpha>=1&&wrestlerVisualState(G,i).un, c=(col)=>alpha<1?mix(g,WHITE,.65):un?mix(col,[1,.64,.16],calm?.25:.24+.06*Math.sin(performance.now()*.009)):col;
+ const f=G.fighters[i], o=cleanOutfit(f.outfit), skin=[1,3,5].map(k=>parseInt(o.skin.slice(k,k+2),16)/255), g=GI[i], dark=g.map(v=>v*.68), shirt=o.shirt==='none'?skin:wardRGB(o.shirtColor,o.shirt==='suit'?[.10,.12,.16]:g), pants=wardRGB(o.legsColor,o.legs==='jeans'?[.17,.29,.43]:o.legs==='fancy'?[.13,.14,.18]:o.legs==='camo'?[.31,.38,.22]:dark), headCol=wardRGB(o.headColor,o.head==='top'?[.065,.075,.095]:g), handCol=wardRGB(o.handsColor,o.hands==='wraps'?WHITE:g), accent=wardRGB(o.accentColor,g), un=alpha>=1&&wrestlerVisualState(G,i).un, c=(col)=>alpha<1?mix(g,WHITE,.65):un?mix(col,[1,.64,.16],calm?.25:.24+.06*Math.sin(performance.now()*.009)):col;
  const torsoBulk=f.bigliam?1.62:1, armBulk=f.bigliam?1.28:1, legBulk=f.bigliam?1.42:1, headSize=(f.bigliam?.145:.13)*headScale(f), gloveBulk=f.bigliam?1.22:1;
  const seg=(a,b,r,col,scale=1)=>capsule(p[a],p[b],r*scale,c(col),alpha,alpha>=1);
  const chest=p[1], pelvis=p[2], waist=mix(pelvis,chest,.2);
@@ -4422,6 +4423,10 @@ function fighter(p,i,alpha,active){
   seg(L.mid,L.end,L.arm?.052:.062,L.arm?(['suit','long','hoodie'].includes(o.shirt)?shirt:skin):(['boxers','shorts'].includes(o.legs)?skin:pants),L.arm?armBulk:legBulk);
   if(!L.arm&&o.legs==='boxers'){seg(L.root,L.mid,.094,skin,legBulk);capsule(p[L.root],mix(p[L.root],p[L.mid],.48),.106*legBulk,c(pants),alpha,alpha>=1);}
   if(L.arm&&o.hands==='wraps')capsule(mix(p[L.mid],p[L.end],.65),p[L.end],.063*gloveBulk,c(handCol),alpha,false);
+  if(o.legs==='camo'&&(n==='lf'||n==='rf')&&alpha>=1){
+   const paint=(a,b,r,seed)=>{const axis=norm(sub(b,a));if(Math.hypot(...axis)<.01)return;const x=norm(cross(axis,Math.abs(axis[1])<.9?[0,1,0]:[1,0,0])),z=cross(axis,x);for(let k=0;k<8;k++){const t=.17+.66*((k*7+seed)%9)/8,ang=k*2.399+seed,normal=add(mul(x,Math.cos(ang)),mul(z,Math.sin(ang))),at=add(mix(a,b,t),mul(normal,r*.96));patch(at,normal,axis,r*(.52+(k%3)*.09),r*(.34+(k%2)*.12),c(pants.map(v=>Math.min(1,v*(k%3===0?.53:k%3===1?1.35:.76)))));}};
+   paint(p[L.root],p[L.mid],.092*legBulk,L.side+2);paint(p[L.mid],p[L.end],.062*legBulk,L.side+5);
+  }
   if(!L.arm&&o.legs==='cargo')ball(mix(p[L.root],p[L.mid],.55),.103*legBulk,c(pants.map(v=>v*.8)),alpha);
   if(!L.arm&&o.legs==='track')capsule(mix(p[L.root],p[L.mid],.2),mix(p[L.root],p[L.mid],.85),.094*(f.bigliam?1.44:1),c(accent),alpha,false);
   ball(p[L.end],(L.arm?(o.hands==='gloves'?.105:o.hands==='fingerless'?.085:.075):.08)*(L.arm?gloveBulk:(f.bigliam?1.15:1)),c(hot?GOLD:L.arm&&o.hands!=='none'?handCol:skin),alpha,hot?.6:0);
@@ -4432,19 +4437,31 @@ function fighter(p,i,alpha,active){
  // headband and eyes show which way each fighter faces
  const fw=[f.fx,0,f.fz], r=[-f.fz,0,f.fx], up=norm(sub(head,chest));
  if(['bandana','headband'].includes(o.head))capsule(add(head,mul(up,.035*headScale(f))),add(head,mul(up,(o.head==='headband'?.045:.075)*headScale(f))),.128*(f.bigliam?1.12:1)*headScale(f),c(headCol),alpha,false);
- if(!f.hatLost&&['cap','top','bucket','beanie'].includes(o.head))drawHat(o.head,add(head,mul(up,.07*headScale(f))),up,norm(cross(up,r)),c(headCol),alpha,headScale(f));
+ if(!f.hatLost&&['cap','backcap','top','bucket','beanie','cowboy'].includes(o.head))drawHat(o.head,add(head,mul(up,.07*headScale(f))),up,norm(cross(up,r)),c(headCol),alpha,headScale(f));
  if(o.shirt==='hoodie')ball(add(chest,mul(up,.07)),.17,c(shirt),alpha);
  if(o.shirt==='jersey')capsule(mix(p[3],p[6],.25),mix(p[3],p[6],.75),.095,c(accent),alpha,false);
  if(o.shirt==='suit'){const front=norm(cross(up,r));const a=add(chest,mul(front,.14)),b=add(mix(chest,pelvis,.65),mul(front,.13));capsule(a,b,.036,c(WHITE),alpha,false);capsule(a,mix(a,b,.8),.018,c(accent),alpha,false);}
  if(alpha>=1){
   const face=bodyFrame(i,p,0), hurt=headHurt[i];
   if(f.kelly&&f.kellyPhase!==2){const centers=[-1,1].map(s=>add(head,mul(eyeDir(face,s),.141)));for(const a of centers){for(let k=0;k<12;k++){const point=t=>add(a,add(mul(face.e2,Math.cos(t)*.038),mul(face.axis,Math.sin(t)*.029)));capsule(point(k*Math.PI/6),point((k+1)*Math.PI/6),.005,[.08,.07,.06],1,false);}}capsule(centers[0],centers[1],.005,[.08,.07,.06],1,false);}
+  if(!f.kelly&&o.face!=='none'){
+   const R=headSize, ink=wardRGB(o.faceColor,[.07,.07,.085]),scale=R/.13;
+   const around=t=>add(head,mul(add(mul(face.e1,Math.cos(t)),mul(face.e2,Math.sin(t))),R*1.01));
+   if(o.face==='blindfold'||o.face==='eyepatch'){
+    for(let k=0;k<20;k++)capsule(around(k*Math.PI/10),around((k+1)*Math.PI/10),R*(o.face==='blindfold'?.23:.045),ink,1,true);
+    if(o.face==='eyepatch'){const n=eyeDir(face,-1);patch(add(head,mul(n,R*1.035)),n,face.e2,R*.36,R*.36,ink);}
+   }else if(o.face==='glasses'){
+    const centers=[-1,1].map(side=>add(head,mul(eyeDir(face,side),R*1.085)));
+    for(const a of centers){for(let k=0;k<12;k++){const point=t=>add(a,add(mul(face.e2,Math.cos(t)*.038*scale),mul(face.axis,Math.sin(t)*.029*scale)));capsule(point(k*Math.PI/6),point((k+1)*Math.PI/6),.005*scale,ink,1,false);}}
+    capsule(centers[0],centers[1],.005*scale,ink,1,false);
+   }
+  }
   if(f.kelly&&f.kellyPhase===2){const t=performance.now()*.006,scale=fx.scene?.kind==='kellyTransform'?Math.min(1,.25+fx.scene.t):1;for(let k=0;k<13;k++){const a=k*2.4+t*.7,h=.08+(k%5)*.055,rr=.13*(1-h*.8);ball(add(head,[Math.cos(a)*rr,h*scale,Math.sin(a)*rr]),(.045+.025*Math.sin(t+k)**2)*scale,k%3===0?[1,.82,.18]:[1,.25+.12*(k%4),.035],1,1,.09*scale);}}
   for(const s of[-1,1]){
    const n=eyeDir(face,s);
    // the skin around the eye itself darkens: one eye first, both after a real beating
    if(hurt>=(s<0?6:24))patch(add(head,mul(n,.128*headScale(f))),n,face.e2,.034*headScale(f),.028*headScale(f),[.30,.10,.28]);
-   ball(add(head,mul(n,(f.bigliam?.144:.129)*headScale(f))),.018*headScale(f),f.kelly&&f.kellyPhase===2?WHITE:BELT,1,1);
+   if(f.kelly||!(o.face==='blindfold'||(o.face==='eyepatch'&&s===-1)))ball(add(head,mul(n,(f.bigliam?.144:.129)*headScale(f))),.018*headScale(f),f.kelly&&f.kellyPhase===2?WHITE:BELT,1,1);
   }
  }
 }
@@ -4830,9 +4847,9 @@ function dummyButtons(){
 }
 for(const b of document.querySelectorAll('#title [data-foe]'))b.onclick=()=>{sound();$('foe').value=b.dataset.foe;openSelect('title')};
 
-const wardFields={skin:'wardSkin',head:'wardHead',shirt:'wardShirt',legs:'wardLegs',hands:'wardHands'};
-const wardLabels=['Headwear','Shirt','Legwear','Hands','Trim'];
-const wardDefaults=['#d13d30','#d13d30','#8e2921','#eeeeee','#d13d30'];
+const wardFields={skin:'wardSkin',head:'wardHead',face:'wardFace',shirt:'wardShirt',legs:'wardLegs',hands:'wardHands'};
+const wardLabels=['Headwear','Face item','Shirt','Legwear','Hands','Trim'];
+const wardDefaults=['#d13d30','#121216','#d13d30','#8e2921','#eeeeee','#d13d30'];
 $('wardColors').innerHTML=WARD_COLORS.map((k,i)=>`<label>${wardLabels[i]} colour <span><input type="color" id="${k}" aria-label="${wardLabels[i]} colour"><button id="${k}Auto" title="Use original item colour">Auto</button></span></label>`).join('');
 for(const id of ["wardTaunt1","wardTaunt2"])$(id).replaceChildren(...Object.entries(TAUNTS).map(([k,v])=>new Option(v,k)));
 for(const n of [1,2])$("wardTaunt"+n).onchange=()=>{const k="taunt"+n,other="taunt"+(3-n),old=outfit[k];outfit[k]=$("wardTaunt"+n).value;if(outfit[k]===outfit[other])outfit[other]=old;wardSave();wardSync()};
