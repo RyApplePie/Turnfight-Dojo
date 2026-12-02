@@ -46,7 +46,7 @@ body.busLobby #online{background:linear-gradient(90deg,#080c14f2,rgba(8,12,20,.7
 body.busLobby #online>div{max-width:330px;overflow-y:auto;max-height:95vh}
 #lobbyPlayers{font-weight:700;color:#e9d6a7;line-height:1.6} #lobbyTaunts{display:flex;gap:6px} #lobbyTaunts button{flex:1;font-size:13px} #online .online-settings{grid-template-columns:1fr} #busLabels{position:fixed;inset:0;pointer-events:none;z-index:4} #busLabels span{position:absolute;transform:translate(-50%,-100%);padding:4px 9px;background:#101b29cc;border-bottom:2px solid #d9ac59;color:#fff;font-weight:800;white-space:nowrap;text-shadow:0 1px 3px #000}
 @media(max-width:700px){body.busLobby #online{background:linear-gradient(0deg,#080c14f5,transparent 95%);padding-top:45vh}body.busLobby #online>div{max-width:none;max-height:53vh}}
-</style></head><body>
+.rulebox{margin:8px 0;background:#101824e8;border:1px solid #677384;padding:10px;text-align:left;max-width:100%;box-sizing:border-box}.rulebox summary{cursor:pointer;font-weight:800;color:#e6bd62}.rulebox h3{margin:12px 0 6px;color:#e6bd62}.rulebox label{display:grid;grid-template-columns:minmax(0,1fr) minmax(85px,110px);align-items:center;gap:8px;font-size:13px;margin:5px 0}.rulebox select{min-width:0;width:100%;max-width:100%;background:#222c3b;color:#fff;border:1px solid #687385;padding:5px;min-height:32px}.rulebox p{font-size:12px;margin:8px 0}.rulebox button{width:100%;min-height:34px}.rulebox [data-rule-note]{color:#e6bd62}.rulebox[hidden]{display:none!important}#online .rulebox select{min-height:32px;padding:4px}#select>div{max-height:96vh;overflow-y:auto} </style></head><body>
 <title>Turnfight Dojo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Barlow+Condensed:ital,wght@0,600;0,700;1,800;1,900&display=swap">
@@ -359,9 +359,9 @@ h1,h2,h3{margin:0}
 <section class="screen" id="profile" hidden aria-label="Fighter profile"><div class="profilePanel">
 <h1>Fighter <span class="gold">profile</span></h1><p id="profileStatus" role="status" aria-live="polite">Guest · play without an account.</p>
 <div id="profileEntry"><label>Username<input id="profileUser" maxlength="18" autocomplete="username" placeholder="Your fighter name"></label><label>Password<input id="profilePass" type="password" autocomplete="current-password" placeholder="At least 6 characters"></label><small>3–18 letters, numbers or underscores. No email required. Use a password unique to this game; there is no password recovery.</small><div class="profileActions"><button id="profileLogin">Log in</button><button id="profileRegister">Create account</button></div><h3>Guest tournament medals</h3><div id="guestTourStats" class="profileStats"></div><div id="guestMedals" class="tourMedals"></div><button id="profileGuest">Continue as guest</button></div>
-<div id="profileAccount" hidden><h2 id="profileName"></h2><h3>Vs Bots</h3><div id="profileComputer" class="profileStats"></div><h3>Online</h3><div id="profileOnline" class="profileStats"></div><h3>Tournaments</h3><div id="profileTourStats" class="profileStats"></div><div id="profileMedals" class="tourMedals"></div><div id="profileLegacy" hidden><h3>Previous results</h3><small>Earlier results were not separated by mode.</small><div id="profileLegacyStats" class="profileStats"></div></div><small>Counts wins and losses in completed online and vs computer fights. Draws, training, local PvP, AI vs AI and replays do not count.</small><button id="profileRetry">Sync now</button><button id="profileLogout">Log out</button></div>
+<div id="profileAccount" hidden><h2 id="profileName"></h2><h3>Vs Bots</h3><div id="profileComputer" class="profileStats"></div><h3>Online</h3><div id="profileOnline" class="profileStats"></div><h3>Tournaments</h3><div id="profileTourStats" class="profileStats"></div><div id="profileMedals" class="tourMedals"></div><div id="profileLegacy" hidden><h3>Previous results</h3><small>Earlier results were not separated by mode.</small><div id="profileLegacyStats" class="profileStats"></div></div><small>Counts completed online and vs bot matches. Mutators exclude wins/losses but still count KOs. Draws, training, local PvP and replays do not count.</small><button id="profileRetry">Sync now</button><button id="profileLogout">Log out</button></div>
 <button id="profileBack">Back</button></div></section>
-<section class="screen" id="tournament" hidden aria-label="Tournament"><div class="wardrobePanel"><h1>Tournament</h1><p id="tourSummary">Choose your challenge.</p><div id="tourSetup"><label>Difficulty <select id="tourDifficulty"><option value="challenger">Challenger · 4 fights</option><option value="combatant">Combatant · 6 fights</option><option value="champion">Champion · 8 fights</option></select></label><label>Fighting style <select id="tourStyle"><option value="kick">Kickboxing</option><option value="box">Boxing</option><option value="wres">Wrestling</option></select></label><p id="tourChallenge"></p><p>Win every fight to reach the final opponent. Full recovery between fights. A draw repeats the fight; a loss ends the run.</p><button class="arc primary" id="tourStart">Begin tournament</button><button id="tourResume" hidden>Resume saved tournament</button></div><div id="tourPreview" hidden><div id="tourSteps" class="tourSteps"></div><h2 id="tourOpponentName"></h2><p id="tourOpponentInfo"></p><p id="tourDialogue" style="font-style:italic;color:#d9ac59"></p><p id="tourAbility"></p><p id="tourCheckpoint"></p><button class="arc primary" id="tourFightNow">Fight</button><button id="tourAbandon">Abandon tournament</button><details id="tourDevTools" hidden><summary>Developer tools · practice run</summary><label>Force opponent <select id="tourDevChoice"><option value="chudley">Chudley (boss test)</option><option value="kelly">Kelly (boss test)</option><option value="bigliam">Big Liam (boss test)</option><option value="">Random special</option><option value="ao">Ao</option><option value="indece">Indece Xposure</option><option value="gentleman">The Teal Gentleman</option><option value="sunburn">Sunburn</option><option value="goblin">The Goblin</option><option value="specter">The Specter</option></select></label><button id="tourDevForce">Replace next opponent</button><p id="tourDevResult" role="status"></p></details></div><div id="tourResult" hidden><div id="tourResultMedal" aria-hidden="true"></div><h2 id="tourResultTitle"></h2><p id="tourResultNote" role="status"></p><div id="tourResultList"></div><button class="arc primary" id="tourAgain">New tournament</button><button id="tourResultProfile">View profile</button></div><div id="tourConfirm" hidden style="padding:12px;border:1px solid #d9ac59;background:#182331"><p id="tourConfirmText"></p><button id="tourConfirmYes" class="arc primary">Confirm</button><button id="tourConfirmNo">Cancel</button></div><button id="tourBack">Back</button></div></section>
+<section class="screen" id="tournament" hidden aria-label="Tournament"><div class="wardrobePanel"><h1>Tournament</h1><p id="tourSummary">Choose your challenge.</p><div id="tourSetup"><label>Difficulty <select id="tourDifficulty"><option value="challenger">Challenger · 4 fights</option><option value="combatant">Combatant · 6 fights</option><option value="champion">Champion · 8 fights</option></select></label><label>Fighting style <select id="tourStyle"><option value="kick">Kickboxing</option><option value="box">Boxing</option><option value="wres">Wrestling</option></select></label><p id="tourChallenge"></p><p>Win every fight to reach the final opponent. Full recovery between fights. A draw repeats the fight; a loss ends the run.</p><p>Regular fights: 30% chance of a custom rule, 5% chance of a mutator. Bosses use standard rules.</p><button class="arc primary" id="tourStart">Begin tournament</button><button id="tourResume" hidden>Resume saved tournament</button></div><div id="tourPreview" hidden><div id="tourSteps" class="tourSteps"></div><h2 id="tourOpponentName"></h2><p id="tourOpponentInfo"></p><p id="tourDialogue" style="font-style:italic;color:#d9ac59"></p><p id="tourAbility"></p><p id="tourRulesNote" style="color:#e9d6a7;line-height:1.45"></p><p id="tourCheckpoint"></p><button class="arc primary" id="tourFightNow">Fight</button><button id="tourAbandon">Abandon tournament</button><details id="tourDevTools" hidden><summary>Developer tools · practice run</summary><label>Force opponent <select id="tourDevChoice"><option value="chudley">Chudley (boss test)</option><option value="kelly">Kelly (boss test)</option><option value="bigliam">Big Liam (boss test)</option><option value="">Random special</option><option value="ao">Ao</option><option value="indece">Indece Xposure</option><option value="gentleman">The Teal Gentleman</option><option value="sunburn">Sunburn</option><option value="goblin">The Goblin</option><option value="specter">The Specter</option></select></label><button id="tourDevForce">Replace next opponent</button><p id="tourDevResult" role="status"></p></details></div><div id="tourResult" hidden><div id="tourResultMedal" aria-hidden="true"></div><h2 id="tourResultTitle"></h2><p id="tourResultNote" role="status"></p><div id="tourResultList"></div><button class="arc primary" id="tourAgain">New tournament</button><button id="tourResultProfile">View profile</button></div><div id="tourConfirm" hidden style="padding:12px;border:1px solid #d9ac59;background:#182331"><p id="tourConfirmText"></p><button id="tourConfirmYes" class="arc primary">Confirm</button><button id="tourConfirmNo">Cancel</button></div><button id="tourBack">Back</button></div></section>
 <section class="screen" id="settings" hidden aria-label="Settings"><div class="wardrobePanel settingsPanel"><h1>Settings</h1><p>Preferences · saved automatically</p>
 <label>Master volume <input id="setMaster" type="range" min="0" max="100"></label>
 <label>Sound effects <input id="setSfx" type="range" min="0" max="100"></label>
@@ -397,7 +397,7 @@ h1,h2,h3{margin:0}
    <label id="lobbyArenaLabel">Arena <select id="onlineArena"><option value="dojo">Dojo</option><option value="ring">Ring</option><option value="roof">Rooftop</option><option value="alley">Alley</option><option value="subway">Subway</option></select></label>
    <label>Your fighting style <select id="onlineStyle"><option value="kick">Kickboxing</option><option value="box">Boxing</option><option value="wres">Wrestling</option></select></label><div id="lobbyPlayers"></div><div id="lobbyTaunts"><button id="lobbyTaunt0"></button><button id="lobbyTaunt1"></button></div>
   </div>
-  <button class="arc primary" id="startOnline" hidden>Start fight</button>
+  <details id="onlineRulesBox" class="rulebox" hidden><summary>Custom rules &amp; Mutators</summary><div id="onlineRuleFields"></div></details><button class="arc primary" id="startOnline" hidden>Start fight</button>
  </div>
  <button id="leaveOnline">Back to title</button>
  <p class="online-note">Both players need an internet connection. Room codes are private; only share yours with the person you want to play.</p>
@@ -421,7 +421,7 @@ h1,h2,h3{margin:0}
   <div class="seg lv" data-side="1"><b id="lvl1"></b><button data-lv="easy">Easy</button><button data-lv="normal">Normal</button><button data-lv="hard">Hard</button><button data-lv="expert">Expert</button></div>
  </div>
  <div class="seg" id="styleseg"><b>TURN STYLE</b><button data-style="both">Plan, then clash</button><button data-style="alt">Take turns</button></div>
- <div class="footrow"><button id="back">Back</button><button id="fight" class="arc primary">Fight!</button></div>
+ <details id="offlineRulesBox" class="rulebox"><summary>Custom rules &amp; Mutators</summary><div id="offlineRuleFields"></div></details><div class="footrow"><button id="back">Back</button><button id="fight" class="arc primary">Fight!</button></div>
 </div></section>
 <section class="screen" id="pause" hidden aria-label="Paused"><div class="stack center">
  <h1 class="gold">Paused</h1>
@@ -492,6 +492,13 @@ const TAUNTS={beckon:"Come on!",flex:"Flex",salute:"Salute",shrug:"Shrug",victor
 const DEFAULT_OUTFIT={taunt1:"beckon",taunt2:"flex",headColor:'auto',shirtColor:'auto',legsColor:'auto',handsColor:'auto',accentColor:'auto',skin:'#dead85',head:'bandana',shirt:'vest',legs:'shorts',hands:'none'};
 function cleanOutfit(v){v=v||{};const o={...DEFAULT_OUTFIT};if(typeof v.skin==='string'&&/^#[0-9a-f]{6}$/i.test(v.skin))o.skin=v.skin;for(const [k,opts] of Object.entries({head:['bald','bandana','cap','top','beanie','headband','bucket'],shirt:['none','vest','tee','suit','long','hoodie','jersey'],legs:['boxers','shorts','jeans','fancy','track','cargo'],hands:['none','wraps','gloves','fingerless']}))if(opts.includes(v[k]))o[k]=v[k];for(const k of WARD_COLORS)if(typeof v[k]==='string'&&/^#[0-9a-f]{6}$/i.test(v[k]))o[k]=v[k];for(const k of ["taunt1","taunt2"])if(Object.hasOwn(TAUNTS,v[k]))o[k]=v[k];if(o.taunt1===o.taunt2)o.taunt2=Object.keys(TAUNTS).find(k=>k!==o.taunt1);return o;}
 let outfit=cleanOutfit(null);try{outfit=cleanOutfit(JSON.parse(localStorage.getItem('tfdojoOutfit')))}catch(e){}
+const RULE_DEFAULTS=Object.freeze({turnLimit:50,health:100,stamina:true,fractures:true,damage:1,attackForce:1,knockbackForce:1,head:'normal',arms:'normal',glass:false});
+function cleanRules(v){v=v||{};const r={...RULE_DEFAULTS};for(const [k,vals] of Object.entries({turnLimit:[30,50,100],health:[50,75,100,150,200],damage:[.5,1,1.5,2],attackForce:[.5,1,1.5,2],knockbackForce:[.5,1,1.5,2],head:['normal','big','small'],arms:['normal','one','none']}))if(vals.includes(v[k]))r[k]=v[k];for(const k of ['stamina','fractures','glass'])if(typeof v[k]==='boolean')r[k]=v[k];return r;}
+const rulesOf=g=>g?.rules||RULE_DEFAULTS;
+const mutated=r=>{r=cleanRules(r);return r.head!=='normal'||r.arms!=='normal'||r.glass;};
+const armMissing=(f,n)=>f?.arms==='none'||(f?.arms==='one'&&n==='lh');
+const jointMissing=(f,j)=>((j===4||j===5)&&armMissing(f,'lh'))||((j===7||j===8)&&armMissing(f,'rh'));
+const headScale=f=>f?.headScale||1;
 const Sim = (() => {
 const BREAK_AGE=2, DT = 1/120, TURN_STEPS = 72, RING = 3.0, MAX_TURNS = 50;
 const J = {head:0,chest:1,pelvis:2,shL:3,elL:4,haL:5,shR:6,elR:7,haR:8,hipL:9,knL:10,ftL:11,hipR:12,knR:13,ftR:14};
@@ -623,21 +630,21 @@ function startTech(g,i,run,m){
 function techHit(g,i,o){
   const me=g.fighters[i], opp=g.fighters[1-i], run=g.run[i];
   const joint=o.joint??1, at=opp.p[joint].slice();if(opp.chudley)opp.chudWasKneeling=kneeling(opp);
-  const blocked = !o.noBlock && opp.down<=0 && ['lh','rh'].some(h=>g.run[1-i].o.limbs[h].type==='block');
+  const blocked = !o.noBlock && opp.down<=0 && ['lh','rh'].some(h=>!armMissing(opp,h)&&g.run[1-i].o.limbs[h].type==='block');
   let dmg=o.dmg*(run.power??1)*(blocked?(o.blockSoak??.5):1);if(opp.kelly&&opp.kellyPhase===2&&joint===0)dmg*=.35;
   const hx=opp.x-me.x, hz=opp.z-me.z, hl=Math.hypot(hx,hz)||1, dir=[hx/hl,0,hz/hl];
   hurt(g,1-i,Math.max(1,Math.round(dmg)),blocked?'block':(o.kind||'punch'),at,TECH[run.tech]?.finale);
   const hit=g.events[g.events.length-1];
   Object.assign(hit,{joint, by:i, limb:'rh', dir, tech:run.tech});
   if (unstoppable(g,1-i)) return hit;       // they shrug it off
-  const crit = !blocked && hit.dmg>=CRIT_DMG && canCrit(g,i);
+  const crit = !blocked && hit.dmg>=critThreshold(g) && canCrit(g,i);
   const brace=crit&&gentlemanBrace(g,1-i,joint);
   if (brace) { /* hat-breaking fracture absorbs the impact */ }
   else if (o.knock && !(blocked && o.blockStands) && !(opp.bigliam && crit)) {
     g.grips=[];
     knockDown(g,1-i,o.knock);
-    const push=(o.push??2.6)*(opp.bigliam?.14:1);
-    for (let j=0;j<15;j++) { const high=j<=8; opp.v[j]=add(opp.v[j], [dir[0]*push*(high?1:.35), (high?(o.lift??.8):.9)*(opp.bigliam?.22:1), dir[2]*push*(high?1:.35)]); }
+    const force=rulesOf(g).attackForce,push=(o.push??2.6)*(opp.bigliam?.14:1)*force;
+    for (let j=0;j<15;j++) { const high=j<=8; opp.v[j]=add(opp.v[j], [dir[0]*push*(high?1:.35), (high?(o.lift??.8):.9)*(opp.bigliam?.22:1)*force, dir[2]*push*(high?1:.35)]); }
     opp.slide=[dir[0]*push*.6, dir[2]*push*.6];
   } else react(g,1-i,joint,[dir[0],dir[2]],dmg,blocked);
   if(opp.chudley&&joint>=9&&!blocked)chudKneel(g,1-i,joint);
@@ -749,7 +756,7 @@ function runTech(g,i){
       const d=run.o.dir||[0,1], {r}=basis({fx:run.face[0], fz:run.face[1]}), l=Math.hypot(d[0],d[1])||1;
       const dir=[r[0]*d[0]/l+run.face[0]*d[1]/l, 0, r[2]*d[0]/l+run.face[1]*d[1]/l], resist=opp.bigliam?.22:1;
       opp.flung=.9*resist; opp.grounded=false; opp.thrownFall=true;
-      for (let j=0;j<15;j++) opp.v[j]=add(opp.v[j], [dir[0]*4.6*pw*resist, 2.4*(opp.bigliam?.4:1), dir[2]*4.6*pw*resist]);
+      for (let j=0;j<15;j++) opp.v[j]=add(opp.v[j], [dir[0]*4.6*pw*resist, 2.4*(opp.bigliam?.4:1)*rulesOf(g).knockbackForce, dir[2]*4.6*pw*resist]);
       me.fx=run.face[0]; me.fz=run.face[1];
       hurt(g,1-i,Math.max(1,Math.round(6*pw)),'throw',opp.p[1]);
       return;
@@ -757,11 +764,11 @@ function runTech(g,i){
     opp.flung=opp.bigliam?.12:.3;
     if (m==='suplex') {
       // up and over backwards, both of them
-      const resist=opp.bigliam?.22:1;
-      for (let j=0;j<15;j++) opp.v[j]=add(opp.v[j], [-fw[0]*2.6*resist, (j<=8?3.2:2.2)*(opp.bigliam?.4:1), -fw[2]*2.6*resist]);
+      const resist=(opp.bigliam?.22:1)*rulesOf(g).knockbackForce;
+      for (let j=0;j<15;j++) opp.v[j]=add(opp.v[j], [-fw[0]*2.6*resist, (j<=8?3.2:2.2)*(opp.bigliam?.4:1)*rulesOf(g).knockbackForce, -fw[2]*2.6*resist]);
       knockDown(g,i,.8); me.grounded=true; me.floorCd=1.6;
       for (let j=0;j<=8;j++) me.v[j]=add(me.v[j], [-fw[0]*1.6, 0, -fw[2]*1.6]);
-      opp.slam={dmg:Math.round(20*pw), age:-12, drive:[-fw[0]*1.4,-6,-fw[2]*1.4]};
+      opp.slam={dmg:Math.round(20*pw), age:-12, drive:[-fw[0]*1.4*rulesOf(g).knockbackForce,-6*rulesOf(g).knockbackForce,-fw[2]*1.4*rulesOf(g).knockbackForce]};
     }
     g.events.push({victim:1-i, dmg:0, kind:'lifted', tech:m, at:opp.p[1].slice(), step:s});
   }
@@ -973,7 +980,8 @@ function makeFighter(x, fx, style){
 }
 // A single hit this big breaks something. Each attacker can do it once every CRIT_EVERY turns.
 const CRIT_DMG=20, CRIT_EVERY=2;
-const canCrit=(g,i)=>!g.menuDemo&&g.turn-(g.crit[i]??-99)>=CRIT_EVERY;
+const critThreshold=g=>rulesOf(g).glass?10:CRIT_DMG;
+const canCrit=(g,i)=>!g.menuDemo&&rulesOf(g).fractures&&g.turn-(g.crit[i]??-99)>=CRIT_EVERY;
 // dojo: a round mat, stepping out costs health. ring: a small square with ropes. roof: a square with a drop all round.
 const ARENAS={dojo:{r:RING}, ring:{half:2.2}, inferno:{half:3}, roof:{half:4.2}, alley:{half:2.55}, subway:{half:6,depth:2.25,benches:[-5.5,5.5],pillars:[-4.65,-1.85,1.85,4.65].flatMap(x=>[-1.48,1.48].map(z=>[x,z]))}};
 // where a chosen step may end: you can't walk through ropes or off a roof by choice
@@ -990,7 +998,7 @@ function alleyProps(){return [
  ['tyre',-1.65,1.85,.30,.75,.15,.1],['barrel',1.92,.05,.27,1.25,.62,.15]
  ].map(([kind,x,z,r,m,h,yaw])=>{const p={kind,x,z,r,m,h,yaw,vx:0,vz:0,spin:0,tilt:0,tip:0};containAlleyProp(p,ARENAS.alley.half);return p;});}
 function subwayProps(){return [...[[-5.25,.8],[-3.2,-1.65],[.65,1.65],[3.25,.85],[5.2,-.8]].map(([x,z])=>['cone',x,z,.19,.35,.49]),['bin',-4.0,1.48,.27,1.4,.72],['bin',4.0,-1.48,.27,1.4,.72]].map(([kind,x,z,r,m,h])=>({kind,x,z,r,m,h,yaw:0,vx:0,vz:0,spin:0,tilt:0,tip:0}));}
-function newGame(arena, styles=[]){ return {props:arena==='alley'?alleyProps():arena==='subway'?subwayProps():[],arena:ARENAS[arena]?arena:'dojo', crit:[null,null], turn:1, step:0, fighters:[makeFighter(-.6,1,styles[0]), makeFighter(.6,-1,styles[1])], grips:[], events:[], lock:null, over:null}; }
+function newGame(arena, styles=[], rules){ const r=cleanRules(rules);const g={rules:r,props:arena==='alley'?alleyProps():arena==='subway'?subwayProps():[],arena:ARENAS[arena]?arena:'dojo', crit:[null,null], turn:1, step:0, fighters:[makeFighter(-.6,1,styles[0]), makeFighter(.6,-1,styles[1])], grips:[], events:[], lock:null, over:null};for(const f of g.fighters){f.hp=f.hpMax=r.health;f.arms=r.arms;f.headScale=r.head==='big'?1.65:r.head==='small'?.60:1;for(const [n,L] of Object.entries(LIMBS))if(L.arm&&armMissing(f,n)){f.p[L.mid]=f.p[L.root].slice();f.p[L.end]=f.p[L.root].slice();}}return g; }
 function defaultOrders(){ return {move:'hold', step:[0,0], duck:false, limbs:Object.fromEntries(Object.keys(LIMBS).map(n=>[n,{type:'guard'}]))}; }
 
 function ik(S, T, a, b, pole){
@@ -1005,7 +1013,7 @@ const SWAY=[1.25,1,.38,.95,.8,.7,.95,.8,.7,.32,.1,0,.32,.1,0];
 
 // Hit reactions live on the fighter, so whatever is left carries into the next turn.
 function react(g, v, joint, dir, dmg, blocked){
-  const m = clamp(dmg/(blocked?3:11) + .2, .4, 1.4);
+  const m = clamp(dmg/(blocked?3:11) + .2, .4, 1.4)*rulesOf(g).attackForce;
   const f=g.fighters[v];
   const push=(key,k,cap)=>{ const a=f[key][0]+dir[0]*k, b=f[key][1]+dir[1]*k, l=Math.hypot(a,b), s=l>cap?cap/l:1; f[key]=[a*s,b*s]; };
   const head=joint===0, leg=joint>=9, arm=[4,5,7,8].includes(joint), shoulder=joint===3||joint===6;
@@ -1054,12 +1062,12 @@ function throwOpponent(g,i,d,power){
   const l=Math.hypot(d[0],d[1])||1, side=d[0]/l, ahead=d[1]/l;
   const dir=add(mul(r,side), mul(fw,ahead));
   const up=.45 + Math.max(0,-ahead)*.55;   // going behind you means going over you
-  const resist=v.bigliam?.22:1;
+  const resist=(v.bigliam?.22:1)*rulesOf(g).knockbackForce;
   g.grips=g.grips.filter(k=>k.by!==i);
   knockDown(g,1-i,1.5); if(!v.chudley||v.chudFall){v.down=1.5;v.flung=.9*resist;} v.grounded=false; v.thrownFall=true;
   for (let j=0;j<15;j++) {
     const high = j<=8 ? 1 : .55, lift = j<=8 ? up : up*.8+.2;
-    v.v[j]=[v.v[j][0]+dir[0]*2.6*power*high*resist, v.v[j][1]+lift*3.2*power*(v.bigliam?.4:1), v.v[j][2]+dir[2]*2.6*power*high*resist];
+    v.v[j]=[v.v[j][0]+dir[0]*2.6*power*high*resist, v.v[j][1]+lift*3.2*power*(v.bigliam?.4:1)*rulesOf(g).knockbackForce, v.v[j][2]+dir[2]*2.6*power*high*resist];
   }
   hurt(g,1-i,Math.round(7*power),'throw',v.p[1]);
 }
@@ -1089,6 +1097,7 @@ const GROUND_MOVES=['stomp','soccer','pound','drop'];
 const COUNTERS=['cBlow','cCatch','cSweep'];
 function specials(g,i){
   const all=wresSpecials(g,i,allSpecials(g,i));
+  const f=g.fighters[i];if(f.arms==='none'||f.arms==='one'){const banned=f.arms==='none'?['cBlow','cCatch','pound','drop','hammer','grapple','suplex','swing','piledriver','ankle','twist','release','press','reversal','cover']:['hammer','grapple','suplex','piledriver','ankle','twist','release','press','reversal'];for(const k in all)all[k]=all[k].filter(m=>!banned.includes(m));}
   if (STYLES[g.fighters[i].style].legs) return all;
   for (const k in all) all[k]=all[k].filter(m=>!LEG_SPECIALS.includes(m));
   return all;
@@ -1206,20 +1215,22 @@ function spend(g,i,run){
   if (run.ground && run.ground.startsWith('roll')) cost+=5;
   if (run.special==='drop') cost+=24;
   if (run.counter) cost=0;                    // countering is free
+  if(!rulesOf(g).stamina){run.cost=0;run.rest=true;run.power=1;f.sta=100;return;}
   run.cost=cost; run.rest = !cost && !run.counter && !g.lock;
   // too tired still lets you act, just weaker (down to half strength)
   run.power = cost>f.sta ? .5 + .5*f.sta/cost : 1;
   f.sta=Math.max(0,f.sta-cost);
 }
 
-function canTaunt(g,i){const f=g.fighters[i];return !g.over&&!g.lock&&!f.ko&&f.down<=0&&!kneeling(f)&&!(f.flung>0)&&!g.grips.some(k=>!k.dead);}
+function canTaunt(g,i){const f=g.fighters[i];return f.arms!=='none'&&!g.over&&!g.lock&&!f.ko&&f.down<=0&&!kneeling(f)&&!(f.flung>0)&&!g.grips.some(k=>!k.dead);}
 function startTurn(g, orders){
+  if(!rulesOf(g).stamina)g.fighters.forEach(f=>f.sta=100);
   // practice: nobody stays hurt, and the dummy never tires
   if (g.practice) g.fighters.forEach((f,i)=>{ f.hp=100; if (i===1 || g.practice.freeStamina) f.sta=100; });
   if(g.tourSpecial && !g.lock && g.fighters[1].down<=0 && !g.fighters[1].ko && !kneeling(g.fighters[1]) && !g.grips.length){
     const f=g.fighters[1], v=g.fighters[0];
     if(g.tourSpecial==='sunburn' && g.turn%3!==0){orders=orders.slice();const o=defaultOrders();o.duck=true;o.step=[g.turn%2?.75:-.75,-.18];orders[1]=o;}
-    if(g.tourSpecial==='goblin' && (g.turn-1)%4===0){orders=orders.slice();const o=defaultOrders();o.limbs.lh={type:'grab',part:3};o.limbs.rh={type:'grab',part:6};orders[1]=o;}
+    if(g.tourSpecial==='goblin' && f.arms!=='none' && (g.turn-1)%4===0){orders=orders.slice();const o=defaultOrders();o.limbs.lh={type:'grab',part:3};o.limbs.rh={type:'grab',part:6};orders[1]=o;}
   }
   if(g.fighters[1].chudley&&!g.lock&&!g.fighters[1].ko&&!kneeling(g.fighters[1])&&g.fighters[1].down<=0){
     const held=gripsBy(g,1);if(held.length){orders=orders.slice();const o=defaultOrders();for(const k of held)o.limbs[k.limb]={type:'hold'};orders[1]=o;}
@@ -1234,6 +1245,7 @@ function startTurn(g, orders){
     const run = {o: JSON.parse(JSON.stringify(o)), done:{}, aim:{}};
     if(run.o.taunt){const a=cleanOutfit(g.fighters[i].outfit);if(canTaunt(g,i)&&[a.taunt1,a.taunt2].includes(run.o.taunt)){const taunt=run.o.taunt;run.o=defaultOrders();run.o.taunt=taunt;run.taunt=taunt;}else delete run.o.taunt;}
     o=run.o;
+    for(const [n,ord] of Object.entries(o.limbs)){if(LIMBS[n].arm&&armMissing(g.fighters[i],n))o.limbs[n]={type:'guard'};else if(jointMissing(g.fighters[1-i],ord.part))ord.part=1;}
     for (const [n,ord] of Object.entries(run.o.limbs)) if (ord.part!=null) run.aim[n]=g.fighters[1-i].p[ord.part].slice();
     if (o.move==='break') for (const k of g.grips) if (k.by!==i && (k.age>=BREAK_AGE || (g.fighters[k.by].chudley&&k.age>=1))) k.dead = true;
     for (const [name, ord] of Object.entries(o.limbs)) {
@@ -1268,8 +1280,8 @@ function startTurn(g, orders){
   for (const f of g.fighters) f.counter=null;     // an opening lasts one turn
   g.grips = g.grips.filter(k=>!k.dead);
   g.run.forEach((run,i)=>footwork(g,i,run));
-  g.run.forEach((run,i)=>spend(g,i,run));
-  if(g.tourSpecial==='goblin'&&(g.turn-1)%4===0&&!g.lock&&!g.grips.length&&g.fighters[1].down<=0&&!kneeling(g.fighters[1])&&g.run[1].o.limbs.lh.type==='grab'){
+  g.run.forEach((run,i)=>{for(const n of ['lh','rh'])if(armMissing(g.fighters[i],n)){run.o.limbs[n]={type:'guard'};run.done[n]=true;delete run.aim[n];}spend(g,i,run);});
+  if(g.tourSpecial==='goblin'&&(g.turn-1)%4===0&&!g.lock&&!g.grips.length&&g.fighters[1].down<=0&&!kneeling(g.fighters[1])&&['lh','rh'].some(n=>!armMissing(g.fighters[1],n)&&g.run[1].o.limbs[n].type==='grab')){
     const run=g.run[1];run.goblinLeap=true;run.rush={at:1,follow:.55,speed:6,until:.65,left:3.6};delete run.dest;
   }
 }
@@ -1571,6 +1583,7 @@ function step(g){
     if (held && f.down<=0) s *= .75;
     f.daze=Math.max(0,f.daze-DT); f.floorCd=Math.max(0,f.floorCd-DT);
     for (let j=0;j<15;j++){
+      if(jointMissing(f,j)){const root=j<=5?3:6;f.p[j]=f.p[root].slice();f.v[j]=f.v[root].slice();continue;}
       const pw = fl[j] ? fl[j][1] : power[j]*(f.down>0?0:1);
       if (fl[j]) T[j]=fl[j][0];
       const sj = fl[j] ? fl[j][1] : s*(1-f.weak[j]);
@@ -1608,16 +1621,17 @@ function step(g){
   const vel = F.map(f=>f.v.map(v=>v.slice()));
   for (let it=0;it<4;it++){
     for (const f of F) for (const [a,b,rest] of (f.chudley?chudBones:BONES)) {
-      const d=sub(f.p[b],f.p[a]), l=len(d)||1e-6, diff=(l-rest)/l, wa=1/MASS[a], wb=1/MASS[b], w=wa+wb;
+      if(jointMissing(f,a)||jointMissing(f,b))continue;const d=sub(f.p[b],f.p[a]), l=len(d)||1e-6, diff=(l-rest)/l, wa=1/MASS[a], wb=1/MASS[b], w=wa+wb;
       f.p[a]=add(f.p[a], mul(d, diff*wa/w)); f.p[b]=sub(f.p[b], mul(d, diff*wb/w));
     }
     solveGrips(g);
     for (const f of F) for (let j=0;j<15;j++) {
       if (f.fell) break;      // nothing under them any more
-      const r = j===0?.13:.07;
+      if(jointMissing(f,j))continue;const r = j===0?.13*headScale(f):.07;
       if (f.p[j][1]<r) { f.p[j][1]=r; if (f.down>0) { f.p[j][0]=lerp(f.p[j],prev[F.indexOf(f)][j],.3)[0]; f.p[j][2]=lerp(f.p[j],prev[F.indexOf(f)][j],.3)[2]; } }
     }
   }
+  for(const f of F)for(const j of [4,5,7,8])if(jointMissing(f,j)){f.p[j]=f.p[j<=5?3:6].slice();f.v[j]=f.v[j<=5?3:6].slice();}
   collide(g, vel);
   if (g.step===Math.floor(TURN_STEPS*.72)) for (let i=0;i<2;i++) overswing(g,i);
   for (let i=0;i<2;i++){
@@ -1645,13 +1659,13 @@ function step(g){
         const joint=f.p[0][1]<f.p[1][1]?0:1;
         hurt(g,i,f.slam.dmg,'floor',f.p[joint],f.slam.finale);
         if (f.slam.finale) g.events[g.events.length-1].tech='piledriver';
-        if (f.slam.dmg>=CRIT_DMG && canCrit(g,1-i)) {
+        if ((rulesOf(g).damage===1?f.slam.dmg:g.events[g.events.length-1].dmg)>=critThreshold(g) && canCrit(g,1-i)) {
           g.crit[1-i]=g.turn;
           const brace=gentlemanBrace(g,i,joint);
           detachHat(g,i,joint,[f.fx,f.fz]);
           Object.assign(g.events[g.events.length-1], {crit:true, joint, by:1-i, dir:[0,-1,0]});
           // hits the mat hard enough to bounce
-          if(!brace&&!f.bigliam){for (let j=0;j<=8;j++) f.v[j]=add(f.v[j],[0,2.6,0]);f.flung=.3;}
+          if(!brace&&!f.bigliam){for (let j=0;j<=8;j++) f.v[j]=add(f.v[j],[0,2.6*rulesOf(g).knockbackForce,0]);f.flung=.3;}
         }
         f.slam=null; f.grounded=true; f.floorCd=1.2;
       }
@@ -1736,7 +1750,7 @@ function propStep(g,h,depth){
   // Tipped objects retain a low collision profile; the bike has a longer footprint.
   const height=p.h*(1-.66*p.tilt), rad=p.r*(1+.25*p.tilt);
   for(const f of g.fighters)for(let j=0;j<15;j++){
-   const q=f.p[j], v=f.v[j];if(q[1]>height+.12||q[1]<-.1)continue;
+   if(jointMissing(f,j))continue;const q=f.p[j], v=f.v[j];if(q[1]>height+.12||q[1]<-.1)continue;
    const dx=p.x-q[0],dz=p.z-q[2],d=Math.hypot(dx,dz),reach=rad+.11;
    if(d>=reach)continue;
    const nx=d>.0001?dx/d:1,nz=d>.0001?dz/d:0;
@@ -1785,7 +1799,7 @@ function subwayStep(g){
   for(const side of [-1,1]){const over=Math.max(...f.p.map(p=>side*p[0]))-5.86;if(over>0){for(let j=0;j<15;j++){f.p[j][0]-=side*over;if(f.v[j][0]*side>0)f.v[j][0]=0;}if(f.slide[0]*side>0)f.slide[0]=0;}}
   f.x=clamp(f.x,-5.75,5.75);
   const stance=subwayPush(f.x,f.z,.26);f.x=stance[0];f.z=stance[1];
-  for(let j=0;j<15;j++){const p=f.p[j],v=f.v[j],q=subwayPush(p[0],p[2],j===0?.14:j===1||j===2?.17:.09,p[1]),dx=q[0]-p[0],dz=q[1]-p[2],d=Math.hypot(dx,dz);if(d>1e-6){p[0]=q[0];p[2]=q[1];const inward=(v[0]*dx+v[2]*dz)/d;if(inward<0){v[0]-=inward*dx/d;v[2]-=inward*dz/d;}}}
+  for(let j=0;j<15;j++){if(jointMissing(f,j))continue;const p=f.p[j],v=f.v[j],q=subwayPush(p[0],p[2],j===0?.14*headScale(f):j===1||j===2?.17:.09,p[1]),dx=q[0]-p[0],dz=q[1]-p[2],d=Math.hypot(dx,dz);if(d>1e-6){p[0]=q[0];p[2]=q[1];const inward=(v[0]*dx+v[2]*dz)/d;if(inward<0){v[0]-=inward*dx/d;v[2]-=inward*dz/d;}}}
   if(Math.abs(f.p[2][2])>2.33)fall(g,i);
  }
  propStep(g,6,2.25);
@@ -1868,6 +1882,7 @@ function solveGrips(g){
 }
 
 function hurt(g,i,dmg,kind,at,fromFinale){
+  if(rulesOf(g).damage!==1&&kind!=='ringout')dmg=Math.max(1,Math.round(dmg*rulesOf(g).damage));
   if (g.run?.[i]?.unstoppable && kind!=='ringout' && kind!=='recoil') dmg=Math.max(1,Math.round(dmg*UN_SOAK));
   const by=g.fighters[1-i];
   // landing things feeds the wrestler's finale
@@ -1883,7 +1898,7 @@ function knockDown(g,i,secs){
   g.events.push({victim:i, dmg:0, kind:'down', at:f.p[1].slice(), step:g.step});
 }
 
-function bossRadius(f,c){if(!f.bigliam)return c[3];const j=c[0];return c[3]*(j===0?1.12:j===1||j===2?1.52:j>=9?1.32:1.22);}
+function bossRadius(f,c){if(!f.bigliam)return c[3]*(c[0]===0?headScale(f):1);const j=c[0];return c[3]*(j===0?1.12:j===1||j===2?1.52:j>=9?1.32:1.22);}
 function collide(g, vel){
   const [A,B]=g.fighters;
   const at=(f,c)=>c[0]===c[1]?f.p[c[0]]:lerp(f.p[c[0]],f.p[c[1]],c[2]);
@@ -1892,13 +1907,14 @@ function collide(g, vel){
     const me=g.fighters[i], opp=g.fighters[1-i], run=g.run[i];
     for (const [n,L] of Object.entries(LIMBS)) {
       const ord=run.o.limbs[n];
+      if(L.arm&&armMissing(me,n))continue;
       const kicking = run.ground==='upkick'||run.ground==='sweepUp';
       if (run.done[n] || gripOf(g,i,n) || (me.down>0 && !kicking) || opp.ko) continue;
       if (run.special==='pound' && n==='rh' && g.step<TURN_STEPS*.5) continue;
       if (ord.type==='grab' && L.arm) {
         if (unstoppable(g,1-i)) continue;
         let best=null, bd=run.counter==='cCatch'?.55:.30;
-        for (let j=0;j<15;j++) { const d=len(sub(me.p[L.end],opp.p[j])) - (ord.part===j?.08:0); if (d<bd) {bd=d; best=j;} }
+        for (let j=0;j<15;j++) { if(jointMissing(opp,j))continue;const d=len(sub(me.p[L.end],opp.p[j])) - (ord.part===j?.08:0); if (d<bd) {bd=d; best=j;} }
         if (best!=null) {
           g.grips.push({by:i, limb:n, joint:best, born:g.step, then:ord.then||null, rest:clamp(len(sub(me.p[L.end],opp.p[best])),.08,.18), age:0});
           run.done[n]=true; g.events.push({victim:1-i,dmg:0,kind:run.counter?'caught':'grab',at:opp.p[best].slice(),step:g.step});
@@ -1911,8 +1927,9 @@ function collide(g, vel){
       if (pu && g.step < TURN_STEPS*{hook:.14,upper:.17,hay:.27}[ord.punch]) continue;
       let found=null;
       for (const pj of L.parts) {
-        const pr = L.head ? .135 : L.knee ? .095 : pj===L.end ? .095 : .075;
+        const pr = L.head ? .135*headScale(me) : L.knee ? .095 : pj===L.end ? .095 : .075;
         for (const c of COL) {
+          if(jointMissing(opp,c[0])||jointMissing(opp,c[1]))continue;
           // loose arms don't stop a strike; only a raised guard does (or aiming at the arm)
           const armCol=[4,7,5,8].includes(c[0]) && !(ord.part>=3&&ord.part<=8);
           if (armCol) continue;
@@ -1967,7 +1984,7 @@ function collide(g, vel){
       // a boxer's high guard takes some off any head or body hit; hooks and uppercuts find a way round it
       let guarded=false;
       if (!blocked && !run.counter && opp.style==='box' && opp.down<=0 && joint<=2 && !(pu && ord.punch!=='hay')) {
-        const home=['lh','rh'].filter(h=>g.run[1-i].o.limbs[h].type==='guard' && !gripOf(g,1-i,h)).length;
+        const home=['lh','rh'].filter(h=>!armMissing(opp,h)&&g.run[1-i].o.limbs[h].type==='guard' && !gripOf(g,1-i,h)).length;
         if (home) { dmg*=1-HIGH_GUARD*home; guarded=true; }
       }
       if (covering) dmg=Math.min(3, Math.max(1, dmg*.25));   // a tight shell soaks nearly everything
@@ -1979,6 +1996,7 @@ function collide(g, vel){
       hurt(g,1-i,dmg,blocked?'block':(L.arm?'punch':L.head?'headbutt':L.knee?'knee':'kick'),q);
       // for the picture only: who hit, with what, and which way
       const hit=Object.assign(g.events[g.events.length-1], {joint, by:i, limb:n, dir:norm(vel[i][found.pj])});
+      if(rulesOf(g).damage!==1)dmg=hit.dmg;
       if (guarded) hit.guarded=true;
       if (low) hit.low=true;
       if (!blocked && dmg>=6) g.run[1-i].rattled=true;
@@ -1996,8 +2014,8 @@ function collide(g, vel){
         them.cancelled=true; g.grips=g.grips.filter(k=>k.by!==1-i);
         g.events.push({victim:1-i,dmg:0,kind:'cancel',at:q.slice(),step:g.step});
       }
-      const brace=!blocked&&!solid&&dmg>=CRIT_DMG&&canCrit(g,i)&&gentlemanBrace(g,1-i,joint);
-      const imp = (brace?.04:1)*Math.min(closing,6)*(blocked?.25:1)*weight*(pu&&ord.punch==='hay'?1.5:1)*(solid?.2:1)*heavy;
+      const brace=!blocked&&!solid&&dmg>=critThreshold(g)&&canCrit(g,i)&&gentlemanBrace(g,1-i,joint);
+      const imp = rulesOf(g).attackForce*(brace?.04:1)*Math.min(closing,6)*(blocked?.25:1)*weight*(pu&&ord.punch==='hay'?1.5:1)*(solid?.2:1)*heavy;
       const push=[nrm[0], pu&&ord.punch==='upper'?.9:Math.max(nrm[1],-.2), nrm[2]];
       opp.v[joint]=add(opp.v[joint], mul(push, imp*.8));
       for (const j of [1,2,0]) opp.v[j]=add(opp.v[j], mul(push, imp*.18));
@@ -2012,9 +2030,9 @@ function collide(g, vel){
       }
       if (arm && !blocked && raw>=5) g.grips=g.grips.filter(k=>!(k.by===1-i && LIMBS[k.limb].parts.includes(joint)));
       if ((run.ground==='sweepUp' || run.counter==='cSweep') && joint>=9) { knockDown(g,1-i,1.35); g.grips=g.grips.filter(k=>k.by!==1-i);
-        const sx=-me.fz, sz=me.fx; for (const j of [10,11,13,14]) opp.p[j]=add(opp.p[j],mul([sx*2.6*DT,1.4*DT,sz*2.6*DT],opp.bigliam?.14:1)); }
-      if (!brace && !opp.chudley && !(opp.bigliam && !blocked && !solid && dmg>=CRIT_DMG && canCrit(g,i)) && opp.bal<=0) { knockDown(g,1-i,1.2); g.grips=g.grips.filter(k=>k.by!==1-i); }
-      if (!blocked && !solid && dmg>=CRIT_DMG && canCrit(g,i)) {
+        const sx=-me.fz, sz=me.fx; for (const j of [10,11,13,14]) opp.p[j]=add(opp.p[j],mul([sx*2.6*DT,1.4*DT,sz*2.6*DT],(opp.bigliam?.14:1)*rulesOf(g).attackForce)); }
+      if (!brace && !opp.chudley && !(opp.bigliam && !blocked && !solid && dmg>=critThreshold(g) && canCrit(g,i)) && opp.bal<=0) { knockDown(g,1-i,1.2); g.grips=g.grips.filter(k=>k.by!==1-i); }
+      if (!blocked && !solid && dmg>=critThreshold(g) && canCrit(g,i)) {
         g.crit[i]=g.turn; hit.crit=true;
         blowAway(g,1-i,joint,[kx/kl,kz/kl]);
       }
@@ -2023,6 +2041,7 @@ function collide(g, vel){
   const gripped = g.grips.length>0;
   if (A.flung>0 || B.flung>0) return;
   for (const ca of COL) for (const cb of COL) {
+    if(jointMissing(A,ca[0])||jointMissing(A,ca[1])||jointMissing(B,cb[0])||jointMissing(B,cb[1]))continue;
     const pa=at(A,ca), pb=at(B,cb), d=sub(pb,pa), l=len(d), min=bossRadius(A,ca)+bossRadius(B,cb);
     if (l>=min || l<1e-6) continue;
     const corr=mul(d, (min-l)/l*(gripped?.12:.25));
@@ -2037,7 +2056,7 @@ function collide(g, vel){
 function gentlemanBrace(g,i,joint){return g.tourSpecial==='gentleman'&&i===1&&joint===0&&!g.fighters[i].hatLost&&g.fighters[i].outfit?.head==='top';}
 function detachHat(g,i,joint,dir){
  const f=g.fighters[i], kind=f.outfit?.head;if(f.kelly&&f.kellyPhase===1)return;if(joint!==0||f.hatLost||!['cap','top','bucket'].includes(kind))return;
- f.hatLost=true;if(g.tourSpecial==='gentleman'&&i===1){f.meter=FINALE_FULL;f.sta=100;}const p=f.p[0];(g.hats||(g.hats=[])).push({kind,color:f.outfit.headColor,x:p[0],y:p[1]+.15,z:p[2],vx:(dir[0]||0)*2.8,vy:2.5,vz:(dir[1]||0)*2.8,yaw:Math.atan2(f.fx,f.fz),spin:5,tilt:0,team:i});
+ f.hatLost=true;if(g.tourSpecial==='gentleman'&&i===1){f.meter=FINALE_FULL;f.sta=100;}const p=f.p[0];(g.hats||(g.hats=[])).push({kind,scale:headScale(f),color:f.outfit.headColor,x:p[0],y:p[1]+.15*headScale(f),z:p[2],vx:(dir[0]||0)*2.8,vy:2.5,vz:(dir[1]||0)*2.8,yaw:Math.atan2(f.fx,f.fz),spin:5,tilt:0,team:i});
 }
 function stepHats(g){for(const h of g.hats||[]){h.vy-=9.8*DT;h.x+=h.vx*DT;h.y+=h.vy*DT;h.z+=h.vz*DT;h.yaw+=h.spin*DT;h.tilt+=h.spin*DT;const edge=ARENAS[g.arena]?.half;if(['alley','ring','inferno'].includes(g.arena)){const lim=edge-.24;for(const [k,v] of [['x','vx'],['z','vz']])if(Math.abs(h[k])>lim){h[k]=Math.sign(h[k])*lim;h[v]*=-.4;}}if(g.arena==='subway'&&Math.abs(h.x)>5.75){h.x=Math.sign(h.x)*5.75;h.vx*=-.4;}if(h.y<.035&&!(g.arena==='subway'&&Math.abs(h.z)>2.25)&&!(g.arena==='roof'&&(Math.abs(h.x)>edge||Math.abs(h.z)>edge))){h.y=.035;h.vy=Math.abs(h.vy)>.6?-h.vy*.28:0;h.vx*=.92;h.vz*=.92;h.spin*=.90;h.tilt*=.94;for(const f of g.fighters)for(const j of [11,14]){const q=f.p[j],dx=h.x-q[0],dz=h.z-q[2],d=Math.hypot(dx,dz);if(q[1]<.3&&d<.22&&d>.001){h.vx+=dx/d*.15;h.vz+=dz/d*.15;h.x+=dx/d*.015;h.z+=dz/d*.015;}}}}g.hats=(g.hats||[]).filter(h=>h.y> -20);}
 function blowAway(g,i,joint,dir){
@@ -2055,11 +2074,11 @@ function blowAway(g,i,joint,dir){
   return;
  }
  knockDown(g,i,1.4); f.grounded=true;    // the fall itself adds no damage on top
- f.flung=Math.max(f.flung,.35); f.slide=[dir[0]*2, dir[1]*2];
+ f.flung=Math.max(f.flung,.35); f.slide=[dir[0]*2*rulesOf(g).knockbackForce, dir[1]*2*rulesOf(g).knockbackForce];
  // moved by position, which is what carries speed into the next step
  for (let j=0;j<15;j++) {
   const speed = j===joint ? 5 : j<=8 ? 3.8 : 2, lift = j<=8 ? 1.6 : .8;
-  f.p[j]=add(f.p[j], [dir[0]*speed*DT, lift*DT, dir[1]*speed*DT]);
+  f.p[j]=add(f.p[j], mul([dir[0]*speed*DT, lift*DT, dir[1]*speed*DT],rulesOf(g).knockbackForce));
  }
 }
 
@@ -2102,7 +2121,7 @@ function aftermath(g){
   g.grips=[]; g.lock=null;
   g.run=g.fighters.map((f,i)=>{
     const o=defaultOrders();
-    if (!f.ko && g.fighters[1-i].ko) o.limbs.rh={type:'move', local:[.27,2.03,.12]};   // winner raises a fist
+    if (!f.ko && g.fighters[1-i].ko&&!armMissing(f,'rh')) o.limbs.rh={type:'move', local:[.27,2.03,.12]};   // winner raises a fist
     return {o, done:{}, aim:{}, hitAt:{}};
   });
   g.after=true; g.step=0;
@@ -2124,17 +2143,17 @@ function endTurn(g){
     out.forEach((o,i)=>{ if(o) hurt(g,i,12,'ringout',g.fighters[i].p[1]); });
     // a ring-out that ends the match leaves the loser where they are
     if (finished[0]||finished[1]) g.fighters.forEach((f,i)=>{ if(f.hp<=0 && !f.ko) knockOut(g,i); });
-    else { const keep=g.fighters.map(f=>[f.hp,f.sta,f.meter,f.unTurn,f.outfit,f.hatLost]), fresh=newGame(g.arena, g.fighters.map(f=>f.style)).fighters;
+    else { const keep=g.fighters.map(f=>[f.hp,f.sta,f.meter,f.unTurn,f.outfit,f.hatLost]), fresh=newGame(g.arena, g.fighters.map(f=>f.style),g.rules).fighters;
       fresh.forEach((f,i)=>[f.hp,f.sta,f.meter,f.unTurn,f.outfit,f.hatLost]=keep[i]); fresh.forEach((f,i)=>{if(g.fighters[i].bossId)configureBoss(f,g.fighters[i].bossId);}); g.fighters=fresh; g.grips=[]; g.lock=null; }
   }
   // practice: whoever went off the roof is put back
   if (g.practice && g.fighters.some(f=>f.fell)) {
-    const keep=g.fighters.map(f=>[f.hp,f.sta,f.meter,f.unTurn,f.outfit,f.hatLost]), fresh=newGame(g.arena, g.fighters.map(f=>f.style)).fighters;
+    const keep=g.fighters.map(f=>[f.hp,f.sta,f.meter,f.unTurn,f.outfit,f.hatLost]), fresh=newGame(g.arena, g.fighters.map(f=>f.style),g.rules).fighters;
     fresh.forEach((f,i)=>[f.hp,f.sta,f.meter,f.unTurn,f.outfit,f.hatLost]=keep[i]); fresh.forEach((f,i)=>{if(g.fighters[i].bossId)configureBoss(f,g.fighters[i].bossId);}); g.fighters=fresh; g.grips=[]; g.lock=null;
   }
   g.run=null; g.turn++;
   const [a,b]=g.fighters;
-  if (!g.practice && (a.hp<=0||b.hp<=0||g.turn>MAX_TURNS)) g.over = a.hp===b.hp ? {winner:-1} : {winner:a.hp>b.hp?0:1};
+  if (!g.practice && (a.hp<=0||b.hp<=0||g.turn>rulesOf(g).turnLimit)) g.over = a.hp===b.hp ? {winner:-1} : {winner:a.hp>b.hp?0:1};
 }
 
 // throws begin partway through the turn so the arms have wound into position
@@ -2152,6 +2171,7 @@ function kellyCheck(g){
  }
 }
 function tick(g){
+  if(!rulesOf(g).stamina)g.fighters.forEach(f=>f.sta=100);
   if (!g.run) return false;
   if (g.after) { step(g); return true; }
   for (let i=0;i<2;i++){
@@ -2173,11 +2193,11 @@ function tick(g){
       knockDown(g,1-i,1.4);
       // let go so nothing holds them up, and drive the upper body into the floor
       g.grips=g.grips.filter(k=>k.by!==i); g.run[i].slammed=true; v.flung=v.bigliam?.15:.35;
-      for (let j=0;j<=8;j++) v.v[j]=add(v.v[j], [fw[0]*1.8*power*(v.bigliam?.22:1), -3.8*power*(v.bigliam?.6:1), fw[2]*1.8*power*(v.bigliam?.22:1)]);
+      for (let j=0;j<=8;j++) v.v[j]=add(v.v[j], mul([fw[0]*1.8*power*(v.bigliam?.22:1), -3.8*power*(v.bigliam?.6:1), fw[2]*1.8*power*(v.bigliam?.22:1)],rulesOf(g).knockbackForce));
       v.slam={dmg:Math.round(18*power), age:0};
     }
   }
-  step(g);kellyCheck(g);
+  step(g);kellyCheck(g);if(!rulesOf(g).stamina)g.fighters.forEach(f=>f.sta=100);
   if (g.step>=TURN_STEPS) { endTurn(g); return false; }
   return true;
 }
@@ -2236,7 +2256,9 @@ function edgeward(g,i){
 }
 
 // the everyday fighter: sensible habits plus a lot of chance
-function habit(g,i,rand){
+function availableOrder(g,i,o){const f=g.fighters[i];if(!f.arms||f.arms==='normal')return o;const left=o.limbs.lh,right=o.limbs.rh;if(f.arms==='one'&&left.type!=='guard'&&right.type==='guard')o.limbs.rh={...left};if(f.arms==='none'&&!o.special){const active=[left,right].find(l=>l.type==='strike'||l.type==='grab');if(active&&!['lf','rf','lk','rk','hd'].some(n=>o.limbs[n].type==='strike')){const n=boxer(g,i)?'hd':'rf';o.limbs[n]={type:'strike',part:active.part??1};if(gap(g)>.7&&!(o.step?.[0]||o.step?.[1])&&!o.foot)o.step=[0,Math.min(.75,Math.max(0,gap(g)-.58))];}}for(const n of ['lh','rh'])if(armMissing(f,n))o.limbs[n]={type:'guard'};return o;}
+function habit(g,i,rand){return availableOrder(g,i,habitRaw(g,i,rand));}
+function habitRaw(g,i,rand){
   const can=S.specials(g,i), pick=a=>a[rand()*a.length|0];
   if(lockable(can)){const o=blank(g,i);if(g.fighters[i].sta>=8&&rand()<.6)o.special='twist';return o}
   if(can.floor.includes('kickfree')){const o=blank(g,i);o.special=S.canKickFree(g,i)?'kickfree':'endure';return o}
@@ -2291,7 +2313,8 @@ function habit(g,i,rand){
 }
 
 // a beginner: hesitates, misses chances, and keeps to simple attacks
-function sloppy(g,i,rand){
+function sloppy(g,i,rand){return availableOrder(g,i,sloppyRaw(g,i,rand));}
+function sloppyRaw(g,i,rand){
   const can=S.specials(g,i), o=blank(g,i), d=gap(g), pick=a=>a[rand()*a.length|0];
   if(lockable(can))return o;
   if(can.floor.includes('kickfree')){o.special=S.canKickFree(g,i)&&rand()<.6?'kickfree':'endure';return o}
@@ -2322,7 +2345,7 @@ function ideas(g,i,rand){
     for(const type of ['throw','slam','pull'])for(const dir of type==='throw'?DIRS:[[0,1]]){const o=make({});for(const k of grips)o.limbs[k.limb]={type,dir}}
   }
   const near=d>1.2?{step:[0,Math.min(box?S.BOX_STEP:MAXSTEP,d-1)]}:{};
-  const arm=['lh','rh'].filter(n=>!grips.some(k=>k.limb===n));
+  const arm=['lh','rh'].filter(n=>!armMissing(me,n)&&!grips.some(k=>k.limb===n));
   for(const n of arm){
     for(const part of [0,1])make({[n]:{type:'strike',part}},near);
     if(box)for(const punch of ['hook','upper','hay'])make({[n]:{type:'strike',part:punch==='upper'||rand()<.7?0:1,punch}},near);
@@ -2344,6 +2367,7 @@ function ideas(g,i,rand){
   }
   make({hd:{type:'move',local:pick(SLIPS)}});
   make({},{duck:true});
+  if(me.arms==='none')make({hd:{type:'strike',part:0}},{step:[0,Math.min(.75,Math.max(0,d-.55))]});
   if(d<1.2){make({hd:{type:'strike',part:0}});make({},{step:[0,-.6]})}
   if(me.sta<30)make({},{});
   if(S.gripsBy(g,1-i).some(k=>k.age>=S.BREAK_AGE)){for(const o of out.slice(-6))o.move='break';make({},{move:'break'})}
@@ -2405,8 +2429,8 @@ function* tactical(g,i,rand){
 
 // returns a generator whose final value is the orders
 function* think(g,i,level,rand=Math.random){
-  if(level==='expert') return yield* ponder(g,i,rand);
-  if(level==='hard') return yield* tactical(g,i,rand);
+  if(level==='expert') return availableOrder(g,i,yield* ponder(g,i,rand));
+  if(level==='hard') return availableOrder(g,i,yield* tactical(g,i,rand));
   return (level==='easy'?sloppy:habit)(g,i,rand);
 }
 function orders(g,i,level,rand){const it=think(g,i,level,rand);let r;while(!(r=it.next()).done);return r.value}
@@ -2465,6 +2489,7 @@ function showOnlineRoom(){
  $('onlineHeading').textContent=lobby?'Night bus • Lobby':'Online multiplayer'; $('onlineIntro').textContent=lobby?'Choose your style. Your next fight awaits.':'Share your room code or join a friend.';
  $('leaveOnline').textContent=lobby?'Leave lobby':'Back to title';
  const me=net.room?.players?.[net.slot], other=net.room?.players?.[1-net.slot];
+ $('onlineRulesBox').hidden=!lobby;renderRuleFields('online',net.room?.config?.rules,net.slot!==0);
  $('onlineArena').value=validArena(net.room?.config?.arena); $('onlineStyle').value=validStyle(me?.style||net.room?.config?.style);
  $('lobbyPlayers').textContent=other?`${other.name||'Opponent'} • ${Sim.STYLES[validStyle(other.style)].name}${other.connected===false?' (disconnected)':''}`:'';
  const o=cleanOutfit(me?.outfit||outfit);[o.taunt1,o.taunt2].forEach((k,i)=>{$('lobbyTaunt'+i).textContent=TAUNTS[k];$('lobbyTaunt'+i).disabled=!lobby;});
@@ -2488,6 +2513,7 @@ function normalizeGameSnapshot(snapshot){
  if(!Array.isArray(g.hats))g.hats=[];
  if(!Array.isArray(g.crit))g.crit=[null,null];
  if(!Array.isArray(g.fighters[0]?.p))g.fighters.forEach(f=>{if(f&&!Array.isArray(f.p))f.p=[]});
+ g.rules=cleanRules(g.rules);for(const f of g.fighters){f.arms=g.rules.arms;f.headScale=g.rules.head==='big'?1.65:g.rules.head==='small'?.60:1;f.hpMax=f.hpMax||g.rules.health;}
  return g;
 }
 function attachRoom(code,slot){
@@ -2555,7 +2581,7 @@ async function createOnlineRoom(rotate=false){
   const oldRoom=oldRef?(await oldRef.once('value')).val():null;
   const oldSlot=[0,1].find(i=>oldRoom?.players?.[i]?.uid===net.uid);
   const me=rotate?net.room?.players?.[0]:null;
-  const payload={hostUid:net.uid,status:'waiting',createdAt:firebase.database.ServerValue.TIMESTAMP,players:{0:{uid:net.uid,profileUid:profile.uid||null,name:me?.name||cleanName(),outfit:cleanOutfit(me?.outfit||outfit),style:validStyle(me?.style||$('onlineStyle').value),connected:true}},config:{arena:validArena(rotate?net.room?.config?.arena:$('onlineArena').value),style:'kick'}};
+  const payload={hostUid:net.uid,status:'waiting',createdAt:firebase.database.ServerValue.TIMESTAMP,players:{0:{uid:net.uid,profileUid:profile.uid||null,name:me?.name||cleanName(),outfit:cleanOutfit(me?.outfit||outfit),style:validStyle(me?.style||$('onlineStyle').value),connected:true}},config:{arena:validArena(rotate?net.room?.config?.arena:$('onlineArena').value),style:'kick',rules:cleanRules(rotate?net.room?.config?.rules:undefined)}};
   let code;
   for(let attempt=0;attempt<8;attempt++){
    code=roomCode();if(code===oldCode)continue;
@@ -2639,7 +2665,7 @@ async function startOnlineMatch(rematch=false){
    if(rematch){if(room.status!=='playing'||room.match?.round!==round||!room.match?.finished)return;}
    else if(slot!==0||!['waiting','playing'].includes(room.status)||(room.status==='playing'&&room.match?.round!==round))return;
    const arena=validArena(room.config?.arena), styles=[0,1].map(i=>validStyle(room.players[i].style||room.config?.style));
-   const game=Sim.newGame(arena,styles);game.fighters.forEach((f,i)=>f.outfit=cleanOutfit(room.players[i].outfit));
+   const game=Sim.newGame(arena,styles,rematch?room.match.snapshot?.rules:room.config?.rules);game.fighters.forEach((f,i)=>f.outfit=cleanOutfit(room.players[i].outfit));
    const next=Math.max(room.roundCounter||0,room.match?.round||0,round||0)+1;
    room.roundCounter=next;room.status='playing';room.match={round:next,turn:0,profileMatchId:profileRandomId(),profileUids:{0:room.players[0].profileUid||'',1:room.players[1].profileUid||''},snapshot:game,history:[],finished:false};return room;
   });
@@ -2740,7 +2766,7 @@ const TOUR_STYLE={kick:'Kickboxing',box:'Boxing',wres:'Wrestling'}, TOUR_ARENA={
 const tourOwner=()=>profile.uid||'guest';
 const tourKey=owner=>'tfdojoTournament:'+owner;
 function tourSave(t=tournament){if(!t)return false;try{localStorage.setItem(tourKey(t.owner),JSON.stringify(t));return true;}catch(e){console.warn('Tournament checkpoint could not be saved',e);return false;}}
-function tourLoad(){try{const t=JSON.parse(localStorage.getItem(tourKey(tourOwner()))||'null');if(!t||t.owner!==tourOwner()||!TOUR_LEVELS[t.difficulty]||!TOUR_STYLE[t.style]||typeof t.id!=='string'||!Number.isInteger(t.index)||t.index<0||t.index>=TOUR_LEVELS[t.difficulty].length||t.roster?.length!==TOUR_LEVELS[t.difficulty].length||!t.roster.every(o=>TOUR_STYLE[o.style]&&TOUR_ARENA[o.arena])||t.status!=='active')return null;if(!t.roster.at(-1).bossId)t.roster[t.roster.length-1]=chudOpponent(TOUR_LEVELS[t.difficulty].at(-1));for(const [i,o] of t.roster.entries()){if(o.bossId){o.arena='inferno';if(o.bossId==='bigliam')o.ability=bigLiamOpponent(o.level).ability;}o.level=TOUR_LEVELS[t.difficulty][i];}t.practiceRun=!!t.practiceRun||t.roster.some(o=>o.devBoss);t.resolved=false;t.outcome=null;return t;}catch(e){return null;}}
+function tourLoad(){try{const t=JSON.parse(localStorage.getItem(tourKey(tourOwner()))||'null');if(!t||t.owner!==tourOwner()||!TOUR_LEVELS[t.difficulty]||!TOUR_STYLE[t.style]||typeof t.id!=='string'||!Number.isInteger(t.index)||t.index<0||t.index>=TOUR_LEVELS[t.difficulty].length||t.roster?.length!==TOUR_LEVELS[t.difficulty].length||!t.roster.every(o=>TOUR_STYLE[o.style]&&TOUR_ARENA[o.arena])||t.status!=='active')return null;if(!t.roster.at(-1).bossId)t.roster[t.roster.length-1]=chudOpponent(TOUR_LEVELS[t.difficulty].at(-1));for(const [i,o] of t.roster.entries()){if(o.bossId){o.arena='inferno';if(o.bossId==='bigliam')o.ability=bigLiamOpponent(o.level).ability;}o.level=TOUR_LEVELS[t.difficulty][i];o.rules=tourRules(o);}t.practiceRun=!!t.practiceRun||t.roster.some(o=>o.devBoss);t.resolved=false;t.outcome=null;return t;}catch(e){return null;}}
 function tourClear(owner){try{localStorage.removeItem(tourKey(owner));}catch(e){}}
 function tourData(d){return {wins:profileNumber(d?.wins),losses:profileNumber(d?.losses),medals:{...(d?.medals||{})}};}
 function tourGuestData(){try{return tourData(JSON.parse(localStorage.getItem('tfdojoGuestMedals')||'null'));}catch(e){return tourData();}}
@@ -2748,9 +2774,31 @@ function tourAward(d,event){d=tourData(d);d[event.outcome]++;if(event.outcome===
 function tourRecord(t){if(t.practiceRun)return;const event={mode:'tournament',outcome:t.status==='won'?'wins':'losses',difficulty:t.difficulty,style:t.style};if(t.owner==='guest'){try{const key='tfdojoGuestTourResult:'+t.id;const raw=JSON.parse(localStorage.getItem('tfdojoGuestMedals')||'{}')||{},seen=raw.recorded||{};if(!localStorage.getItem(key)&&!seen[t.id]){localStorage.setItem('tfdojoGuestMedals',JSON.stringify({...tourAward(raw,event),recorded:{...seen,[t.id]:true}}));}}catch(e){console.warn(e);}}else if(profile.uid===t.owner)profileQueueResult('tour_'+t.id,event);}
 function tourMedalRender(statsId,medalsId,data){const d=tourData(data);$(statsId).replaceChildren(...[['Runs won',d.wins],['Runs lost',d.losses]].map(([label,value])=>{const el=document.createElement('div'),n=document.createElement('strong'),l=document.createElement('small');n.textContent=value;l.textContent=label;el.append(n,l);return el;}));$(medalsId).replaceChildren(...Object.keys(TOUR_LEVELS).flatMap((difficulty,i)=>Object.keys(TOUR_STYLE).map(style=>{const el=document.createElement('div'),medal=document.createElement('strong');const earned=!!d.medals[difficulty+'_'+style];el.className=earned?'':'locked';medal.textContent=['🥉','🥈','🥇'][i];el.append(medal,TOUR_STYLE[style],document.createElement('br'),['Bronze','Silver','Gold'][i]+(earned?' · earned':' · locked'));return el;})));}
 function tourMenu(){tourCancelConfirm();tournament=null;const saved=tourLoad();$('tourResult').hidden=true;tourChallenge();$('tourSetup').hidden=false;$('tourPreview').hidden=true;$('tourResume').hidden=!saved;$('tourResume').textContent=saved?'Resume '+saved.difficulty+' · Fight '+(saved.index+1)+'/'+saved.roster.length:'Resume saved tournament';$('tourSummary').textContent='Choose your challenge.';show('tournament');}
-function tourPreview(){tourCancelConfirm();if(!tournament)return;const t=tournament,o=t.roster[t.index];$('tourResult').hidden=true;$('tourSetup').hidden=true;$('tourPreview').hidden=false;$('tourSummary').textContent=tourCaption();$('tourOpponentName').textContent=o.name;$('tourOpponentInfo').textContent=(o.boss?'Final opponent':o.special?'Special fighter':'Random fighter')+' · '+TOUR_STYLE[o.style]+' · '+TOUR_ARENA[o.arena]+' · '+o.level;$('tourDialogue').textContent=o.dialogue?'“'+o.dialogue+'”':'';$('tourAbility').textContent=(o.special||o.bossId)?'Ability: '+o.ability:'';$('tourCheckpoint').textContent=(t.practiceRun?'Practice run · no profile rewards · ':'')+'Full recovery · '+(tourSave()?'checkpoint saved on this device':'checkpoint could not be saved');$('tourSteps').replaceChildren(...t.roster.map((f,i)=>{const el=document.createElement('span');el.className=(i<t.index?'done':i===t.index?'current':'')+(f.boss?' boss':f.special?' special':'');el.textContent=i<t.index?'✓':f.boss?'Boss':i+1;el.title=(i<t.index?'Defeated: ':i===t.index?'Next: ':'Upcoming: ')+(i<=t.index?f.name:f.boss?'Final boss':'Fight '+(i+1));return el;}));show('tournament');}
+function tourPreview(){tourCancelConfirm();if(!tournament)return;const t=tournament,o=t.roster[t.index];$('tourResult').hidden=true;$('tourSetup').hidden=true;$('tourPreview').hidden=false;$('tourSummary').textContent=tourCaption();$('tourOpponentName').textContent=o.name;$('tourOpponentInfo').textContent=(o.boss?'Final opponent':o.special?'Special fighter':'Random fighter')+' · '+TOUR_STYLE[o.style]+' · '+TOUR_ARENA[o.arena]+' · '+o.level;$('tourDialogue').textContent=o.dialogue?'“'+o.dialogue+'”':'';$('tourAbility').textContent=(o.special||o.bossId)?'Ability: '+o.ability:'';$('tourRulesNote').textContent=tourRuleSummary(o)+(o.special==='goblin'&&tourRules(o).arms==='none'?' · Leap-grab unavailable without arms.':'');$('tourCheckpoint').textContent=(t.practiceRun?'Practice run · no profile rewards · ':'')+'Full recovery · '+(tourSave()?'checkpoint saved on this device':'checkpoint could not be saved');$('tourSteps').replaceChildren(...t.roster.map((f,i)=>{const el=document.createElement('span');el.className=(i<t.index?'done':i===t.index?'current':'')+(f.boss?' boss':f.special?' special':'');el.textContent=i<t.index?'✓':f.boss?'Boss':i+1;el.title=(i<t.index?'Defeated: ':i===t.index?'Next: ':'Upcoming: ')+(i<=t.index?f.name:f.boss?'Final boss':'Fight '+(i+1));return el;}));show('tournament');}
 
 const tourPick=a=>a[Math.floor(Math.random()*a.length)];
+const TOUR_RULE_TIERS={turnLimit:[30,100],health:[75,150],damage:[.5,1.5],attackForce:[.5,1.5],knockbackForce:[.5,1.5]};
+const TOUR_MUTATORS=[{head:'big'},{head:'small'},{arms:'one'},{arms:'none'},{glass:true}];
+function tourRollRules(boss=false){
+ const r=cleanRules();if(boss)return r;
+ // Independent rolls: at most one adjacent-tier rule and one mutator per regular fight.
+ if(Math.random()<.30){const k=tourPick(Object.keys(TOUR_RULE_TIERS));r[k]=tourPick(TOUR_RULE_TIERS[k]);}
+ if(Math.random()<.05)Object.assign(r,tourPick(TOUR_MUTATORS));
+ return r;
+}
+function tourRules(o){
+ if(!o||o.boss||o.bossId)return cleanRules();
+ const r=cleanRules(o.rules);r.stamina=true;r.fractures=true;
+ for(const [k,vals] of Object.entries(TOUR_RULE_TIERS))if(!vals.includes(r[k]))r[k]=RULE_DEFAULTS[k];
+ return r;
+}
+function tourRuleSummary(o){
+ const r=tourRules(o),changes=[];
+ const labels={turnLimit:'Turn limit',health:'Starting health',damage:'Damage',attackForce:'Attack force',knockbackForce:'Knockback force'};
+ for(const k of Object.keys(labels))if(r[k]!==RULE_DEFAULTS[k])changes.push(labels[k]+': '+r[k]+(['damage','attackForce','knockbackForce'].includes(k)?'x':''));
+ const m=[];if(r.head!=='normal')m.push(r.head==='big'?'Big Head':'Small Head');if(r.arms!=='normal')m.push(r.arms==='one'?'One Arm':'No Arms');if(r.glass)m.push('Glass Bones');
+ return [changes.length?'Custom rule: '+changes.join(' · '):'',m.length?'Mutator: '+m.join(' · '):''].filter(Boolean).join(' | ')||'Standard rules';
+}
 const AO_OUTFIT=cleanOutfit({headColor:'#3875db',shirtColor:'#3875db',legsColor:'#264f95',accentColor:'#3875db'});
 function tourOutfit(o){return o.special==='ao'?cleanOutfit(AO_OUTFIT):cleanOutfit(o.outfit);}
 const TOUR_SPECIALS=[
@@ -2769,7 +2817,7 @@ function tourDevSpecial(id){
  const used=t.roster.filter((_,j)=>j!==i).map(o=>o.baseName);
  const pool=TOUR_SPECIALS.filter(x=>!used.includes(x.name)&&(!id||x.id===id));
  if(!pool.length)return 'No eligible Special Fighter. Choose an unused ID: '+TOUR_SPECIALS.map(x=>x.id).join(', ');
- const x=tourPick(pool);t.roster[i]={name:x.name,baseName:x.name,boss:false,special:x.id,dialogue:x.dialogue,ability:x.ability,style:tourPick(x.styles||Object.keys(TOUR_STYLE)),arena:tourPick(x.arenas||['dojo','ring','roof','alley','subway']),level:TOUR_LEVELS[t.difficulty][i],outfit:cleanOutfit(x.outfit)};
+ const x=tourPick(pool),rules=tourRules(t.roster[i]);t.roster[i]={rules,name:x.name,baseName:x.name,boss:false,special:x.id,dialogue:x.dialogue,ability:x.ability,style:tourPick(x.styles||Object.keys(TOUR_STYLE)),arena:tourPick(x.arenas||['dojo','ring','roof','alley','subway']),level:TOUR_LEVELS[t.difficulty][i],outfit:cleanOutfit(x.outfit)};
  t.practiceRun=true;tourSave();tourPreview();return 'Next opponent: '+x.name;
 }
 function chudOpponent(level){return {name:'Chudley',baseName:'Chudley',boss:true,bossId:'chudley',dialogue:'',ability:'Towering reach. Break his legs’ balance to bring him to his knees; only a fracture while kneeling floors him. Escape his grabs before the next turn.',style:'kick',arena:'inferno',level,outfit:cleanOutfit({skin:'#f6c9a8',head:'bucket',shirt:'long',legs:'jeans',hands:'none',headColor:'#e8a5ec',shirtColor:'#e8a5ec',legsColor:'#6440ef',accentColor:'#ffffff'})};}
@@ -2785,7 +2833,7 @@ function tourOpponent(index,total,levels,used){
 }
 function tourBegin(difficulty,style){
  const levels=TOUR_LEVELS[difficulty];if(!levels||!['kick','box','wres'].includes(style))return;
- const roster=[];for(let i=0;i<levels.length;i++)roster.push(tourOpponent(i,levels.length,levels,roster.map(o=>o.baseName)));
+ const roster=[];for(let i=0;i<levels.length;i++){const o=tourOpponent(i,levels.length,levels,roster.map(o=>o.baseName));o.rules=tourRollRules(i===levels.length-1||!!o.bossId);roster.push(o);}
  tournament={id:profileRandomId(),owner:tourOwner(),difficulty,style,outfit:cleanOutfit(outfit),roster,index:0,status:'active'};tourSave();tourPreview();
 }
 function tourFight(){if(!tournament||tournament.status!=='active')return;const o=tournament.roster[tournament.index];$('foe').value='cpu';$('style').value='both';$('fs0').value=tournament.style;$('fs1').value=o.style;$('lv1').value=o.level;$('arena').value=o.arena;NAME[0]=profile.username||'AKA';NAME[1]=o.name;newFight();show(null);}
@@ -2802,8 +2850,8 @@ const cpu=()=>$('foe').value!=='human', alt=()=>!practice()&&$('foe').value!=='w
 const clone=o=>JSON.parse(JSON.stringify(o));
 const styles=()=>[$('fs0').value,$('fs1').value];
 const boxer=i=>!Sim.STYLES[G.fighters[i].style].legs;
-const myLimbs=()=>Object.keys(LIMBNAME).filter(k=>!boxer(planner)||Sim.LIMBS[k].arm||Sim.LIMBS[k].head);
-function pickLimb(k){limb=k;const o=mine().limbs[k];tool=o.type==='grab'?'grab':'strike';punch=o.punch}
+const myLimbs=()=>Object.keys(LIMBNAME).filter(k=>(!boxer(planner)||Sim.LIMBS[k].arm||Sim.LIMBS[k].head)&&!(Sim.LIMBS[k].arm&&armMissing(G.fighters[planner],k)));
+function pickLimb(k){if(!myLimbs().includes(k))return;limb=k;const o=mine().limbs[k];tool=o.type==='grab'?'grab':'strike';punch=o.punch}
 function blank(i){const o=Sim.defaultOrders();for(const k of Sim.gripsBy(G,i))o.limbs[k.limb]={type:'hold'};return o}
 const mine=()=>orders[planner];
 
@@ -2811,12 +2859,12 @@ function beginPlanning(p){
  resetTurnFx();
  planner=p; phase='plan'; orders[p]=blank(p);
  const held=Sim.gripsBy(G,p)[0]; if(held)limb=held.limb;
- if(!myLimbs().includes(limb))limb='rh';
+ if(!myLimbs().includes(limb))limb=myLimbs()[0];
  punch=undefined; tool='strike';
  document.documentElement.style.setProperty('--me',p?'var(--ao)':'var(--aka)');
  refresh();
 }
-function newFight(){profileOfflineMatch=!tournament&&profile.uid&&$('foe').value==='cpu'?{uid:profile.uid,key:'offline_'+profileRandomId()}:null;gen++;thinking=null;wait=0;held=false;settle=false;live=null;drag=null;for(const el of document.querySelectorAll('.pop'))el.remove();cam.touched=false;cam.pitch=.2;resetFx();clearBlood();clearWounds();G=Sim.newGame($('arena').value,styles());G.fighters[0].outfit=cleanOutfit(tournament?tournament.outfit:outfit);if(tournament){const o=tournament.roster[tournament.index];G.fighters[1].outfit=tourOutfit(o);G.tourSpecial=o.special||null;Sim.configureBoss(G.fighters[1],o.bossId);if(o.bossId)G.fighters[1].hp=G.fighters[1].hpMax||G.fighters[1].hp;}if($('foe').value==='human'){try{const slot=wardP2;if(['0','1','2','3'].includes(slot))G.fighters[1].outfit=cleanOutfit(slots[+slot]);}catch(e){}}if(practice())G.practice={freeStamina:endless};history=[];orders=[null,null];message='';live=null;limb='rh';tool='strike';cam.yaw=0;beginPlanning(0)}
+function newFight(){profileOfflineMatch=!tournament&&profile.uid&&$('foe').value==='cpu'?{uid:profile.uid,key:'offline_'+profileRandomId()}:null;gen++;thinking=null;wait=0;held=false;settle=false;live=null;drag=null;for(const el of document.querySelectorAll('.pop'))el.remove();cam.touched=false;cam.pitch=.2;resetFx();clearBlood();clearWounds();G=Sim.newGame($('arena').value,styles(),tournament?tourRules(tournament.roster[tournament.index]):['cpu','human'].includes($('foe').value)?offlineRules:undefined);G.fighters[0].outfit=cleanOutfit(tournament?tournament.outfit:outfit);if(tournament){const o=tournament.roster[tournament.index];G.fighters[1].outfit=tourOutfit(o);G.tourSpecial=o.special||null;if(o.bossId){Sim.configureBoss(G.fighters[1],o.bossId);G.fighters[1].hp=G.fighters[1].hpMax||G.fighters[1].hp;}}if($('foe').value==='human'){try{const slot=wardP2;if(['0','1','2','3'].includes(slot))G.fighters[1].outfit=cleanOutfit(slots[+slot]);}catch(e){}}if(practice())G.practice={freeStamina:endless};history=[];orders=[null,null];message='';live=null;limb='rh';tool='strike';cam.yaw=0;beginPlanning(0)}
 
 // ---- practice ----
 let endless=false;
@@ -2912,11 +2960,12 @@ function afterTurn(){
 }
 function startReplay(){
  if(practice()||!history.length||phase==='play'||phase==='replay'||phase==='think')return;
- live={G,planner,phase,orders:phase==='plan'?mine():null,blood:saveBlood(),wounds:saveWounds()}; clearBlood(); clearWounds(); G=Sim.newGame(G.arena,G.fighters.map(f=>f.style)); G.fighters.forEach((f,i)=>{f.outfit=cleanOutfit(live.G.fighters[i]?.outfit);}); G.tourSpecial=live.G.tourSpecial||null;if(live.G.fighters[1].bossId){const f=G.fighters[1];Sim.configureBoss(f,live.G.fighters[1].bossId);f.hp=f.hpMax||100;} replayI=0; phase='replay'; ghost=null; seen=0; resetFx(); Sim.startTurn(G,history[0]); refresh();
+ live={G,planner,phase,orders:phase==='plan'?mine():null,blood:saveBlood(),wounds:saveWounds()}; clearBlood(); clearWounds(); G=Sim.newGame(G.arena,G.fighters.map(f=>f.style),G.rules); G.fighters.forEach((f,i)=>{f.outfit=cleanOutfit(live.G.fighters[i]?.outfit);}); G.tourSpecial=live.G.tourSpecial||null;if(live.G.fighters[1].bossId){const f=G.fighters[1];Sim.configureBoss(f,live.G.fighters[1].bossId);f.hp=f.hpMax||100;} replayI=0; phase='replay'; ghost=null; seen=0; resetFx(); Sim.startTurn(G,history[0]); refresh();
 }
 
 /* ---------- planning ---------- */
 function assign(name,ord){
+ if(!myLimbs().includes(name))return;if(jointMissing(G.fighters[1-planner],ord.part))ord={...ord,part:1};
  delete mine().special;delete mine().taunt;
  if(ord.punch&&![0,1,2].includes(ord.part))delete ord.punch;
  mine().limbs[name]=ord;
@@ -3110,6 +3159,7 @@ const TARGETS=[[0,'Head'],[1,'Chest'],[2,'Hips'],[6,'Shoulder'],[10,'Front leg']
 const MOVES=[['hold','Stay'],['in','Step in'],['out','Step back'],['left','Circle left'],['right','Circle right'],['duck','Duck'],['break','Break free']];
 function buttons(el,list,on){el.replaceChildren(...list.map(([v,label,pressed,disabled])=>{const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',!!pressed);b.disabled=!!disabled;b.onclick=()=>on(v);return b}))}
 function refresh(){
+ if(!myLimbs().includes(limb))limb=myLimbs()[0];
  simulatePreview();
  const planning=phase==='plan', o=planning?mine():blank(planner);
  $('limbs').classList.toggle('few',boxer(planner));
@@ -3211,7 +3261,7 @@ function costLine(){
  const el=$('cost'), r=ghost&&ghost.run; let t='', low=false;
  if(phase==='plan'&&r){
   const free=practice()&&endless, have=G.fighters[planner].sta;
-  if(r.counter)t=`Counter: no stamina cost, +${Sim.TURN_REGEN} back`;
+  if(!rulesOf(G).stamina)t='Stamina disabled';else if(r.counter)t=`Counter: no stamina cost, +${Sim.TURN_REGEN} back`;
   else if(r.rest)t=have<100&&!free?`Resting: +${Math.min(Sim.REST_REGEN,100-have)} stamina`:'No stamina used';
   else if(r.power<1){t=`Too tired: this turn hits at ${Math.round(r.power*100)}% strength`;low=true}
   else t=free?`Uses ${r.cost} stamina (endless)`:`Uses ${r.cost} of ${have} stamina, +${Sim.TURN_REGEN} back`;
@@ -3220,8 +3270,8 @@ function costLine(){
 }
 function hud(){
  G.fighters.forEach((f,i)=>{const w=f.style==='wres';$('w'+i).hidden=!w;if(w){const full=f.meter>=Sim.FINALE_FULL,wait=Sim.unWait(G,i);$('m'+i).style.width=Math.min(100,f.meter/Sim.FINALE_FULL*100)+'%';$('w'+i).classList.toggle('ready',full);$('u'+i).textContent=(full?'FINISHER READY':'FINALE')+(wait?' · MOVES IN '+wait:'')}
-  const hpMax=Math.max(1,f.hpMax||100);$('hp'+i).textContent=f.hp;$('h'+i).style.width=Math.min(100,f.hp/hpMax*100)+'%';$('b'+i).style.width=Math.max(0,f.bal)+'%';const st=Math.round(f.sta);$('t'+i).style.width=st+'%';$('s'+i).textContent='STAMINA '+st;$('s'+i).className=st<25?'low':''});
- $('turn').innerHTML=practice()?'∞<small>TRAINING</small>':`${Math.min(G.turn,Sim.MAX_TURNS)}<small>OF ${Sim.MAX_TURNS}</small>`;
+  const hpMax=Math.max(1,f.hpMax||100);$('hp'+i).textContent=f.hp;$('h'+i).style.width=Math.min(100,f.hp/hpMax*100)+'%';$('b'+i).style.width=Math.max(0,f.bal)+'%';const st=Math.round(f.sta);$('t'+i).style.width=st+'%';$('s'+i).textContent=rulesOf(G).stamina?'STAMINA '+st:'STAMINA OFF';$('s'+i).className=st<25?'low':''});
+ $('turn').innerHTML=practice()?'∞<small>TRAINING</small>':`${Math.min(G.turn,rulesOf(G).turnLimit)}<small>OF ${rulesOf(G).turnLimit}${mutated(G.rules)?' · MUTATORS':''}</small>`;
 }
 
 /* ---------- effects: all picture and sound, the fight itself is untouched ---------- */
@@ -3568,10 +3618,11 @@ function patch(pos,normal,along,rx,ry,col){
 function drawWounds(i,p){if(preferences.blood==='off')return;
  const gi=i?[.06,.07,.24]:[.24,.02,.05], head=p[0];
  for(const m of wounds[i]){
+  if(jointMissing(G.fighters[i],m.j))continue;
   const F=bodyFrame(i,p,m.j);
   const around=add(mul(F.e1,Math.cos(m.theta)),mul(F.e2,Math.sin(m.theta)));
   let pos,normal,skin;
-  if(m.j===0){ normal=unit(add(mul(around,Math.sqrt(Math.max(0,1-m.u*m.u))),mul(F.axis,m.u))); pos=add(head,mul(normal,.13)); skin=true; }
+  if(m.j===0){ normal=unit(add(mul(around,Math.sqrt(Math.max(0,1-m.u*m.u))),mul(F.axis,m.u))); pos=add(head,mul(normal,.13*headScale(G.fighters[i]))); skin=true; }
   else { const seg=SKINSEG[m.j]; normal=around; pos=add(mix(p[F.a],p[F.b],Math.max(0,Math.min(1,m.u))),mul(around,seg[3])); skin=[4,5,7,8].includes(m.j); }
   const col=m.kind==='blood'?(skin?[.55,.02,.03]:[.27,0,.01]):(skin?[.36,.13,.30]:gi);
   if(m.j===0){
@@ -3584,7 +3635,7 @@ function drawWounds(i,p){if(preferences.blood==='off')return;
  // nose bleed once the face has taken enough
  const hurt=headHurt[i]; if(hurt<18)return;
  const F=bodyFrame(i,p,0);
- for(let k=0;k<(hurt>=35?6:3);k++){const n=unit(add(add(F.e1,mul(F.e2,.04*(k%2?1:-1))),mul(F.axis,-.2-k*.13))); patch(add(head,mul(n,.132)),n,F.axis,.02,.011,[.58,.02,.03]);}
+ for(let k=0;k<(hurt>=35?6:3);k++){const n=unit(add(add(F.e1,mul(F.e2,.04*(k%2?1:-1))),mul(F.axis,-.2-k*.13))); patch(add(head,mul(n,.132*headScale(G.fighters[i]))),n,F.axis,.02,.011,[.58,.02,.03]);}
 }
 
 /* ---------- the bone-breaking close-up: the fight freezes, the camera goes in, the struck bone gives way ---------- */
@@ -4306,9 +4357,9 @@ function endFall(){
 /* ---------- drawing ---------- */
 const SKIN=[.87,.68,.52], BELT=[.08,.08,.11], WHITE=[.95,.93,.88], GOLD=[.96,.76,.3];
 const GI=[[.82,.24,.19],[.22,.46,.86]];
-function drawHat(kind,base,up,front,col,alpha=1){const right=norm(cross(front,up)), fw=norm(cross(up,right));const hat=col;const disc=(center,r,h,color)=>{draw(CYL,mul(right,r),mul(up,h),mul(fw,r),center,color,alpha);draw(SPH,mul(right,r),mul(up,.008),mul(fw,r),add(center,mul(up,h)),color,alpha);};
+function drawHat(kind,base,up,front,col,alpha=1,scale=1){const right=mul(norm(cross(front,up)),scale), fw=mul(norm(cross(up,right)),scale);up=mul(up,scale);const hat=col;const disc=(center,r,h,color)=>{draw(CYL,mul(right,r),mul(up,h),mul(fw,r),center,color,alpha);draw(SPH,mul(right,r),mul(up,.008),mul(fw,r),add(center,mul(up,h)),color,alpha);};
  if(kind==='top'){disc(base,.205,.025,hat);disc(add(base,mul(up,.025)),.13,.22,hat);disc(add(base,mul(up,.035)),.136,.035,[.37,.28,.19]);}else if(kind==='bucket'){disc(base,.19,.035,hat);disc(add(base,mul(up,.03)),.145,.105,hat);}else if(kind==='beanie'){draw(SPH,mul(right,.143),mul(up,.125),mul(fw,.143),add(base,mul(up,.04)),hat,alpha);disc(base,.146,.035,hat);}else{draw(SPH,mul(right,.145),mul(up,.11),mul(fw,.145),add(base,mul(up,.035)),hat,alpha);draw(SPH,mul(right,.135),mul(up,.018),mul(fw,.145),add(base,mul(fw,.13)),hat,alpha);}}
-function drawLooseHats(){for(const h of G.hats||[]){const up=[Math.sin(h.tilt)*Math.cos(h.yaw),Math.cos(h.tilt),Math.sin(h.tilt)*Math.sin(h.yaw)],front=norm(cross([-Math.sin(h.yaw),0,Math.cos(h.yaw)],up));drawHat(h.kind,[h.x,h.y,h.z],up,front,wardRGB(h.color,h.kind==='top'?[.065,.075,.095]:(GI[h.team]||GI[0])));}}
+function drawLooseHats(){for(const h of G.hats||[]){const up=[Math.sin(h.tilt)*Math.cos(h.yaw),Math.cos(h.tilt),Math.sin(h.tilt)*Math.sin(h.yaw)],front=norm(cross([-Math.sin(h.yaw),0,Math.cos(h.yaw)],up));drawHat(h.kind,[h.x,h.y,h.z],up,front,wardRGB(h.color,h.kind==='top'?[.065,.075,.095]:(GI[h.team]||GI[0])),1,h.scale||1);}}
 function wardRGB(value,fallback){return typeof value==='string'&&/^#[0-9a-f]{6}$/i.test(value)?[1,3,5].map(k=>parseInt(value.slice(k,k+2),16)/255):fallback;}
 function wrestlerVisualState(g,i){
  const f=g.fighters[i];
@@ -4334,6 +4385,7 @@ function drawWrestlerAura(p,i){
    }
   }
   if(ready)for(const j of [Sim.J.haL,Sim.J.haR]){
+   if(jointMissing(G.fighters[i],j))continue;
    const hand=p[j];
    ball(hand,.205,[.56,.20,1],.065*pulse,1);
    ball(hand,.165,[.72,.32,1],.12*pulse,1);
@@ -4349,7 +4401,7 @@ function drawWrestlerAura(p,i){
 function fighter(p,i,alpha,active){
  if(G.fighters[i].kellyExploded&&!(fx.scene?.kind==='kellyExplosion'&&fx.scene.t<.95))return;
  const f=G.fighters[i], o=cleanOutfit(f.outfit), skin=[1,3,5].map(k=>parseInt(o.skin.slice(k,k+2),16)/255), g=GI[i], dark=g.map(v=>v*.68), shirt=o.shirt==='none'?skin:wardRGB(o.shirtColor,o.shirt==='suit'?[.10,.12,.16]:g), pants=wardRGB(o.legsColor,o.legs==='jeans'?[.17,.29,.43]:o.legs==='fancy'?[.13,.14,.18]:dark), headCol=wardRGB(o.headColor,o.head==='top'?[.065,.075,.095]:g), handCol=wardRGB(o.handsColor,o.hands==='wraps'?WHITE:g), accent=wardRGB(o.accentColor,g), un=alpha>=1&&wrestlerVisualState(G,i).un, c=(col)=>alpha<1?mix(g,WHITE,.65):un?mix(col,[1,.64,.16],calm?.25:.24+.06*Math.sin(performance.now()*.009)):col;
- const torsoBulk=f.bigliam?1.62:1, armBulk=f.bigliam?1.28:1, legBulk=f.bigliam?1.42:1, headSize=f.bigliam?.145:.13, gloveBulk=f.bigliam?1.22:1;
+ const torsoBulk=f.bigliam?1.62:1, armBulk=f.bigliam?1.28:1, legBulk=f.bigliam?1.42:1, headSize=(f.bigliam?.145:.13)*headScale(f), gloveBulk=f.bigliam?1.22:1;
  const seg=(a,b,r,col,scale=1)=>capsule(p[a],p[b],r*scale,c(col),alpha,alpha>=1);
  const chest=p[1], pelvis=p[2], waist=mix(pelvis,chest,.2);
  seg(2,1,.125,shirt,torsoBulk); capsule(mix(chest,pelvis,.15),chest,.14*torsoBulk,c(shirt),alpha,alpha>=1);
@@ -4364,6 +4416,7 @@ function fighter(p,i,alpha,active){
  capsule(waist,mix(pelvis,chest,.3),.14*(f.bigliam?1.22:1),c(BELT),alpha,false);
  seg(1,0,.055,skin,f.bigliam?1.06:1);
  for(const [n,L] of Object.entries(Sim.LIMBS)){
+  if(L.arm&&armMissing(f,n))continue;
   const hot=active&&active[n];
   seg(L.root,L.mid,L.arm?.066:.092,L.arm?(['none','vest'].includes(o.shirt)?skin:shirt):pants,L.arm?armBulk:legBulk);
   seg(L.mid,L.end,L.arm?.052:.062,L.arm?(['suit','long','hoodie'].includes(o.shirt)?shirt:skin):(['boxers','shorts'].includes(o.legs)?skin:pants),L.arm?armBulk:legBulk);
@@ -4378,8 +4431,8 @@ function fighter(p,i,alpha,active){
  for(const n of['lk','rk'])if(active&&active[n])ball(p[Sim.LIMBS[n].end],.1,c(GOLD),alpha,.4);
  // headband and eyes show which way each fighter faces
  const fw=[f.fx,0,f.fz], r=[-f.fz,0,f.fx], up=norm(sub(head,chest));
- if(['bandana','headband'].includes(o.head))capsule(add(head,mul(up,.035)),add(head,mul(up,o.head==='headband'?.045:.075)),.128*(f.bigliam?1.12:1),c(headCol),alpha,false);
- if(!f.hatLost&&['cap','top','bucket','beanie'].includes(o.head))drawHat(o.head,add(head,mul(up,.07)),up,norm(cross(up,r)),c(headCol),alpha);
+ if(['bandana','headband'].includes(o.head))capsule(add(head,mul(up,.035*headScale(f))),add(head,mul(up,(o.head==='headband'?.045:.075)*headScale(f))),.128*(f.bigliam?1.12:1)*headScale(f),c(headCol),alpha,false);
+ if(!f.hatLost&&['cap','top','bucket','beanie'].includes(o.head))drawHat(o.head,add(head,mul(up,.07*headScale(f))),up,norm(cross(up,r)),c(headCol),alpha,headScale(f));
  if(o.shirt==='hoodie')ball(add(chest,mul(up,.07)),.17,c(shirt),alpha);
  if(o.shirt==='jersey')capsule(mix(p[3],p[6],.25),mix(p[3],p[6],.75),.095,c(accent),alpha,false);
  if(o.shirt==='suit'){const front=norm(cross(up,r));const a=add(chest,mul(front,.14)),b=add(mix(chest,pelvis,.65),mul(front,.13));capsule(a,b,.036,c(WHITE),alpha,false);capsule(a,mix(a,b,.8),.018,c(accent),alpha,false);}
@@ -4390,8 +4443,8 @@ function fighter(p,i,alpha,active){
   for(const s of[-1,1]){
    const n=eyeDir(face,s);
    // the skin around the eye itself darkens: one eye first, both after a real beating
-   if(hurt>=(s<0?6:24))patch(add(head,mul(n,.128)),n,face.e2,.034,.028,[.30,.10,.28]);
-   ball(add(head,mul(n,f.bigliam?.144:.129)),.018,f.kelly&&f.kellyPhase===2?WHITE:BELT,1,1);
+   if(hurt>=(s<0?6:24))patch(add(head,mul(n,.128*headScale(f))),n,face.e2,.034*headScale(f),.028*headScale(f),[.30,.10,.28]);
+   ball(add(head,mul(n,(f.bigliam?.144:.129)*headScale(f))),.018*headScale(f),f.kelly&&f.kellyPhase===2?WHITE:BELT,1,1);
   }
  }
 }
@@ -4603,7 +4656,7 @@ function hubRender(dt){
  if(Math.hypot(...sub(hub.target,hub.eye))<.5)hub.eye[0]+=.6;
  setCamera(hub.eye,hub.target);
  stepWeather(dt,1);gl.clearColor(...sky(),1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(true);scene();hubDecor();drawStains();if(mode!=='wardrobe'){G.fighters.forEach((f,i)=>{fighter(f.p,i,1,null);drawWounds(i,f.p);});G.fighters.forEach((f,i)=>drawWrestlerAura(f.p,i));}drawDrops();drawFx();
- if(tourViewing){const o=tournament.roster[tournament.index];if(!hub.tourDummy||hub.tourDummyKey!==tournament.id+':'+tournament.index+':'+o.style+':'+(o.bossId||o.special||o.name)){hub.tourDummy=Sim.newGame('alley',[o.style,o.style]);hub.tourDummyKey=tournament.id+':'+tournament.index+':'+o.style+':'+(o.bossId||o.special||o.name);}const demo=G,dh=headHurt;G=hub.tourDummy;const f=G.fighters[0];f.fx=-1;f.fz=0;f.x=1.25;f.z=0;f.outfit=tourOutfit(o);f.p=Sim.STYLES[f.style].stand.map(l=>Sim.toWorld(f,l));Sim.configureBoss(f,o.bossId);headHurt=[0,0];try{fighter(f.p,0,1,null);}finally{G=demo;headHurt=dh;}}else if(mode==='wardrobe'){if(!hub.dummy){hub.dummy=Sim.newGame('alley');const f=hub.dummy.fighters[0];f.fx=-1;f.fz=0;f.x=1.25;f.z=0;f.p=Sim.STYLES[f.style].stand.map(l=>Sim.toWorld(f,l));}const demo=G, dh=headHurt;G=hub.dummy;const preview=G.fighters[0];preview.fx=-Math.cos(hub.angle);preview.fz=Math.sin(hub.angle);preview.p=Sim.STYLES[preview.style].stand.map(l=>Sim.toWorld(preview,l));preview.outfit=cleanOutfit(outfit);headHurt=[0,0];try{fighter(G.fighters[0].p,0,1,null)}finally{G=demo;headHurt=dh;}}
+ if(tourViewing){const o=tournament.roster[tournament.index],r=tourRules(o),key=tournament.id+':'+tournament.index+':'+o.style+':'+(o.bossId||o.special||o.name)+':'+JSON.stringify(r);if(!hub.tourDummy||hub.tourDummyKey!==key){hub.tourDummy=Sim.newGame('alley',[o.style,o.style],r);hub.tourDummyKey=key;}const demo=G,dh=headHurt;G=hub.tourDummy;const f=G.fighters[0];f.fx=-1;f.fz=0;f.x=1.25;f.z=0;f.outfit=tourOutfit(o);f.p=Sim.STYLES[f.style].stand.map(l=>Sim.toWorld(f,l));if(o.bossId)Sim.configureBoss(f,o.bossId);headHurt=[0,0];try{fighter(f.p,0,1,null);}finally{G=demo;headHurt=dh;}}else if(mode==='wardrobe'){if(!hub.dummy){hub.dummy=Sim.newGame('alley');const f=hub.dummy.fighters[0];f.fx=-1;f.fz=0;f.x=1.25;f.z=0;f.p=Sim.STYLES[f.style].stand.map(l=>Sim.toWorld(f,l));}const demo=G, dh=headHurt;G=hub.dummy;const preview=G.fighters[0];preview.fx=-Math.cos(hub.angle);preview.fz=Math.sin(hub.angle);preview.p=Sim.STYLES[preview.style].stand.map(l=>Sim.toWorld(preview,l));preview.outfit=cleanOutfit(outfit);headHurt=[0,0];try{fighter(G.fighters[0].p,0,1,null)}finally{G=demo;headHurt=dh;}}
  drawWeather();
  const labels=$('hubLabels');labels.hidden=mode!=='posters';if(mode==='posters'){if(!labels.children.length)for(const [key] of hubPosters){const el=document.createElement('span');el.className='hubPoster';el.textContent=key==='roof'?'ROOFTOP':key.toUpperCase();labels.append(el);}hubPosters.forEach(([key,x],i)=>{const [px,py,d]=project([x,1.18,-2.38]);const el=labels.children[i];el.style.left=px+'px';el.style.top=py+'px';el.style.display=d>0?'block':'none';});}
  }finally{Object.assign(v,{fx,pools,drops,wounds,headHurt});({fx,pools,drops,wounds,headHurt}=saved);G=old;}
@@ -4664,7 +4717,7 @@ cv.addEventListener('pointerdown',e=>{
  if(hubOn())return;
  const [x,y]=at(e); cv.setPointerCapture(e.pointerId); drag={x,y,sx:x,sy:y,kind:'orbit'};
  if(phase!=='plan'||watching())return;
- const own=nearest(G.fighters[planner].p,x,y,boxer(planner)?[5,8,0]:[5,8,11,14,0,10,13],28), foe=specterHidden()?null:nearest(G.fighters[1-planner].p,x,y,[...Array(15).keys()],34);
+ const own=nearest(G.fighters[planner].p,x,y,myLimbs().map(n=>Sim.LIMBS[n].end),28), foe=specterHidden()?null:nearest(G.fighters[1-planner].p,x,y,[...Array(15).keys()].filter(j=>!jointMissing(G.fighters[1-planner],j)),34);
  if(foe&&Sim.gripsBy(G,planner).length){drag.kind='throw'}
  else if(own&&(!foe||own.d<=foe.d)){const n=Object.keys(Sim.LIMBS).find(k=>Sim.LIMBS[k].end===own.j);pickLimb(n);drag.kind='limb';refresh()}
  else if(foe){drag.kind='aim';drag.part=foe.j}
@@ -4674,7 +4727,7 @@ cv.addEventListener('pointerdown',e=>{
 cv.addEventListener('pointermove',e=>{
  if(!drag)return; const [x,y]=at(e);
  if(drag.kind==='limb'&&phase==='plan'&&!legOut()&&!Sim.onFloor(G.fighters[planner])&&!Sim.gripOf(G,planner,limb)&&Math.hypot(x-drag.sx,y-drag.sy)>6){
-  const over=specterHidden()?null:nearest(G.fighters[1-planner].p,x,y,[...Array(15).keys()],26);
+  const over=specterHidden()?null:nearest(G.fighters[1-planner].p,x,y,[...Array(15).keys()].filter(j=>!jointMissing(G.fighters[1-planner],j)),26);
   if(over){const type=tool==='grab'&&Sim.LIMBS[limb].arm?'grab':'strike';assign(limb,{type,part:over.j,punch:type==='strike'&&Sim.LIMBS[limb].arm?punch:undefined})}
   else{const f=G.fighters[planner],L=Sim.LIMBS[limb];const w=unproject(x,y,f.p[L.end]);w[1]=Math.max(.08,Math.min(2.1,w[1]));assign(limb,{type:'move',local:Sim.toLocal(f,w)})}
   refresh();
@@ -4736,6 +4789,7 @@ function showResults(){
  $('results').hidden=!on; $('app').classList.toggle('over',phase==='over');
 }
 function pickCards(){
+ $('offlineRulesBox').hidden=!['cpu','human'].includes($('foe').value);renderRuleFields('offline',offlineRules);
  for(const b of $('cards').children)b.setAttribute('aria-pressed',b.dataset.arena===$('arena').value);
  for(const b of $('styleseg').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.style===$('style').value);
  $('styleseg').hidden=practice()||watching();
@@ -4818,8 +4872,8 @@ async function profileLogout(){if(profile.busy)return;profile.busy=true;profileR
 function profileQueueRead(uid){try{return JSON.parse(localStorage.getItem('tfdojoPendingStats:'+uid)||'{}')||{};}catch(e){return {};}}
 function profileQueueWrite(uid,queue){try{localStorage.setItem('tfdojoPendingStats:'+uid,JSON.stringify(queue));}catch(e){console.warn('Pending stats could not be saved locally',e);}}
 const profileMemoryQueue={};
-function profileResult(data,i,mode){if(!data?.over||!data.fighters?.[i]||!data.fighters?.[1-i])return null;const winner=data.over.winner;if(![0,1].includes(winner))return null;return {outcome:winner===i?'wins':'losses',ko:winner===i&&!!data.fighters[1-i].ko,mode,style:validStyle(data.fighters[i].style)};}
-function profileAddResult(current,key,event){if(!current)return undefined;current.results=current.results||{};if(current.results[key])return current;const s=profileStats(current.stats);if(['online','computer'].includes(event.mode)&&['wins','losses'].includes(event.outcome)){s[event.mode][event.outcome]++;if(event.ko&&event.outcome==='wins')s[event.mode].knockouts++;}if(event.mode==='tournament'&&['wins','losses'].includes(event.outcome)&&TOUR_LEVELS[event.difficulty]&&TOUR_STYLE[event.style])current.tournament=tourAward(current.tournament,event);current.stats=s;current.version=2;current.results[key]=true;return current;}
+function profileResult(data,i,mode){if(!data?.over||!data.fighters?.[i]||!data.fighters?.[1-i])return null;const winner=data.over.winner;if(![0,1].includes(winner))return null;return {unranked:mutated(data.rules),outcome:winner===i?'wins':'losses',ko:winner===i&&!!data.fighters[1-i].ko,mode,style:validStyle(data.fighters[i].style)};}
+function profileAddResult(current,key,event){if(!current)return undefined;current.results=current.results||{};if(current.results[key])return current;const s=profileStats(current.stats);if(['online','computer'].includes(event.mode)&&['wins','losses'].includes(event.outcome)){if(!event.unranked)s[event.mode][event.outcome]++;if(event.ko&&event.outcome==='wins')s[event.mode].knockouts++;}if(event.mode==='tournament'&&['wins','losses'].includes(event.outcome)&&TOUR_LEVELS[event.difficulty]&&TOUR_STYLE[event.style])current.tournament=tourAward(current.tournament,event);current.stats=s;current.version=2;current.results[key]=true;return current;}
 function profileQueueResult(key,event){if(!profile.uid||!event)return;const uid=profile.uid;const queue={...profileQueueRead(uid),...profileMemoryQueue[uid],[key]:event};profileMemoryQueue[uid]=queue;profileQueueWrite(uid,queue);profileFlushStats().catch(profileFail);}
 async function profileFlushStats(){if(profile.statsWrite){await profile.statsWrite;return profileFlushStats();}if(!profile.uid||!profile.ref)return;const uid=profile.uid,ref=profile.ref,queue={...profileQueueRead(uid),...profileMemoryQueue[uid]};if(!Object.keys(queue).length)return;profile.statsWrite=(async()=>{for(const [key,event] of Object.entries(queue)){const result=await ref.transaction(current=>profileAddResult(current,key,event));if(!result.committed)throw new Error('Match statistics could not be saved.');const rest={...profileQueueRead(uid),...profileMemoryQueue[uid]};delete rest[key];profileMemoryQueue[uid]=rest;profileQueueWrite(uid,rest);}})();try{await profile.statsWrite;}finally{profile.statsWrite=null;}if(Object.keys(profileMemoryQueue[uid]||{}).length)return profileFlushStats();}
 function profileRecordOffline(){const m=profileOfflineMatch;if(m&&m.uid===profile.uid&&$('foe').value==='cpu')profileQueueResult(m.key,profileResult(G,0,'computer'));}
@@ -4849,6 +4903,10 @@ $('copyRoomCode').onclick=()=>{
 };
 $('startOnline').onclick=()=>startOnlineMatch();
 $('leaveOnline').onclick=toTitle;
+let offlineRules=cleanRules();
+const ruleFields=[['turnLimit','Turn limit',[30,50,100]],['health','Starting health',[50,75,100,150,200]],['stamina','Stamina',[true,false]],['fractures','Fractures',[true,false]],['damage','Damage',[.5,1,1.5,2]],['attackForce','Attack force',[.5,1,1.5,2]],['knockbackForce','Knockback force',[.5,1,1.5,2]],['head','Head size',['normal','big','small']],['arms','Arms',['normal','one','none']],['glass','Glass bones',[false,true]]];
+function renderRuleFields(mode,value,disabled=false){const root=$(mode+'RuleFields'),r=cleanRules(value);if(!root.children.length){for(const [k,label,vals] of ruleFields){if(k==='turnLimit'||k==='head'){const h=document.createElement('h3');h.textContent=k==='head'?'Mutators':'Custom rules';root.append(h);}const l=document.createElement('label'),name=document.createElement('span'),el=document.createElement('select');name.textContent=label;el.dataset.rule=k;el.setAttribute('aria-label',label);for(const v of vals){const opt=document.createElement('option');opt.value=String(v);opt.textContent=({normal:'Normal',big:'Big Head',small:'Small Head',one:'One Arm',none:'No Arms',true:'On',false:'Off'})[v]||String(v)+(['damage','attackForce','knockbackForce'].includes(k)?'x':'');el.append(opt);}l.append(name,el);root.append(l);el.onchange=()=>{const next=cleanRules(mode==='offline'?offlineRules:net.room?.config?.rules);next[k]=vals.find(v=>String(v)===el.value);if(mode==='offline'){offlineRules=cleanRules(next);renderRuleFields(mode,offlineRules);}else if(net.active&&net.slot===0&&net.room?.status==='waiting'){net.ref.child('config/rules').set(cleanRules(next)).catch(netError);}};}const note=document.createElement('p');note.dataset.ruleNote='';root.append(note);const reset=document.createElement('button');reset.textContent='Restore default rules';reset.type='button';reset.onclick=()=>{if(mode==='offline'){offlineRules=cleanRules();renderRuleFields(mode,offlineRules);}else if(net.active&&net.slot===0&&net.room?.status==='waiting')net.ref.child('config/rules').set(cleanRules()).catch(netError);};root.append(reset);}for(const el of root.querySelectorAll('select')){el.value=String(r[el.dataset.rule]);el.disabled=disabled||(el.dataset.rule==='glass'&&!r.fractures);}root.querySelector('button').disabled=disabled;root.querySelector('[data-rule-note]').textContent=(mode==='offline'&&$('foe').value==='human'?'Local multiplayer: no profile statistics are recorded.':mutated(r)?'Mutators active: no wins/losses saved. KOs still count.':'Wins, losses and KOs count normally.')+(!r.fractures&&r.glass?' Glass Bones has no effect with fractures off.':'');}
+renderRuleFields('offline',offlineRules);
 $('onlineArena').onchange=()=>{if(net.active&&net.slot===0&&net.room?.status==='waiting')net.ref.child('config/arena').set(validArena($('onlineArena').value)).catch(netError)};
 $('onlineStyle').onchange=()=>{if(net.active&&net.room?.status==='waiting')net.ref.child('players/'+net.slot+'/style').set(validStyle($('onlineStyle').value)).catch(netError)};
 for(let i=0;i<2;i++)$('lobbyTaunt'+i).onclick=()=>{if(!busOn())return;const o=cleanOutfit(net.room.players[net.slot].outfit),key=i?o.taunt2:o.taunt1;net.ref.child('players/'+net.slot+'/lobbyTaunt').set({key,id:roomCode()+Date.now(),at:firebase.database.ServerValue.TIMESTAMP}).catch(netError)};
