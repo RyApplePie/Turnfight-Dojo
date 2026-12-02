@@ -309,12 +309,42 @@ h1,h2,h3{margin:0}
 @media (min-width:900px){#results nav{grid-template-columns:repeat(4,minmax(0,1fr));max-width:960px}}
 #results button{min-height:56px;font-size:24px}
 @media (prefers-reduced-motion:reduce){#ko,#brk{animation:none}.pop{animation-duration:.01s;animation-delay:1s}}
+
+/* Fight HUD refresh */
+#hud .side>.bar{position:relative;background:#090d16;box-shadow:inset 0 0 0 1px #8b96a4,inset 0 -3px 0 #0009;isolation:isolate}
+#hud .side>.bar i{position:absolute;left:0;top:0;max-width:100%;height:100%}
+#hud .side.r>.bar i{left:auto;right:0}
+#hud .side>.bar i:not(.hp-trail){background-image:linear-gradient(180deg,#ffffff55 0%,#ffffff08 42%,#0002 48%,#0005 100%)!important;box-shadow:inset 0 2px 0 #ffffff66,inset 0 -2px 0 #0005;transition:width .16s ease-out}
+#hud .hp-trail{background:#f4c497;transition:width .8s cubic-bezier(.2,.65,.4,1) .23s}
+#hud .side>.bar:after{content:"";position:absolute;inset:0;border:1px solid #b2c0d37a;pointer-events:none}
+#hud .side h2{min-width:0}#hud .side h2 span[id^=n]{min-width:0;overflow:hidden;text-overflow:ellipsis}#hud .side h2 span[id^=hp]{font-size:.66em;flex-shrink:0}
+#hud .meter:not(.bal):not(.fin) .bar{position:relative;clip-path:none;height:12px;isolation:isolate;flex-basis:65%}
+#hud .meter:not(.bal):not(.fin) .bar i{position:absolute;left:0;top:0;transition:width .18s ease; background:linear-gradient(#80f2bc,#299d72)}
+#hud .r .meter:not(.bal):not(.fin) .bar i{left:auto;right:0}
+#hud .meter:not(.bal):not(.fin) .bar .planned-spend{background:repeating-linear-gradient(135deg,#eac47e 0 4px,#a66e2b 4px 8px);transition:none}
+#hud .meter:not(.bal):not(.fin) .bar:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to right,transparent 0 calc(10% - 2px),#0b0e1a calc(10% - 2px) 10%);pointer-events:none}
+/* Four balance quarters; continuous fill preserves exact balance and mirrors for AO. */
+#hud .meter.bal .bar{position:relative;isolation:isolate;clip-path:none;height:8px}
+#hud .meter.bal .bar i{background:linear-gradient(#ffe28a,#c69226);transition:width .18s ease-out}
+#hud .meter.bal .bar:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,transparent 0 calc(25% - 1px),#0b0e1a calc(25% - 1px) calc(25% + 1px),transparent calc(25% + 1px) calc(50% - 1px),#0b0e1a calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px) calc(75% - 1px),#0b0e1a calc(75% - 1px) calc(75% + 1px),transparent calc(75% + 1px) 100%)}
+@media(max-width:700px){#hud .meter.bal .bar{height:5px}}
+#hud .meter small{flex-shrink:0}#hud .meter small.preview{color:#f0c477}
+.fight-status{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px;min-height:0}.fight-status:empty{display:none}.r .fight-status{justify-content:flex-end}
+.fight-status span{display:inline-flex;align-items:center;gap:3px;padding:2px 5px;background:#131a28e8;border:1px solid currentColor;color:#ffd176;font:700 10px/1.1 var(--body);white-space:nowrap}.fight-status svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.fight-status .danger{color:#ff9486}.fight-status .grabbed{color:#c7b2ff}
+#hud .meter.fin.ready .bar{box-shadow:0 0 8px #ffc42eaa;overflow:hidden;clip-path:none}#hud .meter.fin.ready .bar i{background:linear-gradient(105deg,#e6a21a 20%,#fff4bd 45%,#ffc42e 65%);background-size:250% 100%;animation:finaleShine 1.25s linear infinite}#hud .meter.fin.ready small{text-shadow:0 0 8px #ffcf56}
+@keyframes finaleShine{to{background-position:-250% 0}}
+.pop.hit-heavy{color:#fff0d3!important;text-shadow:0 2px 0 #9a3224,0 0 14px #ff6d32,0 4px 6px #000;animation:heavyPop 1s forwards}.pop.hit-block{color:#a7d9ff!important;text-shadow:0 2px 0 #183c63,0 0 8px #438ad4,0 3px 5px #000;animation:guardPop .9s forwards}.pop.hit-counter{color:#ffd36d!important;text-shadow:0 2px 0 #98550b,0 0 14px #ffb92c,0 3px 5px #000;animation:heavyPop 1s forwards}.pop.hit-miss{color:#b4bac7!important;font-style:normal;animation:guardPop .85s forwards}.pop.hit-throw{color:#e4b6ff!important;text-shadow:0 0 9px #9559d4,0 3px 5px #000}
+@keyframes heavyPop{0%{scale:1.9;rotate:-7deg}16%{scale:.95;rotate:2deg}28%{scale:1;rotate:0deg}70%{opacity:1}100%{margin-top:-55px;opacity:0}}@keyframes guardPop{0%{scale:.8;opacity:.6}20%{scale:1;opacity:1}70%{opacity:1}100%{margin-top:-32px;opacity:0}}
+#go{position:relative;background:linear-gradient(#ffda75,#e9ad26);box-shadow:inset 0 3px 0 #fff1ad,inset 0 -4px 0 #8d5e19;transition:filter .12s,transform .12s}#go:active:not(:disabled){transform:translateY(2px);filter:brightness(1.2)}#go[data-phase=waiting],#go[data-phase=think],#go[data-phase=play],#go[data-phase=replay]{opacity:1;background:linear-gradient(#35415a,#20293b);color:#dce6f6;box-shadow:inset 0 0 0 1px #67748a}#go[data-phase=waiting]:after,#go[data-phase=think]:after,#go[data-phase=play]:after{content:"";position:absolute;bottom:0;left:0;width:38%;height:3px;background:var(--gold);animation:turnProgress 1.3s ease-in-out infinite alternate}@keyframes turnProgress{to{left:62%}}
+#go.turn-confirm{animation:turnConfirm .32s ease-out}@keyframes turnConfirm{0%{filter:brightness(1.8);transform:scale(.97)}100%{filter:brightness(1);transform:scale(1)}}
+@media(min-width:900px){#say{top:165px!important}}@media(max-width:480px){#hud .side h2 span[id^=hp]{font-size:.65em}#hud .meter:not(.bal):not(.fin) .bar{height:8px;flex-basis:55%}#hud .meter small{font-size:9px}.fight-status{gap:2px}.fight-status span{font-size:9px;padding:2px 3px}.fight-status svg{width:11px;height:11px}}
+@media(prefers-reduced-motion:reduce){#hud .hp-trail,#hud .bar i{transition:none!important}#hud .meter.fin.ready .bar i,#go:after,#go.turn-confirm{animation:none!important}.pop.hit-heavy,.pop.hit-block,.pop.hit-counter,.pop.hit-miss{animation:none!important}}
 </style>
 <div id="app" class="menu">
  <header id="hud">
-  <div class="side" style="color:var(--aka)"><h2><span id="n0" style="color:var(--aka)">AKA</span> <span id="hp0"></span></h2><div class="bar"><i id="h0" style="background:var(--aka)"></i></div><div class="meter"><div class="bar" title="Stamina"><i id="t0"></i></div><small id="s0"></small></div><div class="meter bal"><div class="bar" title="Balance"><i id="b0"></i></div><span style="color:var(--gold)">BALANCE</span><em class="sty" id="y0"></em></div><div class="meter fin" id="w0" hidden><div class="bar" title="Finale"><i id="m0"></i></div><small id="u0"></small></div></div>
+  <div class="side" style="color:var(--aka)"><h2><span id="n0" style="color:var(--aka)">AKA</span> <span id="hp0"></span></h2><div class="bar"><i class="hp-trail" id="ht0"></i><i id="h0" style="background:var(--aka)"></i></div><div class="meter"><div class="bar" title="Stamina"><i id="t0"></i><i class="planned-spend" id="ts0"></i></div><small id="s0"></small></div><div class="meter bal"><div class="bar" title="Balance"><i id="b0"></i></div><span style="color:var(--gold)">BALANCE</span><em class="sty" id="y0"></em></div><div class="meter fin" id="w0" hidden><div class="bar" title="Finale"><i id="m0"></i></div><small id="u0"></small></div><div class="fight-status" id="fsHud0" aria-label="Fighter status"></div></div>
   <div id="mid"><div id="turn"></div><div id="midbtns"><button id="pausebtn" aria-label="Pause menu"><i></i><i></i></button><button id="trainbtn" hidden>Training</button></div></div>
-  <div class="side r" style="color:var(--ao)"><h2><span id="hp1"></span> <span id="n1" style="color:var(--ao)">AO</span></h2><div class="bar"><i id="h1" style="background:var(--ao)"></i></div><div class="meter"><div class="bar" title="Stamina"><i id="t1"></i></div><small id="s1"></small></div><div class="meter bal"><div class="bar" title="Balance"><i id="b1"></i></div><span style="color:var(--gold)">BALANCE</span><em class="sty" id="y1"></em></div><div class="meter fin" id="w1" hidden><div class="bar" title="Finale"><i id="m1"></i></div><small id="u1"></small></div></div>
+  <div class="side r" style="color:var(--ao)"><h2><span id="hp1"></span> <span id="n1" style="color:var(--ao)">AO</span></h2><div class="bar"><i class="hp-trail" id="ht1"></i><i id="h1" style="background:var(--ao)"></i></div><div class="meter"><div class="bar" title="Stamina"><i id="t1"></i><i class="planned-spend" id="ts1"></i></div><small id="s1"></small></div><div class="meter bal"><div class="bar" title="Balance"><i id="b1"></i></div><span style="color:var(--gold)">BALANCE</span><em class="sty" id="y1"></em></div><div class="meter fin" id="w1" hidden><div class="bar" title="Finale"><i id="m1"></i></div><small id="u1"></small></div><div class="fight-status" id="fsHud1" aria-label="Fighter status"></div></div>
  </header>
  <div id="stage">
   <canvas id="c" aria-label="3D view of the two fighters"></canvas>
@@ -2939,7 +2969,8 @@ function watchButtons(){
 function lockIn(){
  if(phase==='replay')return;
  if(G.over){if(tournament){tourContinue();return}if(net.active){requestRematch();return}newFight();return}
- if(phase!=='plan')return;
+ if(phase!=='plan'||watching())return;
+ const go=$('go');go.classList.remove('turn-confirm');void go.offsetWidth;go.classList.add('turn-confirm');
  if(net.active){submitOnlineOrder(clone(mine()));return}
  if(watching())return;
  if(alt()){ const o=[blank(0),blank(1)]; o[planner]=mine(); play(o); return }
@@ -3087,6 +3118,7 @@ function simulatePreview(){
  const c=clone(G), o=[Sim.defaultOrders(),Sim.defaultOrders()];
  for(const i of [0,1])for(const k of c.grips)if(k.by===i)o[i].limbs[k.limb]={type:'hold'};
  o[planner]=clone(mine()); Sim.startTurn(c,o);
+ const previewCost=c.run?.[planner]?{cost:c.run[planner].cost||0,rest:!!c.run[planner].rest,power:c.run[planner].power,counter:c.run[planner].counter}:null;
  const trails=Object.fromEntries(Object.keys(Sim.LIMBS).map(n=>[n,[]])); let snap=null, land=null, n=0;
  while(n<Sim.TURN_STEPS-1){
   Sim.tick(c); n++;
@@ -3099,7 +3131,7 @@ function simulatePreview(){
  const total=c.events.filter(e=>e.victim!==planner).reduce((s,e)=>s+e.dmg,0);
  const run=c.run?c.run[planner]:null;
  const over=c.events.filter(e=>e.kind==='fall').map(e=>e.victim);
- ghost={p:snap,trails,land,total,run,over};
+ ghost={p:snap,trails,land,total,run,over,previewCost};
 }
 
 const DIRS=[[[0,1],'Away'],[[-1,0],'Left'],[[1,0],'Right'],[[0,-1],'Behind you']];
@@ -3205,7 +3237,7 @@ function refresh(){
  buttons($('feet'),Object.entries(Sim.FOOTWORK).map(([v,l])=>[v,l,planning&&o.foot===v,!feetOk]),setFoot);
  drawStick();
  specialRows();
- $('go').textContent=G.over?(tournament?'Continue':'New fight'):!planning?(phase==='replay'?'Replaying…':phase==='think'?'Thinking…':'Fighting…'):alt()||cpu()?'Fight':'Lock in '+NAME[planner];
+ $('go').dataset.phase=phase;$('go').textContent=G.over?(tournament?'Continue':'New fight'):!planning?(phase==='waiting'?'✓ Locked in':phase==='replay'?'Replaying…':phase==='think'?'Thinking…':'Fighting…'):net.active?'Lock in turn':alt()||cpu()?'Fight ›':'Lock in '+NAME[planner];
  $('go').disabled=phase==='replay'||(!planning&&!G.over); $('go').classList.toggle('long',$('go').textContent.length>6);
  $('trainbtn').hidden=!practice(); $('replay').hidden=practice();
  $('replay').disabled=practice()||!history.length||phase==='play'||phase==='replay'||phase==='think';
@@ -3222,7 +3254,8 @@ function refresh(){
  if(phase==='over')say=message;
  else if(phase==='replay')say='Replay';
  else if(watching())say=`Turn ${G.turn}`;
- else if(phase==='think')say='Opponent is thinking…';
+ else if(phase==='think')say='Turn locked — opponent is thinking…';
+ else if(phase==='waiting')say='Turn locked — waiting for opponent…';
  else if(planning){
   say=(cpu()?'Your move':NAME[planner]+', your move');
   const me=G.fighters[planner], them=G.fighters[1-planner], reeling=f=>Math.hypot(...f.leanGoal)+Math.hypot(...f.snapGoal)>.07;
@@ -3259,7 +3292,7 @@ function refresh(){
  hud(); showResults();
 }
 function costLine(){
- const el=$('cost'), r=ghost&&ghost.run; let t='', low=false;
+ const el=$('cost'), r=ghost?.previewCost||ghost?.run; let t='', low=false;
  if(phase==='plan'&&r){
   const free=practice()&&endless, have=G.fighters[planner].sta;
   if(!rulesOf(G).stamina)t='Stamina disabled';else if(r.counter)t=`Counter: no stamina cost, +${Sim.TURN_REGEN} back`;
@@ -3269,9 +3302,29 @@ function costLine(){
  }
  el.textContent=t; el.className=low?'low':'';
 }
+let hudCacheGame=null,hudCacheHP=[null,null],hudCacheMax=[null,null],hudDeferredGame=null;
+const STATUS_ICONS={grabbed:'<path d="M7 8l3-3a4 4 0 016 6l-3 3M9 16l-3 3a4 4 0 01-6-6l3-3" transform="translate(3 -1)"/><path d="M8 15l8-8"/>',down:'<circle cx="5" cy="13" r="2"/><path d="M9 14h9l4 3M3 20h19M12 14l3-5"/>',balance:'<path d="M12 3L2 21h20zM12 9v5M12 17v1"/>',counter:'<path d="M13 2L4 13h7l-1 9 10-13h-8z"/>'};
 function hud(){
- G.fighters.forEach((f,i)=>{const w=f.style==='wres';$('w'+i).hidden=!w;if(w){const full=f.meter>=Sim.FINALE_FULL,wait=Sim.unWait(G,i);$('m'+i).style.width=Math.min(100,f.meter/Sim.FINALE_FULL*100)+'%';$('w'+i).classList.toggle('ready',full);$('u'+i).textContent=(full?'FINISHER READY':'FINALE')+(wait?' · MOVES IN '+wait:'')}
-  const hpMax=Math.max(1,f.hpMax||100);$('hp'+i).textContent=f.hp;$('h'+i).style.width=Math.min(100,f.hp/hpMax*100)+'%';$('b'+i).style.width=Math.max(0,f.bal)+'%';const st=Math.round(f.sta);$('t'+i).style.width=st+'%';$('s'+i).textContent=rulesOf(G).stamina?'STAMINA '+st:'STAMINA OFF';$('s'+i).className=st<25?'low':''});
+ const reset=hudCacheGame!==G;if(reset){hudCacheGame=G;hudCacheHP=[null,null];hudCacheMax=[null,null];hudDeferredGame=null;}
+ // A physics step can emit several events before the fracture event is processed.
+ // Keep the displayed pre-impact health until the entire close-up has finished.
+ const fractureQueued=(phase==='play'||phase==='replay')&&G.events?.slice(seen).some(e=>e.crit);
+ const deferHP=!reset&&(!!fx.fracture||fractureQueued||(hudDeferredGame===G&&(fx.fall||fx.fin||$('app').classList.contains('cine'))));
+ if(deferHP)hudDeferredGame=G;else if(hudDeferredGame===G)hudDeferredGame=null;
+ G.fighters.forEach((f,i)=>{
+ const w=f.style==='wres';$('w'+i).hidden=!w;if(w){const full=Sim.finaleReady(f),wait=Sim.unWait(G,i);$('m'+i).style.width=Math.min(100,f.meter/Sim.FINALE_FULL*100)+'%';$('w'+i).classList.toggle('ready',full);$('u'+i).textContent=(full?'FINISHER READY':'FINALE')+(wait?' · MOVES IN '+wait:'')}
+ const hpMax=Math.max(1,f.hpMax||100),hp=Math.max(0,f.hp),pct=Math.min(100,hp/hpMax*100),h=$('h'+i),trail=$('ht'+i);
+ if(!deferHP){
+ $('hp'+i).textContent=Math.ceil(hp)+'/'+hpMax;
+ if(hudCacheHP[i]!==hp||hudCacheMax[i]!==hpMax){const instant=reset||hudCacheHP[i]===null||hp>=hudCacheHP[i]||hudCacheMax[i]!==hpMax;if(instant){h.style.transition=trail.style.transition='none';h.style.width=trail.style.width=pct+'%';void trail.offsetWidth;h.style.transition=trail.style.transition='';}else{h.style.width=pct+'%';trail.style.width=pct+'%';}hudCacheHP[i]=hp;hudCacheMax[i]=hpMax;}
+ }
+ $('b'+i).style.width=Math.max(0,Math.min(100,f.bal))+'%';
+ const st=Math.max(0,Math.min(100,Math.round(f.sta))),enabled=rulesOf(G).stamina,pre=enabled&&phase==='plan'&&planner===i&&!watching()&&!(practice()&&endless)?ghost?.previewCost:null,cost=pre?Math.max(0,pre.cost||0):0,left=Math.max(0,st-cost),spend=st-left;
+ $('t'+i).style.width=(pre?left:st)+'%';const overlay=$('ts'+i);overlay.style.width=spend+'%';overlay.style[i?'right':'left']=left+'%';
+ $('s'+i).textContent=!enabled?'STA OFF':cost?'STA '+st+' → '+left:'STAMINA '+st;$('s'+i).className=cost?'preview':st<25?'low':'';overlay.parentElement.title=cost?'Planned cost: '+cost+' stamina, before recovery'+(cost>st?' (reduced attack strength)':''):'Stamina';
+ const status=[];if(!G.over&&!f.ko){if((G.grips||[]).some(k=>k&&!k.dead&&k.by===1-i)||G.lock?.by===1-i)status.push(['grabbed','Grabbed','Opponent is holding you']);if(Sim.onFloor(f))status.push(['down','Downed','Fighter is downed']);if(f.bal<=30&&!Sim.onFloor(f))status.push(['balance','Low balance','Balance at or below 30']);if(phase==='plan'&&Sim.specials(G,1-i).counter.length)status.push(['counter','Counter risk','Opponent can counter this turn']);}
+ const root=$('fsHud'+i),key=status.map(a=>a[0]).join(',');if(root.dataset.status!==key){root.dataset.status=key;root.innerHTML=status.map(([k,label,tip])=>`<span class="${k==='grabbed'?'grabbed':k==='balance'?'':'danger'}" title="${tip}"><svg viewBox="0 0 24 24" aria-hidden="true">${STATUS_ICONS[k]}</svg>${label}</span>`).join('');}
+ });
  $('turn').innerHTML=practice()?'∞<small>TRAINING</small>':`${Math.min(G.turn,rulesOf(G).turnLimit)}<small>OF ${rulesOf(G).turnLimit}${mutated(G.rules)?' · MUTATORS':''}</small>`;
 }
 
@@ -3462,6 +3515,7 @@ function popups(){
   el.textContent=e.low?'LOW BLOCK '+e.dmg:e.tech&&e.dmg&&e.kind!=='block'&&e.kind!=='missed'?(e.kind==='floor'?SPECIAL[e.tech]||'SLAM':e.kind==='grapple'?'GRAB':SPECIAL[e.tech]||'HIT').toUpperCase()+' '+e.dmg:
    WRESPOP[e.kind]?WRESPOP[e.kind]+(e.dmg?' '+e.dmg:''):e.punch&&e.kind==='punch'?Sim.PUNCHES[e.punch].name.toUpperCase()+' '+e.dmg:e.guarded?'GUARD '+e.dmg:{overswing:'OVERSWING!',opening:'OPENING!',countered:'COUNTER!',caught:'CAUGHT!',missed:'MISSED '+e.dmg,drop:'ELBOW '+e.dmg,landed:'LANDED IT',kneel:'TO ONE KNEE',grab:'GRABBED',down:'DOWN!',block:'Blocked '+e.dmg,throw:'THROW '+e.dmg,floor:'SLAM '+e.dmg,ringout:'RING OUT '+e.dmg,headbutt:'HEADBUTT '+e.dmg,knee:'KNEE '+e.dmg,recoil:'ow '+e.dmg}[e.kind]||String(e.dmg);
   const quiet=['block','recoil','missed'].includes(e.kind), size=quiet?20:Math.round(24+Math.min(18,e.dmg||4));
+ el.classList.add(e.kind==='countered'||e.kind==='opening'||e.kind==='caught'?'hit-counter':e.kind==='block'||e.low||e.guarded?'hit-block':['missed','whiff','overswing','cancel','recoil'].includes(e.kind)?'hit-miss':['throw','floor','grapple','grab','locked'].includes(e.kind)?'hit-throw':e.dmg>=12?'hit-heavy':'hit-normal');
   el.style.cssText=`left:${x}px;top:${y-(['down','kneel','countered','caught','whiff','cancel','locked','escape'].includes(e.kind)?62:e.kind==='opening'?78:34)}px;font-size:${size}px;color:${quiet?'var(--mute)':e.dmg>=12?'#fff3d6':'var(--gold)'}`;
   $('stage').appendChild(el);setTimeout(()=>el.remove(),1100);
   impact(e); hud();
@@ -4690,6 +4744,9 @@ function frame(now){
  if(paused()){render();requestAnimationFrame(frame);return}
  watchStep(dt); thinkSlice();
  stepFx(dt); stepBreak(dt); stepFall(dt); stepScene(dt);
+ // Reveal the HUD before releasing the held health update, even on a KO or replay.
+ // If a fracture chains into a fall or finale, wait for that close-up as well.
+ if(hudDeferredGame===G&&!fx.fracture&&!fx.fall&&!fx.fin){$('app').classList.remove('cine');hud();}
  stepWeather(dt,fx.fracture?.08:fx.fall?(fx.fall.t<FALL_LEN*.38?.2:.7):fx.hold>0?.15:fx.slow>0?.4:1);
  stepBlood(dt*(fx.fracture?.06:fx.hold>0?.2:fx.slow>0?.45:1));
  if((phase==='play'||phase==='replay')&&!fx.fracture&&!fx.fall&&!fx.scene){
