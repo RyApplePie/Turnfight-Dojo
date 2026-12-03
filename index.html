@@ -46,7 +46,32 @@ body.busLobby #online{background:linear-gradient(90deg,#080c14f2,rgba(8,12,20,.7
 body.busLobby #online>div{max-width:330px;overflow-y:auto;max-height:95vh}
 #lobbyPlayers{font-weight:700;color:#e9d6a7;line-height:1.6} #lobbyTaunts{display:flex;gap:6px} #lobbyTaunts button{flex:1;font-size:13px} #online .online-settings{grid-template-columns:1fr} #busLabels{position:fixed;inset:0;pointer-events:none;z-index:4} #busLabels span{position:absolute;transform:translate(-50%,-100%);padding:4px 9px;background:#101b29cc;border-bottom:2px solid #d9ac59;color:#fff;font-weight:800;white-space:nowrap;text-shadow:0 1px 3px #000}
 @media(max-width:700px){body.busLobby #online{background:linear-gradient(0deg,#080c14f5,transparent 95%);padding-top:45vh}body.busLobby #online>div{max-width:none;max-height:53vh}}
-.rulebox{margin:8px 0;background:#101824e8;border:1px solid #677384;padding:10px;text-align:left;max-width:100%;box-sizing:border-box}.rulebox summary{cursor:pointer;font-weight:800;color:#e6bd62}.rulebox h3{margin:12px 0 6px;color:#e6bd62}.rulebox label{display:grid;grid-template-columns:minmax(0,1fr) minmax(85px,110px);align-items:center;gap:8px;font-size:13px;margin:5px 0}.rulebox select{min-width:0;width:100%;max-width:100%;background:#222c3b;color:#fff;border:1px solid #687385;padding:5px;min-height:32px}.rulebox p{font-size:12px;margin:8px 0}.rulebox button{width:100%;min-height:34px}.rulebox [data-rule-note]{color:#e6bd62}.rulebox[hidden]{display:none!important}#online .rulebox select{min-height:32px;padding:4px}#select>div{max-height:96vh;overflow-y:auto} </style></head><body>
+.rulebox{margin:8px 0;background:#101824e8;border:1px solid #677384;padding:10px;text-align:left;max-width:100%;box-sizing:border-box}.rulebox summary{cursor:pointer;font-weight:800;color:#e6bd62}.rulebox h3{margin:12px 0 6px;color:#e6bd62}.rulebox label{display:grid;grid-template-columns:minmax(0,1fr) minmax(85px,110px);align-items:center;gap:8px;font-size:13px;margin:5px 0}.rulebox select{min-width:0;width:100%;max-width:100%;background:#222c3b;color:#fff;border:1px solid #687385;padding:5px;min-height:32px}.rulebox p{font-size:12px;margin:8px 0}.rulebox button{width:100%;min-height:34px}.rulebox [data-rule-note]{color:#e6bd62}.rulebox[hidden]{display:none!important}#online .rulebox select{min-height:32px;padding:4px}#select>div{max-height:96vh;overflow-y:auto} 
+/* Pause and post-fight presentation */
+#pause{padding:0;background:linear-gradient(90deg,#080c1566,#080c1528 65%,#080c1518);align-items:stretch;justify-content:flex-start;overflow:hidden}
+#pause[hidden]{display:none}#pause>.pausePanel{margin:0;width:min(440px,88vw);height:100%;max-width:none;box-sizing:border-box;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:10px;padding:24px 54px 24px max(24px,env(safe-area-inset-left));overflow:auto;background:linear-gradient(105deg,#101722cc,#202b3bb8);clip-path:polygon(0 0,100% 0,89% 100%,0 100%);animation:none;transition:none}
+#pause>.pausePanel:after{content:"";position:absolute;inset:0;clip-path:polygon(99% 0,100% 0,89% 100%,88% 100%);background:#d9ac59;pointer-events:none}
+#pause h1{font-size:clamp(38px,6vw,64px);text-align:left;margin:0;line-height:1}
+#pauseMeta{font:700 12px var(--body);letter-spacing:.1em;text-transform:uppercase;color:#adb9cc;margin-bottom:12px;line-height:1.5}
+#pause .arc{width:100%;min-height:clamp(38px,7vh,58px);font-size:clamp(17px,3vw,24px);text-align:left;padding-left:17px;background:linear-gradient(180deg,#344258,#202b3b);border:1px solid #65748b;clip-path:polygon(0 0,100% 0,96% 100%,0 100%)}
+#pause .arc.primary{background:linear-gradient(180deg,#ffe0a0,#c99a44);color:#111824;border-color:#ffe1a3}#pause #quit{background:#382b35;color:#f2b0ad;border-color:#78515b}#pause .arc:disabled{opacity:.45}
+#results{justify-content:space-between;gap:0;padding:max(12px,env(safe-area-inset-top)) 0 max(12px,env(safe-area-inset-bottom));box-sizing:border-box;background:linear-gradient(180deg,#080b1366,transparent 26%,transparent 52%,#080b13b0);animation:none}
+#results[hidden]{display:none}#rbig{align-self:center;font-size:clamp(48px,10vw,110px);text-shadow:0 4px 0 #131b28,0 7px 22px #000b;animation:resultSlam .48s cubic-bezier(.18,.8,.22,1) both;line-height:1;white-space:nowrap}
+#resultBottom{display:grid;gap:12px;width:100%;animation:resultSlide .34s .16s both}
+#band{background:linear-gradient(100deg,#131c2aeb,#263245ed,#111925e8);border-top:2px solid var(--winColor,#d9ac59);border-bottom:1px solid #68788b;transform:skewY(-1deg);padding:12px 20px}
+#rmsg{font-size:clamp(25px,5vw,54px);color:var(--winColor,#e9c16c);overflow-wrap:anywhere;transform:skewY(1deg);text-shadow:0 2px 0 #080b13}
+#resultMeta{transform:skewY(1deg);font:700 12px var(--body);color:#d2dbea;letter-spacing:.07em;line-height:1.5;margin-top:5px;text-transform:uppercase}
+#results nav{grid-template-columns:repeat(auto-fit,minmax(128px,1fr));width:min(100%,1000px);max-width:none;box-sizing:border-box;margin:auto;gap:7px;pointer-events:auto}
+#results button{min-height:44px;font-size:clamp(15px,2.4vw,21px);background:linear-gradient(180deg,#344258,#202b3b);border:1px solid #65748b}#results button.primary{background:linear-gradient(180deg,#ffe0a0,#c99a44);color:#111824;border-color:#ffe1a3}#results button[hidden]{display:none}
+#matchStatsPanel{position:absolute;inset:0;display:grid;place-items:center;padding:12px;background:#070c17c9;pointer-events:auto;z-index:2;overflow:auto;box-sizing:border-box}#matchStatsPanel[hidden]{display:none}
+.matchStatsCard{width:min(540px,100%);max-height:100%;overflow:auto;box-sizing:border-box;padding:18px;background:#141e2c;border:1px solid #718095;border-top:3px solid #d9ac59;box-shadow:0 10px 40px #0008;display:grid;gap:13px}
+.matchStatsHeader{display:flex;align-items:center;justify-content:space-between;gap:10px}.matchStatsHeader h2{margin:0;font:italic 900 clamp(22px,4.5vw,34px) var(--head);text-transform:uppercase;color:var(--gold)}#closeMatchStats{min-width:44px}
+#matchStatsNames,.matchStatRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,1.25fr) minmax(0,1fr);align-items:center;text-align:center;gap:8px}#matchStatsNames strong{font:italic 900 21px var(--head);overflow-wrap:anywhere}#matchStatsNames small{display:block;color:#b7c2d3;font-size:11px}.matchStatRow{border-top:1px solid #354357;padding:10px 0}.matchStatRow strong{font:800 20px var(--head);font-variant-numeric:tabular-nums}.matchStatRow span{font:600 12px var(--body);color:#c0cbd9}.matchStatRow strong:first-child,#matchStatsNames>div:first-child strong{color:#ff8777}.matchStatRow strong:last-child,#matchStatsNames>div:last-child strong{color:#81b2ff}#matchStatsNote{color:#aebbcf;line-height:1.4;font-size:11px}
+@keyframes resultSlam{from{opacity:0;transform:scale(1.3)}to{opacity:1;transform:scale(1)}}@keyframes resultSlide{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@media(max-width:650px),(max-height:460px){#pause>.pausePanel{width:min(380px,90vw);padding:12px 40px 12px 16px;justify-content:safe center;gap:5px}#pause h1{font-size:36px}#pauseMeta{margin-bottom:5px;font-size:10px}#pause .arc{min-height:36px;font-size:17px}#results nav{grid-template-columns:repeat(auto-fit,minmax(94px,1fr));padding:0 8px}#results button{min-height:37px;font-size:15px}#resultBottom{gap:6px}#band{padding:7px 10px}#resultMeta{font-size:10px}#rbig{font-size:clamp(38px,9vw,80px)}.matchStatsCard{padding:10px;gap:6px}.matchStatRow{padding:6px 0}}
+@media(prefers-reduced-motion:reduce){#pause>.pausePanel,#rbig,#resultBottom{animation:none}}
+
+</style></head><body>
 <title>Turnfight Dojo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Barlow+Condensed:ital,wght@0,600;0,700;1,800;1,900&display=swap">
@@ -263,7 +288,7 @@ h1,h2,h3{margin:0}
  #title::before{content:"";position:fixed;inset:0 auto 0 0;width:56%;background:var(--bg);clip-path:polygon(0 0,100% 0,76% 100%,0 100%);z-index:-1}
  #title::after{content:"";position:fixed;inset:0 auto 0 0;width:57%;background:var(--aka);clip-path:polygon(98.2% 0,100% 0,76% 100%,74.2% 100%);z-index:-1}
 }
-#select,#pause,#helpbox{background:#0b0e1a}
+#select,#helpbox{background:#0b0e1a}
 #select>div{width:100%;max-width:1160px;margin:auto;display:flex;flex-direction:column;gap:16px}
 .headrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 #select h1{font-size:clamp(38px,5.5vw,62px)}
@@ -284,8 +309,6 @@ h1,h2,h3{margin:0}
 @media (min-width:760px) and (max-height:760px){#cards img{height:24vh}#cards span{min-height:0}#select>div{gap:10px}.footrow{position:sticky;bottom:0;z-index:2;background:var(--bg);padding-block:6px}#select{padding-bottom:6px}}
 #back{background:none;color:var(--mute);font:700 20px var(--head);text-transform:uppercase}
 #fight{flex:0 1 340px;min-height:68px;font-size:40px}
-#pause{align-items:center}#pause>div{margin:auto;align-items:stretch}
-#pause h1{text-align:center;margin-bottom:12px}
 .stack.center button{text-align:center}
 #helpbox{z-index:7}#helpbox>div{max-width:520px;margin:auto;line-height:1.5}#helpbox h1{font-size:48px;margin-bottom:8px}#helpbox li{margin-bottom:6px}#helpbox button{font-size:24px;width:100%}
 #training{position:fixed;inset:0;z-index:5;display:flex;justify-content:flex-end;align-items:flex-end;background:#0b0e1a55}
@@ -454,8 +477,8 @@ h1,h2,h3{margin:0}
  <div class="seg" id="styleseg"><b>TURN STYLE</b><button data-style="both">Plan, then clash</button><button data-style="alt">Take turns</button></div>
  <details id="offlineRulesBox" class="rulebox"><summary>Custom rules &amp; Mutators</summary><div id="offlineRuleFields"></div></details><div class="footrow"><button id="back">Back</button><button id="fight" class="arc primary">Fight!</button></div>
 </div></section>
-<section class="screen" id="pause" hidden aria-label="Paused"><div class="stack center">
- <h1 class="gold">Paused</h1>
+<section class="screen" id="pause" hidden aria-label="Paused"><div class="stack pausePanel">
+ <h1 class="gold">Paused</h1><div id="pauseMeta"></div>
  <button class="arc primary" id="resume">Resume</button>
  <button class="arc" id="new">Restart fight</button>
  <button class="arc" id="replay">Replay fight so far</button>
@@ -476,8 +499,9 @@ h1,h2,h3{margin:0}
  <button id="leave">Leave training</button>
 </div></section>
 <div id="results" hidden>
- <div id="band"><div id="rbig"></div><div id="rmsg"></div></div>
- <nav><button class="arc primary" id="rematch">Rematch</button><button class="arc" id="watch">Watch replay</button><button class="arc" id="rarena">Change arena</button><button class="arc" id="rtitle">Title</button></nav>
+ <div id="rbig"></div><div id="resultBottom"><div id="band"><div id="rmsg"></div><div id="resultMeta"></div></div>
+ <nav><button class="arc primary" id="rematch">Rematch</button><button class="arc" id="watch">Watch replay</button><button class="arc" id="rarena">Change arena</button><button class="arc" id="resultStats" aria-expanded="false" aria-controls="matchStatsPanel">Stats</button><button class="arc" id="rtitle">Title</button></nav></div>
+ <section id="matchStatsPanel" hidden aria-label="Match statistics"><div class="matchStatsCard"><div class="matchStatsHeader"><h2>Match statistics</h2><button id="closeMatchStats" aria-label="Close statistics">✕</button></div><div id="matchStatsNames"></div><div id="matchStatsRows"></div><small id="matchStatsNote"></small><button class="arc" id="backMatchStats">Back to results</button></div></section>
 </div>
 <section class="screen" id="helpbox" hidden aria-label="How to play"><div id="help">
  <h1>How to <span class="gold">play</span></h1>
@@ -664,7 +688,7 @@ function techHit(g,i,o){
   const blocked = !o.noBlock && opp.down<=0 && ['lh','rh'].some(h=>!armMissing(opp,h)&&g.run[1-i].o.limbs[h].type==='block');
   let dmg=o.dmg*(run.power??1)*(blocked?(o.blockSoak??.5):1);if(opp.kelly&&opp.kellyPhase===2&&joint===0)dmg*=.35;
   const hx=opp.x-me.x, hz=opp.z-me.z, hl=Math.hypot(hx,hz)||1, dir=[hx/hl,0,hz/hl];
-  hurt(g,1-i,Math.max(1,Math.round(dmg)),blocked?'block':(o.kind||'punch'),at,TECH[run.tech]?.finale);
+  hurt(g,1-i,Math.max(1,Math.round(dmg)),blocked?'block':(o.kind||'punch'),at,TECH[run.tech]?.finale,'tech',g.turn,blocked||!!o.statBlocked);
   const hit=g.events[g.events.length-1];
   Object.assign(hit,{joint, by:i, limb:'rh', dir, tech:run.tech});
   if (unstoppable(g,1-i)) return hit;       // they shrug it off
@@ -679,7 +703,7 @@ function techHit(g,i,o){
     opp.slide=[dir[0]*push*.6, dir[2]*push*.6];
   } else react(g,1-i,joint,[dir[0],dir[2]],dmg,blocked);
   if(opp.chudley&&joint>=9&&!blocked)chudKneel(g,1-i,joint);
-  if (crit) { g.crit[i]=g.turn; hit.crit=true; blowAway(g,1-i,joint,[dir[0],dir[2]]); }
+  if (crit) { g.crit[i]=g.turn; statFracture(g,i); hit.crit=true; blowAway(g,1-i,joint,[dir[0],dir[2]]); }
   return hit;
 }
 
@@ -799,7 +823,7 @@ function runTech(g,i){
       for (let j=0;j<15;j++) opp.v[j]=add(opp.v[j], [-fw[0]*2.6*resist, (j<=8?3.2:2.2)*(opp.bigliam?.4:1)*rulesOf(g).knockbackForce, -fw[2]*2.6*resist]);
       knockDown(g,i,.8); me.grounded=true; me.floorCd=1.6;
       for (let j=0;j<=8;j++) me.v[j]=add(me.v[j], [-fw[0]*1.6, 0, -fw[2]*1.6]);
-      opp.slam={dmg:Math.round(20*pw), age:-12, drive:[-fw[0]*1.4*rulesOf(g).knockbackForce,-6*rulesOf(g).knockbackForce,-fw[2]*1.4*rulesOf(g).knockbackForce]};
+      opp.slam={dmg:Math.round(20*pw), statKey:"tech",statTurn:g.turn,age:-12, drive:[-fw[0]*1.4*rulesOf(g).knockbackForce,-6*rulesOf(g).knockbackForce,-fw[2]*1.4*rulesOf(g).knockbackForce]};
     }
     g.events.push({victim:1-i, dmg:0, kind:'lifted', tech:m, at:opp.p[1].slice(), step:s});
   }
@@ -816,7 +840,7 @@ function runTech(g,i){
     if (s>20 && me.p[1][1]<target[1]+.55 && Math.hypot(me.p[1][0]-target[0],me.p[1][2]-target[2])<.7 && Math.hypot(now[0]-target[0],now[2]-target[2])<.4 && !opp.ko) {
       run.landed=true;
       const covered=g.run[1-i].ground==='cover';
-      const hit=techHit(g,i,{dmg:16*(covered?.45:1), kind:'drop', joint:1, noBlock:true});
+      const hit=techHit(g,i,{dmg:16*(covered?.45:1), kind:'drop', joint:1, noBlock:true,statBlocked:covered});
       hit.dir=[0,-1,0];
     } else if (s>TURN_STEPS-5) {
       run.landed=true;
@@ -829,7 +853,7 @@ function runTech(g,i){
     if (s>3 && g.events.some(e=>e.victim===i && e.dmg>=10)) run.stung=true;
     if (s===30 && me.down<=0 && opp.down>0 && !opp.ko) {
       if (!run.stung && !g.run[1-i].roll && [11,14,2].some(j=>Math.min(len(sub(me.p[5],opp.p[j])), len(sub(me.p[8],opp.p[j])))<.75)) {
-        g.lock={by:i, turns:0}; g.grips=[]; opp.down=1.2;
+        g.lock={by:i, turns:0}; g.grips=[]; opp.down=1.2;statContact(g,i,"tech",false,0,0);
         g.events.push({victim:1-i, dmg:0, kind:'locked', at:opp.p[11].slice(), step:s});
       } else whiff(g,i);
     }
@@ -937,7 +961,7 @@ function sceneFinale(g,i){
  if(!v.lands){me.sta=Math.max(0,me.sta-15);hurt(g,i,8,'missed',me.p[1]);}
  else{
   const base=m==='piledriver'?FINALE_MAX*(v.held>1?1:.8):28*(v.covered?.45:1),joint=m==='piledriver'?0:1;
-  hurt(g,1-i,clamp(Math.round(base*(run.power??1)),1,FINALE_MAX),m==='piledriver'?'floor':'drop',opp.p[joint],true);
+  hurt(g,1-i,clamp(Math.round(base*(run.power??1)),1,FINALE_MAX),m==='piledriver'?'floor':'drop',opp.p[joint],true,'tech',g.turn,!!v.covered&&m!=='piledriver');
   Object.assign(g.events[g.events.length-1],{joint,dir:[0,-1,0],tech:m});
  }
  g.events[g.events.length-1].finaleImpact=true;
@@ -1029,7 +1053,12 @@ function alleyProps(){return [
  ['tyre',-1.65,1.85,.30,.75,.15,.1],['barrel',1.92,.05,.27,1.25,.62,.15]
  ].map(([kind,x,z,r,m,h,yaw])=>{const p={kind,x,z,r,m,h,yaw,vx:0,vz:0,spin:0,tilt:0,tip:0};containAlleyProp(p,ARENAS.alley.half);return p;});}
 function subwayProps(){return [...[[-5.25,.8],[-3.2,-1.65],[.65,1.65],[3.25,.85],[5.2,-.8]].map(([x,z])=>['cone',x,z,.19,.35,.49]),['bin',-4.0,1.48,.27,1.4,.72],['bin',4.0,-1.48,.27,1.4,.72]].map(([kind,x,z,r,m,h])=>({kind,x,z,r,m,h,yaw:0,vx:0,vz:0,spin:0,tilt:0,tip:0}));}
-function newGame(arena, styles=[], rules){ const r=cleanRules(rules);const g={rules:r,props:arena==='alley'?alleyProps():arena==='subway'?subwayProps():[],arena:ARENAS[arena]?arena:'dojo', crit:[null,null], turn:1, step:0, fighters:[makeFighter(-.6,1,styles[0]), makeFighter(.6,-1,styles[1])], grips:[], events:[], lock:null, over:null};for(const f of g.fighters){f.hp=f.hpMax=r.health;f.arms=r.arms;f.headScale=r.head==='big'?1.65:r.head==='small'?.60:1;for(const [n,L] of Object.entries(LIMBS))if(L.arm&&armMissing(f,n)){f.p[L.mid]=f.p[L.root].slice();f.p[L.end]=f.p[L.root].slice();}}return g; }
+function newMatchStats(){return [0,1].map(()=>({attempts:0,hits:0,blocks:0,damage:0,biggest:0,fractures:0,actions:{}}));}
+function matchStatsOf(g){return g.matchStats||(g.matchStats=newMatchStats());}
+function statAction(g,i,key,turn=g.turn){const a=matchStatsOf(g)[i],id='t'+turn+'_'+key;a.actions=a.actions||{};if(!Object.hasOwn(a.actions,id)){a.actions[id]=0;a.attempts++;}return id;}
+function statContact(g,i,key,blocked,dmg,actual,turn=g.turn){const a=matchStatsOf(g)[i],id=statAction(g,i,key,turn);a.damage+=actual;a.biggest=Math.max(a.biggest,dmg);if(blocked)matchStatsOf(g)[1-i].blocks++;else if(!a.actions[id]){a.actions[id]=1;a.hits++;}}
+function statFracture(g,i){matchStatsOf(g)[i].fractures++;}
+function newGame(arena, styles=[], rules){ const r=cleanRules(rules);const g={rules:r,matchStats:newMatchStats(),props:arena==='alley'?alleyProps():arena==='subway'?subwayProps():[],arena:ARENAS[arena]?arena:'dojo', crit:[null,null], turn:1, step:0, fighters:[makeFighter(-.6,1,styles[0]), makeFighter(.6,-1,styles[1])], grips:[], events:[], lock:null, over:null};for(const f of g.fighters){f.hp=f.hpMax=r.health;f.arms=r.arms;f.headScale=r.head==='big'?1.65:r.head==='small'?.60:1;for(const [n,L] of Object.entries(LIMBS))if(L.arm&&armMissing(f,n)){f.p[L.mid]=f.p[L.root].slice();f.p[L.end]=f.p[L.root].slice();}}return g; }
 function defaultOrders(){ return {move:'hold', step:[0,0], duck:false, limbs:Object.fromEntries(Object.keys(LIMBS).map(n=>[n,{type:'guard'}]))}; }
 
 function ik(S, T, a, b, pole){
@@ -1312,6 +1341,17 @@ function startTurn(g, orders){
   g.grips = g.grips.filter(k=>!k.dead);
   g.run.forEach((run,i)=>footwork(g,i,run));
   g.run.forEach((run,i)=>{for(const n of ['lh','rh'])if(armMissing(g.fighters[i],n)){run.o.limbs[n]={type:'guard'};run.done[n]=true;delete run.aim[n];}spend(g,i,run);});
+  g.run.forEach((run,i)=>{
+    if(g.fighters[i].ko)return;
+    if(run.tech&&run.tech!=='release')statAction(g,i,'tech');
+    if(run.special==='drop')statAction(g,i,'drop');
+    if(g.lock?.by===i&&run.lockMove!=='release')statAction(g,i,'lock');
+    for(const [n,o] of Object.entries(run.o.limbs)){
+      if(o.type==='strike'&&!run.done[n])statAction(g,i,n);
+      if((o.type==='throw'||o.type==='slam')&&gripOf(g,i,n)||o.type==='grab'&&o.then)statAction(g,i,'throw');
+    }
+    if(g.fighters[i].chudley&&gripsBy(g,i).some(k=>k.age>=1))statAction(g,i,'throw');
+  });
   if(g.tourSpecial==='goblin'&&(g.turn-1)%4===0&&!g.lock&&!g.grips.length&&g.fighters[1].down<=0&&!kneeling(g.fighters[1])&&['lh','rh'].some(n=>!armMissing(g.fighters[1],n)&&g.run[1].o.limbs[n].type==='grab')){
     const run=g.run[1];run.goblinLeap=true;run.rush={at:1,follow:.55,speed:6,until:.65,left:3.6};delete run.dest;
   }
@@ -1688,10 +1728,10 @@ function step(g){
       if (f.slam.age===0 && f.slam.drive) for (let j=0;j<=8;j++) f.v[j]=add(f.v[j],f.slam.drive);
       if (f.slam.age>4 && (f.p[0][1]<.3 || f.p[1][1]<.3 || (f.slam.drive ? f.slam.age>20 || f.p[1][1]<.55 : f.slam.age>54))) {
         const joint=f.p[0][1]<f.p[1][1]?0:1;
-        hurt(g,i,f.slam.dmg,'floor',f.p[joint],f.slam.finale);
+        hurt(g,i,f.slam.dmg,'floor',f.p[joint],f.slam.finale,f.slam.statKey||'throw',f.slam.statTurn??g.turn);
         if (f.slam.finale) g.events[g.events.length-1].tech='piledriver';
         if ((rulesOf(g).damage===1?f.slam.dmg:g.events[g.events.length-1].dmg)>=critThreshold(g) && canCrit(g,1-i)) {
-          g.crit[1-i]=g.turn;
+          g.crit[1-i]=g.turn; statFracture(g,1-i);
           const brace=gentlemanBrace(g,i,joint);
           detachHat(g,i,joint,[f.fx,f.fz]);
           Object.assign(g.events[g.events.length-1], {crit:true, joint, by:1-i, dir:[0,-1,0]});
@@ -1891,7 +1931,7 @@ function elbowDrop(g,i){
   if (g.step>20 && me.p[1][1]<target[1]+.5 && reach<.65 && Math.hypot(now[0]-target[0],now[2]-target[2])<.4 && !opp.ko) {
     run.landed=true;
     const covered=g.run[1-i].ground==='cover';
-    hurt(g,1-i,Math.round((covered?7:17)*(run.power??1)),covered?'block':'drop',now);
+    hurt(g,1-i,Math.round((covered?7:17)*(run.power??1)),covered?'block':'drop',now,false,'drop');
     Object.assign(g.events[g.events.length-1], {joint:1, by:i, limb:'lh', dir:[0,-1,0]});
   } else if (g.step>TURN_STEPS-12) {
     run.landed=true;
@@ -1912,13 +1952,17 @@ function solveGrips(g){
   g.grips=g.grips.filter(k=>!k.dead);
 }
 
-function hurt(g,i,dmg,kind,at,fromFinale){
+function hurt(g,i,dmg,kind,at,fromFinale,statKey,statTurn,statBlocked){
   if(rulesOf(g).damage!==1&&kind!=='ringout')dmg=Math.max(1,Math.round(dmg*rulesOf(g).damage));
   if (g.run?.[i]?.unstoppable && kind!=='ringout' && kind!=='recoil') dmg=Math.max(1,Math.round(dmg*UN_SOAK));
   const by=g.fighters[1-i];
   // landing things feeds the wrestler's finale
   if (by.style==='wres' && !fromFinale && !['block','recoil','ringout','missed'].includes(kind)) by.meter=Math.min(FINALE_FULL, by.meter+dmg*FINALE_GAIN);
-  const f=g.fighters[i]; f.hp=Math.max(g.practice?1:0,f.kelly&&f.kellyPhase===1?50:0,f.hp-dmg);
+  const f=g.fighters[i], oldHp=f.hp; f.hp=Math.max(g.practice?1:0,f.kelly&&f.kellyPhase===1?50:0,f.hp-dmg);
+  if(!['recoil','missed','ringout'].includes(kind)&&(kind!=='floor'||fromFinale||statKey)){
+    const run=g.run?.[1-i];const key=statKey||(run?.tech||fromFinale?'tech':kind==='lock'?'lock':kind==='throw'?'throw':kind==='drop'?'drop':kind==='grapple'?'tech':'impact');
+    statContact(g,1-i,key,statBlocked??kind==='block',dmg,Math.max(0,oldHp-f.hp),statTurn??g.turn);
+  }
   if (kind==='block') f.sta=Math.min(100,f.sta+BLOCK_REGEN);
   g.events.push({victim:i, dmg, kind, at:at.slice(), step:g.step});
 }
@@ -1978,7 +2022,7 @@ function collide(g, vel){
       if (opp.bigliam && (run.ground==='sweepUp' || run.counter==='cSweep')) {
         run.done[n]=true;
         if (!opp.ko && opp.down<=0 && !unstoppable(g,1-i)) {
-          const was=kneeling(opp);
+          const was=kneeling(opp);statContact(g,i,n,false,0,0);
           opp.kneel=Math.max(opp.kneel,1.25); opp.kneeCd=Math.max(opp.kneeCd,2.6);
           opp.kneeSide=joint>=9?(joint<=11?-1:1):(n==='lf'?-1:1);
           opp.bal=Math.max(opp.bal,45);
@@ -2024,7 +2068,7 @@ function collide(g, vel){
       const raw=dmg, holding=g.grips.some(k=>k.by===1-i), heavy=opp.bigliam?.14:1;
       if (holding) dmg=dmg*.6-1;   // braced against the person they are holding
       dmg=Math.max(1,Math.round(dmg));
-      hurt(g,1-i,dmg,blocked?'block':(L.arm?'punch':L.head?'headbutt':L.knee?'knee':'kick'),q);
+      hurt(g,1-i,dmg,blocked?'block':(L.arm?'punch':L.head?'headbutt':L.knee?'knee':'kick'),q,false,n);
       // for the picture only: who hit, with what, and which way
       const hit=Object.assign(g.events[g.events.length-1], {joint, by:i, limb:n, dir:norm(vel[i][found.pj])});
       if(rulesOf(g).damage!==1)dmg=hit.dmg;
@@ -2064,7 +2108,7 @@ function collide(g, vel){
         const sx=-me.fz, sz=me.fx; for (const j of [10,11,13,14]) opp.p[j]=add(opp.p[j],mul([sx*2.6*DT,1.4*DT,sz*2.6*DT],(opp.bigliam?.14:1)*rulesOf(g).attackForce)); }
       if (!brace && !opp.chudley && !(opp.bigliam && !blocked && !solid && dmg>=critThreshold(g) && canCrit(g,i)) && opp.bal<=0) { knockDown(g,1-i,1.2); g.grips=g.grips.filter(k=>k.by!==1-i); }
       if (!blocked && !solid && dmg>=critThreshold(g) && canCrit(g,i)) {
-        g.crit[i]=g.turn; hit.crit=true;
+        g.crit[i]=g.turn; statFracture(g,i); hit.crit=true;
         blowAway(g,1-i,joint,[kx/kl,kz/kl]);
       }
     }
@@ -2225,7 +2269,7 @@ function tick(g){
       // let go so nothing holds them up, and drive the upper body into the floor
       g.grips=g.grips.filter(k=>k.by!==i); g.run[i].slammed=true; v.flung=v.bigliam?.15:.35;
       for (let j=0;j<=8;j++) v.v[j]=add(v.v[j], mul([fw[0]*1.8*power*(v.bigliam?.22:1), -3.8*power*(v.bigliam?.6:1), fw[2]*1.8*power*(v.bigliam?.22:1)],rulesOf(g).knockbackForce));
-      v.slam={dmg:Math.round(18*power), age:0};
+      v.slam={dmg:Math.round(18*power),statKey:"throw",statTurn:g.turn,age:0};
     }
   }
   step(g);kellyCheck(g);if(!rulesOf(g).stamina)g.fighters.forEach(f=>f.sta=100);
@@ -2234,7 +2278,11 @@ function tick(g){
 }
 function runTurn(g, orders){ startTurn(g,orders); const ev=[]; while(true){ const more=tick(g); if(!more) break; } return g.events; }
 
-return {configureBoss,pose3,pileKeys,pressKeys,finaleWorld,canTaunt,TECH,UN_EVERY,FINALE_FULL,unReady,unWait,finaleReady,canKickFree,FOOTWORK,FOOT_COST,BOX_STEP,canFoot,STYLES,PUNCHES,HIGH_GUARD,ARENAS,clampSpot,CRIT_DMG,CRIT_EVERY,canCrit,dropNow,BLOCK_REGEN,TURN_REGEN,REST_REGEN,specials,onFloor,FLOOR_MOVES,GROUND_MOVES,COUNTERS,aftermath,kneeling,leaping,BREAK_AGE,J,STAND,LIMBS,TURN_STEPS,DT,RING,MAX_TURNS,newGame,defaultOrders,startTurn,tick,runTurn,gripsBy,gripOf,inReach,toLocal,toWorld,basis};
+function victoryPose(g,i,t){const f=g.fighters[i];if(f.ko||f.fell||f.down>0||kneeling(f)||f.arms==='none'||f.flung>0)return null;
+ const runs=g.fighters.map(()=>({o:defaultOrders(),done:{},aim:{}}));runs[i].taunt=cleanOutfit(f.outfit).taunt1;
+ const view={...g,over:null,grips:[],lock:null,run:runs};return pose(view,i,t).T;
+}
+return {newMatchStats,victoryPose,configureBoss,pose3,pileKeys,pressKeys,finaleWorld,canTaunt,TECH,UN_EVERY,FINALE_FULL,unReady,unWait,finaleReady,canKickFree,FOOTWORK,FOOT_COST,BOX_STEP,canFoot,STYLES,PUNCHES,HIGH_GUARD,ARENAS,clampSpot,CRIT_DMG,CRIT_EVERY,canCrit,dropNow,BLOCK_REGEN,TURN_REGEN,REST_REGEN,specials,onFloor,FLOOR_MOVES,GROUND_MOVES,COUNTERS,aftermath,kneeling,leaping,BREAK_AGE,J,STAND,LIMBS,TURN_STEPS,DT,RING,MAX_TURNS,newGame,defaultOrders,startTurn,tick,runTurn,gripsBy,gripOf,inReach,toLocal,toWorld,basis};
 })();
 if (typeof module!=='undefined') module.exports = Sim;
 
@@ -2544,6 +2592,7 @@ function normalizeGameSnapshot(snapshot){
  if(!Array.isArray(g.hats))g.hats=[];
  if(!Array.isArray(g.crit))g.crit=[null,null];
  if(!Array.isArray(g.fighters[0]?.p))g.fighters.forEach(f=>{if(f&&!Array.isArray(f.p))f.p=[]});
+ if(!Array.isArray(g.matchStats)||g.matchStats.length!==2){g.matchStats=Sim.newMatchStats();g.statsIncomplete=g.turn>1||!!g.over;}
  g.rules=cleanRules(g.rules);for(const f of g.fighters){f.arms=g.rules.arms;f.headScale=g.rules.head==='big'?1.65:g.rules.head==='small'?.60:1;f.hpMax=f.hpMax||g.rules.health;}
  return g;
 }
@@ -3422,7 +3471,7 @@ function dust(at,n){
 function knockoutMoment(e){
  if(fx.ko)return;
  fx.ko={i:e.victim,t:0,turn:0};
- fx.hold=Math.max(fx.hold,.5); fx.slow=0;
+ fx.hold=Math.max(fx.hold,.4); fx.slow=0;
  if(!calm)fx.shake=.11;
  boom();
  const at=G.fighters[e.victim].p[0];
@@ -4534,7 +4583,7 @@ function render(){
  const apart=Math.hypot(m.p[2][0]-n.p[2][0],m.p[2][2]-n.p[2][2]);
  let focus=mid, near=Math.max(1,.35+apart*.55);
  if(phase==='over'){
-  focus=[mid[0],.7,mid[2]];
+  focus=[mid[0],.7,mid[2]];const win=G.over?.winner;if(win>=0&&!cam.touched&&!drag&&!calm&&!G.fighters[win].fell){const p=G.fighters[win].p[2];focus=mix(focus,[p[0],Math.max(.75,p[1]),p[2]],.40);}
   if((a.ko||b.ko)&&on.length===2){ // swing round to see both from the side
    const want=Math.atan2(-(b.p[2][2]-a.p[2][2]),b.p[2][0]-a.p[2][0]);
    if(!drag&&!cam.touched){const d=Math.atan2(Math.sin(want-cam.yaw),Math.cos(want-cam.yaw));cam.yaw+=d*.04;cam.pitch+=(.38-cam.pitch)*.04}
@@ -4574,7 +4623,8 @@ function render(){
   if(f.fell||i===1&&specterHidden())return;
   const o=phase==='plan'&&i===planner?mine():G.run&&G.run[i].o, active={};
   for(const n in Sim.LIMBS)active[n]=!G.after&&phase!=='over'&&!!Sim.gripOf(G,i,n)||(phase!=='over'&&!G.after&&o&&['strike','grab'].includes(o.limbs[n].type));
-  const pose=fx.scene?scenePose(i):shown(i);
+  let pose=fx.scene?scenePose(i):shown(i);
+  if(phase==='over'&&victoryView?.game===G&&G.over?.winner===i&&!calm&&!screen){const t=(performance.now()-victoryView.at-260)/1450;if(t>0&&t<1){const target=Sim.victoryPose(G,i,t);if(target){const w=Math.min(1,t*7,(1-t)*7);pose=pose.map((q,j)=>mix(q,target[j],w));}}}
   fighter(pose,i,1,fx.scene?null:active);
   if(!f.kellyExploded)drawWounds(i,pose);
  });
@@ -4753,14 +4803,14 @@ function frame(now){
   if(fx.hold>0)fx.hold-=dt;
   else if(!settle){
    const striking=G.run&&G.run.some(x=>Object.values(x.o.limbs).some(l=>l.type==='strike'));
-   const speed=fx.ko?(fx.ko.t<2.2?.22:.7):fx.fin?.34:fx.slow>0?.28:striking&&G.step<8?.42:.9;
+   const speed=fx.ko?(fx.ko.t<1.8?.25:.82):fx.fin?.34:fx.slow>0?.28:striking&&G.step<8?.42:.9;
    fx.slow=Math.max(0,fx.slow-dt);
    acc+=dt*speed/Sim.DT;
    while(acc>=1&&fx.hold<=0&&!fx.fracture&&!fx.fall&&!fx.scene){
     acc--; const more=Sim.tick(G);
     if(more)track();
     popups();
-    if(G.after&&++fx.after>=330){G.run=null;G.after=false;fx.after=0;hud();acc=0;settle=true;later(300,()=>{$('ko').hidden=true;afterTurn()});break}
+    if(G.after&&++fx.after>=330){G.run=null;G.after=false;fx.after=0;hud();acc=0;settle=true;later(220,()=>{$('ko').hidden=true;afterTurn()});break}
     if(!more){
      popups(); hud(); acc=0;
      if(G.fighters.some(f=>f.ko)){const ev=G.events; Sim.aftermath(G); G.events=ev; resetTurnFx(); fx.after=0; break}
@@ -4852,16 +4902,39 @@ function show(name){
  for(const id of ['title','select','pause','training','online','wardrobe','settings','profile','tournament'])$(id).hidden=id!==name;
  $('app').classList.toggle('menu',name==='title'||name==='select'||name==='online'||name==='wardrobe'||name==='settings'||name==='profile'||name==='tournament');
  syncInert();
+ if(name==='pause')$('pauseMeta').textContent=(TOUR_ARENA[G.arena]||G.arena)+' · Turn '+Math.min(G.turn,rulesOf(G).turnLimit)+' / '+rulesOf(G).turnLimit+(net.active?' · Online menu':'');
  $('replay').disabled=practice()||!history.length||['play','replay','think'].includes(phase);for(const id of ['new','how2','change'])$(id).hidden=(net.active&&net.slot!==0)||(!!tournament&&id!=='how2');$('rarena').hidden=net.active&&net.slot!==0;
  showResults();
 }
+let victoryView=null;
+function closeMatchStats(){ $('matchStatsPanel').hidden=true;$('resultStats').setAttribute('aria-expanded','false');$('resultBottom').inert=false; }
+function renderMatchStats(){
+ const fighters=G.fighters,stats=G.matchStats||Sim.newMatchStats(),names=$('matchStatsNames'),rows=$('matchStatsRows');
+ const el=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n;};
+ const corners=fighters.map((f,i)=>{const d=document.createElement('div');d.append(el('strong',NAME[i]),el('small',TOUR_STYLE[f.style]||f.style));return d;});names.replaceChildren(corners[0],el('span','VS'),corners[1]);
+ const fmt=(i,k)=>G.statsIncomplete?'—':String(stats[i]?.[k]||0);
+ const accuracy=i=>G.statsIncomplete||!stats[i]?.attempts?'—':Math.round(100*stats[i].hits/stats[i].attempts)+'%';
+ const fields=[['Health Remaining',i=>Math.max(0,Math.round(fighters[i].hp))+' / '+fighters[i].hpMax],['Damage Done',i=>fmt(i,'damage')],['Attacks Blocked',i=>fmt(i,'blocks')],['Biggest Hit',i=>fmt(i,'biggest')],['Fractures Inflicted',i=>fmt(i,'fractures')],['% Attacks Hit',accuracy]];
+ rows.replaceChildren(...fields.map(([label,value])=>{const row=document.createElement('div');row.className='matchStatRow';row.append(el('strong',value(0)),el('span',label),el('strong',value(1)));return row;}));
+ $('matchStatsNote').textContent=G.statsIncomplete?'Full match stats unavailable for this older online snapshot.':'Accuracy: unblocked successful attack actions / attempted attack actions. Damage done excludes self-damage and arena penalties. Biggest hit is the displayed damage of a direct impact.';
+}
+function openMatchStats(){if(phase!=='over'||screen||$('results').hidden)return;renderMatchStats();$('matchStatsPanel').hidden=false;$('resultStats').setAttribute('aria-expanded','true');$('resultBottom').inert=true;$('closeMatchStats').focus();}
 function showResults(){
  $('rarena').hidden=!!tournament||net.active&&net.slot!==0;
  $('rematch').textContent=tournament?(tournament.status==='won'||tournament.status==='lost'?'Tournament results':tournament.outcome==='draw'?'Retry fight':'Next fight'):'Rematch';
- const on=phase==='over'&&!screen;
- if(on){if(fx.fin)endFinale();const ko=G.fighters.some(f=>f.ko);$('rbig').textContent=ko?'K.O.':'TIME';$('rmsg').textContent=tournament?(tournament.status==='won'?'Tournament won!':tournament.status==='lost'?'Tournament defeated':tournament.outcome==='draw'?'Draw · retry this opponent':'Victory · next opponent awaits')+' · '+tourCaption():message;$('ko').hidden=true;$('brk').hidden=true}
- $('results').hidden=!on; $('app').classList.toggle('over',phase==='over');
+ const on=phase==='over'&&!screen, wasHidden=$('results').hidden;
+ if(on){
+  if(fx.fin)endFinale();const winner=G.over?.winner??-1,fall=G.fighters.some(f=>f.fell),ko=G.fighters.some(f=>f.ko),ring=fall||G.events.some(e=>e.kind==='ringout'&&G.fighters[e.victim]?.hp<=0);
+  $('rbig').textContent=winner<0?'DRAW':ring?'RING OUT!':ko?'K.O.':'TIME!';
+  $('rmsg').textContent=winner<0?'Neither fighter wins':NAME[winner]+' WINS!';
+  $('results').style.setProperty('--winColor',winner===0?'#ff8777':winner===1?'#81b2ff':'#e9c16c');
+  $('resultMeta').textContent=[TOUR_ARENA[G.arena]||G.arena,'Turn '+Math.min(rulesOf(G).turnLimit,Math.max(1,G.turn-1)),tournament?(tournament.status==='won'?'Tournament won':tournament.status==='lost'?'Tournament defeated':tournament.outcome==='draw'?'Retry this opponent':'Next opponent awaits')+' · '+tourCaption():''].filter(Boolean).join(' · ');
+  $('watch').disabled=!history.length;$('ko').hidden=true;$('brk').hidden=true;
+  if(!victoryView||victoryView.game!==G||wasHidden){victoryView={game:G,at:performance.now()};closeMatchStats();}
+ }else{closeMatchStats();victoryView=null;}
+ $('results').hidden=!on;$('app').classList.toggle('over',phase==='over');
 }
+
 function pickCards(){
  $('offlineRulesBox').hidden=!['cpu','human'].includes($('foe').value);renderRuleFields('offline',offlineRules);
  for(const b of $('cards').children)b.setAttribute('aria-pressed',b.dataset.arena===$('arena').value);
@@ -5018,6 +5091,8 @@ $('rematch').onclick=()=>{
  else startFight();
 };
 $('watch').onclick=startReplay;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('matchStatsPanel').hidden){e.preventDefault();e.stopImmediatePropagation();closeMatchStats();$('resultStats').focus();}},true);
+$('resultStats').onclick=openMatchStats;for(const id of ['closeMatchStats','backMatchStats'])$(id).onclick=()=>{closeMatchStats();$('resultStats').focus();};$('matchStatsPanel').onclick=e=>{if(e.target===$('matchStatsPanel'))closeMatchStats();};
 $('rarena').onclick=()=>{if(tournament)return;if(net.active){if(net.slot===0)returnOnlineLobby()}else openSelect('results')};
 $('rtitle').onclick=toTitle;
 $('go').onclick=()=>{sound();lockIn()};
