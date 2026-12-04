@@ -577,7 +577,7 @@ h1,h2,h3{margin:0}
  <div id="fsrows">
   <div class="seg" data-side="0"><b id="fsl0"></b><button data-fs="kick">Kickboxing</button><button data-fs="box">Boxing</button><button data-fs="wres">Wrestling</button><button data-fs="tkd">Taekwondo</button></div>
   <div class="seg" data-side="1"><b id="fsl1"></b><button data-fs="kick">Kickboxing</button><button data-fs="box">Boxing</button><button data-fs="wres">Wrestling</button><button data-fs="tkd">Taekwondo</button></div>
-  <p><b>Kickboxing:</b> fists, feet, knees and head. <b>Boxing:</b> a high guard softens head and body hits, plus hooks, uppercuts and haymakers. No kicks or knees. <b>Wrestling:</b> wide open with no guard, with big throws and leaps that carry a risk. <b>Taekwondo:</b> specialised long-range kicks, weaker hand strikes and shorter throws. Manage stamina carefully.</p>
+  <p><b>Kickboxing:</b> fists, feet, knees and head. <b>Boxing:</b> a high guard softens head and body hits, plus hooks, uppercuts and haymakers. No kicks or knees. <b>Wrestling:</b> wide open with no guard, with big throws and leaps that carry a risk. <b>Taekwondo:</b> specialised long-range kicks, weaker hand strikes and shorter throws. Manage stamina carefully; specialist kicks share a two-turn cooldown.</p>
  </div>
  <div id="lvrows">
   <div class="seg lv" data-side="0"><b id="lvl0"></b><button data-lv="easy">Easy</button><button data-lv="normal">Normal</button><button data-lv="hard">Hard</button><button data-lv="expert">Expert</button></div>
@@ -667,12 +667,13 @@ const armMissing=(f,n)=>f?.arms==='none'||(f?.arms==='one'&&n==='lh');
 const jointMissing=(f,j)=>((j===4||j===5)&&armMissing(f,'lh'))||((j===7||j===8)&&armMissing(f,'rh'));
 const headScale=f=>f?.headScale||1;
 const ASSISTS={
- headgear:{name:'Headgear',icon:'⬡',desc:'First head fracture deals only 1 damage. Headgear breaks off.'},
- energy:{name:'Energy Bar',icon:'ϟ',desc:'Start with +25 maximum HP and 50 temporary stamina overcharge.'},
- spiked:{name:'Spiked Drink',icon:'◉',desc:'Opponent skips their first turn.'},
+ headgear:{name:'Headgear',icon:'⬡',desc:'First fracture anywhere deals only 1 damage, with no impact knockback. Headgear breaks off.'},
+ energy:{name:'Energy Bar',icon:'ϟ',desc:'Start with +30 maximum HP and 50 temporary stamina overcharge.'},
+ spiked:{name:'Spiked Drink',icon:'◉',desc:'Opponent skips their first two turns.'},
  supplements:{name:'Supplements',icon:'✦',desc:'Unstoppable on turns 3, 6, 9 and every third turn thereafter.'},
  laststand:{name:'Last Stand',icon:'♥',desc:'Once, revive at 30 HP and knock the opponent down with a blast.'},
- gloves:{name:'Sparring Gloves',icon:'◆',desc:'Successfully blocked attacks deal zero damage.'},
+ mouthguard:{name:'Mouth Guard',icon:'▰',desc:'Incoming attacks deal a maximum of 15 HP damage each.'},
+ gloves:{name:'Sparring Gloves',icon:'◆',desc:'Successfully blocked damage heals you instead, up to 5 HP per block.'},
  iron:{name:'Iron Defense',icon:'⬢',active:true,desc:'One turn of total damage immunity. Incoming attacks grant a counter.'},
  rocket:{name:'Rocket Punch',icon:'➤',active:true,desc:'Rush up to 5 metres; a connecting punch deals 30 base damage to the target.'},
  c4:{name:'C4',icon:'✹',active:true,desc:'Blast: 12 base self damage, 30 base enemy damage within 2.2 metres; powerful knockback.'},
@@ -819,8 +820,8 @@ function techHit(g,i,o){
   hurt(g,1-i,Math.max(1,Math.round(dmg)),blocked?'block':(o.kind||'punch'),at,TECH[run.tech]?.finale,'tech',g.turn,blocked||!!o.statBlocked,joint);
   const hit=g.events[g.events.length-1];
   Object.assign(hit,{joint, by:i, limb:'rh', dir, tech:run.tech});
-  if (unstoppable(g,1-i)) return hit;       // they shrug it off
-  const crit = !blocked && hit.dmg>=critThreshold(g) && canCrit(g,i);
+  if (hit.gearAbsorbed||unstoppable(g,1-i)) return hit;       // they shrug it off
+  const crit = !blocked && (hit.impactDamage??hit.dmg)>=critThreshold(g) && canCrit(g,i);
   const brace=crit&&gentlemanBrace(g,1-i,joint);
   if (brace) { /* hat-breaking fracture absorbs the impact */ }
   else if (o.knock && !(blocked && o.blockStands) && !(opp.bigliam && crit)) {
@@ -1283,7 +1284,11 @@ const onFloor = f => !f.ko && f.down>.3;
 const FLOOR_MOVES=['up','kip','rollL','rollR','rollB','cover','upkick','sweepUp'];
 const GROUND_MOVES=['stomp','soccer','pound','drop'];
 const COUNTERS=['cBlow','cCatch','cSweep'];
-function specials(g,i){
+const tkWait=(g,i)=>Math.max(0,(g.fighters[i].tkNext||0)-g.turn);
+const TK_SWEEP_DOWN_BAL=25;
+const tkCooling=m=>['axeKick','sweepKick','flyingKick'].includes(m);
+const sideKickOf=(f,n,o)=>f.style==='tkd'&&['lf','rf'].includes(n)&&o?.type==='strike'&&o.kick==='sideKick';
+function specials(g,i,showCooling=false){
   const all=wresSpecials(g,i,allSpecials(g,i));
   const f=g.fighters[i];if(f.arms==='none'||f.arms==='one'){const banned=f.arms==='none'?['cBlow','cCatch','pound','drop','hammer','grapple','suplex','swing','piledriver','ankle','twist','release','press','reversal','cover']:['hammer','grapple','suplex','piledriver','ankle','twist','release','press','reversal'];for(const k in all)all[k]=all[k].filter(m=>!banned.includes(m));}
   if(f.style==='tkd'&&!g.lock){
@@ -1291,7 +1296,8 @@ function specials(g,i){
     all.floor=all.floor.filter(m=>m!=='upkick');
     if(all.floor.length&&able&&(!f.thrownFall||f.grounded))all.floor.push('kipKick');
     all.ground=all.ground.map(m=>m==='soccer'?'puntKick':m).filter(m=>m!=='puntKick'||able);
-    if(able&&!onFloor(f)){if(onFloor(g.fighters[1-i]))all.ground.push('groundAxeKick');else all.tech.push('sideKick','axeKick','sweepKick','flyingKick');}
+    if(able&&!onFloor(f)){if(onFloor(g.fighters[1-i]))all.ground.push('groundAxeKick');else all.tech.push('axeKick','sweepKick','flyingKick');}
+    if(!showCooling&&tkWait(g,i))all.tech=all.tech.filter(m=>!tkCooling(m));
   }
   if (STYLES[g.fighters[i].style].legs) return all;
   for (const k in all) all[k]=all[k].filter(m=>!LEG_SPECIALS.includes(m));
@@ -1315,7 +1321,7 @@ function applySpecial(g,i,run,can){
   if(legacyAxe)o.special='groundAxeKick';
   if(TK_KICKS[o.special]&&me.style==='tkd'&&[can.floor,can.ground,can.tech].some(a=>a.includes(o.special))){
     const m=o.special, part=m==='sweepKick'?11:m==='puntKick'?1:m==='kipKick'?1:m==='groundAxeKick'&&!legacyAxe?1:[0,1,2,10,13].includes(o.part)?o.part:1;
-    clear();run.tk=m;run.tkGround=m==='groundAxeKick';run.tkFace=[me.fx,me.fz];run.tkOrigin=[me.x,me.z];run.tkTarget=[opp.x,opp.z];use('rf','strike',part);
+    clear();if(tkCooling(m))me.tkNext=g.turn+3;run.tk=m;run.tkGround=m==='groundAxeKick';run.tkFace=[me.fx,me.fz];run.tkOrigin=[me.x,me.z];run.tkTarget=[opp.x,opp.z];use('rf','strike',part);
     if(m==='kipKick'){run.ground=m;me.down=Math.max(.72,me.down);g.grips=g.grips.filter(k=>k.by!==i);}
     if(m==='flyingKick'||m==='sideKick'||m==='puntKick'||m==='groundAxeKick'){
       const q=opp.p[part],dx=q[0]-me.x,dz=q[2]-me.z,d=Math.hypot(dx,dz)||1, travel=Math.min(m==='flyingKick'?2.35:m==='sideKick'?.55:.85,Math.max(0,d-(m==='puntKick'||m==='groundAxeKick'?.48:.79)));
@@ -1329,6 +1335,7 @@ function applySpecial(g,i,run,can){
     }
     return;
   }
+  if(TK_KICKS[o.special])delete o.special;
   if (can.floor.length) {
     const midAir = me.thrownFall && !me.grounded;
     const m = midAir ? 'up' : can.floor.includes(o.special) ? o.special : 'up';
@@ -1418,7 +1425,7 @@ function spend(g,i,run){
     if (ord.type==='guard') continue;
     if (['hold','pull','throw','slam'].includes(ord.type) && !gripOf(g,i,n)) continue;
     if (n==='hd' && ord.type==='move' && f.style==='box') continue;   // a boxer's head movement is free
-    cost += ord.type==='strike' ? punchOf(f,n,ord)?.cost || STRIKE_COST[n] : ord.type==='grab' && ord.then ? QUICK_THROW : COST[ord.type]||0;
+    cost += ord.type==='strike' ? (sideKickOf(f,n,ord)?TK_KICKS.sideKick.cost:punchOf(f,n,ord)?.cost || STRIKE_COST[n]) : ord.type==='grab' && ord.then ? QUICK_THROW : COST[ord.type]||0;
   }
   if(run.tk)cost=TK_KICKS[run.tk].cost;
   if (run.foot) cost+=FOOT_COST;
@@ -1441,7 +1448,7 @@ function canTaunt(g,i){const f=g.fighters[i];return f.arms!=='none'&&!g.over&&!g
 function applyAssist(g,id){
  if(!Object.hasOwn(ASSISTS,id))return;
  g.assist={id,used:false,next:1};const f=g.fighters[0];
- if(id==='energy'){f.hpMax+=25;f.hp+=25;f.sta=150;}
+ if(id==='energy'){f.hpMax+=30;f.hp+=30;f.sta=150;}
  if(id==='headgear'){f.outfit={...f.outfit,head:'bald'};f.assistHeadgear=true;f.hatLost=false;}
  if(id==='gloves')f.outfit={...f.outfit,hands:'gloves'};
 }
@@ -1471,13 +1478,14 @@ function startTurn(g, orders){
   const active=assistReady(g)&&orders[0]?.assist===g.assist.id?g.assist.id:null;
   const activePart=orders[0]?.assistPart;
   if(active){orders=orders.slice();orders[0]=defaultOrders();if(active==='rocket'){const part=Number.isInteger(activePart)&&activePart>=0&&activePart<15&&!jointMissing(g.fighters[1],activePart)?activePart:1;orders[0].limbs.rh={type:'strike',part};}}
-  if(g.assist?.id==='spiked'&&g.turn===1){orders=orders.slice();orders[1]=defaultOrders();}
+  if(g.assist?.id==='spiked'&&g.turn<=2){orders=orders.slice();orders[1]=defaultOrders();}
   const can=[specials(g,0), specials(g,1)];
   g.step = 0; g.events = [];
   g.run = orders.map((o,i) => {
     const run = {o: JSON.parse(JSON.stringify(o)), done:{}, aim:{}};
     if(run.o.taunt){const a=cleanOutfit(g.fighters[i].outfit);if(canTaunt(g,i)&&[a.taunt1,a.taunt2].includes(run.o.taunt)){const taunt=run.o.taunt;run.o=defaultOrders();run.o.taunt=taunt;run.taunt=taunt;}else delete run.o.taunt;}
     o=run.o;
+    if(g.fighters[i].style==='tkd'&&o.special==='sideKick'){const part=[0,1,2,10,13].includes(o.part)?o.part:1;run.o=o=defaultOrders();o.limbs.rf={type:'strike',part,kick:'sideKick'};}
     for(const [n,ord] of Object.entries(o.limbs)){if(LIMBS[n].arm&&armMissing(g.fighters[i],n))o.limbs[n]={type:'guard'};else if(jointMissing(g.fighters[1-i],ord.part))ord.part=1;}
     for (const [n,ord] of Object.entries(run.o.limbs)) if (ord.part!=null) run.aim[n]=g.fighters[1-i].p[ord.part].slice();
     if (o.move==='break') for (const k of g.grips) if (k.by!==i && (k.age>=BREAK_AGE || (g.fighters[k.by].chudley&&k.age>=1))) k.dead = true;
@@ -1510,12 +1518,13 @@ function startTurn(g, orders){
     });
     g.run[g.lock.by].canEscape=canKickFree(g,1-g.lock.by);
     g.grips=[];
-  } else g.run.forEach((run,i)=>applySpecial(g,i,run,can[i]));
+  } else g.run.forEach((run,i)=>{if(!(i===1&&g.assist?.id==='spiked'&&g.turn<=2))applySpecial(g,i,run,can[i]);});
+  g.run.forEach((run,i)=>{const me=g.fighters[i],opp=g.fighters[1-i];const n=['lf','rf'].find(n=>sideKickOf(me,n,run.o.limbs[n]));if(!n)return;run.sideFace=[me.fx,me.fz];run.sideTarget=[opp.x,opp.z];if(!run.dest&&!g.grips.length&&!onFloor(me)&&!kneeling(me)){const q=run.aim[n],dx=q[0]-me.x,dz=q[2]-me.z,d=Math.hypot(dx,dz)||1,travel=Math.min(.55,Math.max(0,d-.79));run.rush={to:[me.x+dx/d*travel,me.z+dz/d*travel],speed:2.8,until:.53,left:travel};}});
   for (const f of g.fighters) f.counter=null;     // an opening lasts one turn
   g.grips = g.grips.filter(k=>!k.dead);
   g.run.forEach((run,i)=>footwork(g,i,run));
   if(g.assist?.id==='supplements'&&g.turn%3===0){g.run[0].unstoppable=true;g.grips=g.grips.filter(k=>k.by===0);assistEvent(g,0,'UNSTOPPABLE');}
-  if(g.assist?.id==='spiked'&&g.turn===1){g.run[1]={o:defaultOrders(),done:{},aim:{},power:1};assistEvent(g,1,'FIRST TURN SKIPPED');}
+  if(g.assist?.id==='spiked'&&g.turn<=2){g.run[1]={o:defaultOrders(),done:{},aim:{},power:1};assistEvent(g,1,'TURN '+g.turn+' SKIPPED');}
   if(active){const r=g.run[0];r.assist=active;if(active==='banana')g.assist.next=g.turn+8;else g.assist.used=true;
     if(active==='iron'){r.unstoppable=true;g.grips=g.grips.filter(k=>k.by===0);}
     if(active==='rocket'){r.rush={at:r.o.limbs.rh.part,follow:.48,speed:11,until:.83,left:5};delete r.dest;}
@@ -1533,7 +1542,7 @@ function startTurn(g, orders){
     }
     if(g.fighters[i].chudley&&gripsBy(g,i).some(k=>k.age>=1))statAction(g,i,'throw');
   });
-  if(!(g.assist?.id==='spiked'&&g.turn===1)&&g.tourSpecial==='goblin'&&(g.turn-1)%4===0&&!g.lock&&!g.grips.length&&g.fighters[1].down<=0&&!kneeling(g.fighters[1])&&['lh','rh'].some(n=>!armMissing(g.fighters[1],n)&&g.run[1].o.limbs[n].type==='grab')){
+  if(!(g.assist?.id==='spiked'&&g.turn<=2)&&g.tourSpecial==='goblin'&&(g.turn-1)%4===0&&!g.lock&&!g.grips.length&&g.fighters[1].down<=0&&!kneeling(g.fighters[1])&&['lh','rh'].some(n=>!armMissing(g.fighters[1],n)&&g.run[1].o.limbs[n].type==='grab')){
     const run=g.run[1];run.goblinLeap=true;run.rush={at:1,follow:.55,speed:6,until:.65,left:3.6};delete run.dest;
   }
 }
@@ -1635,7 +1644,8 @@ function pose(g, i, t){
       const dir = norm(sub(tp, f.p[L.root]));
       end = add(tp, mul(dir, ord.type==='strike' ? .22 : 0));
       const pu = sp ? undefined : punchOf(f,name,ord);
-      if(run.tk&&name==='rf'){
+      if(sideKickOf(f,name,ord)){const hip=T[L.root],face=run.sideFace||[f.fx,f.fz];end=t<TK_KICKS.sideKick.from*.7?add(hip,[face[0]*.22,.10,face[1]*.22]):add(tp,mul(norm(sub(tp,hip)),.20));}
+      else if(run.tk&&name==='rf'){
         const cfg=TK_KICKS[run.tk],hip=T[L.root],face=run.tkFace,forward=[face[0],0,face[1]],side=[-face[1],0,face[0]];
         if(['axeKick','groundAxeKick'].includes(run.tk)&&t<cfg.from)end=add(hip,add(mul(forward,.10),[0,1.18,0])); // near-vertical, full-extension chamber (IK clamps to leg length)
         else if(run.tk==='sweepKick'){const ang=1.23-2.46*clamp((t-.14)/.66,0,1);end=add([hip[0],.14,hip[2]],add(mul(forward,.90*Math.cos(ang)),mul(side,.90*Math.sin(ang))));}
@@ -1808,7 +1818,7 @@ function step(g){
       if (t<.6 && Math.abs(gl-want)>.03) { const mv=Math.sign(gl-want)*Math.min(Math.abs(gl-want), DT*3); f.x+=gx/(gl||1)*mv; f.z+=gz/(gl||1)*mv; }
     }
     // assisted lunge toward whatever you are attacking (not if you chose where to go)
-    else if (!dest && !g.run[i].foot && !g.run[i].tech && !g.run[i].tk) for (const [n,L] of Object.entries(LIMBS)) {
+    else if (!dest && !g.run[i].foot && !g.run[i].tech && !g.run[i].tk && !g.run[i].sideFace) for (const [n,L] of Object.entries(LIMBS)) {
       const ord=o.limbs[n];
       if ((ord.type==='strike'||ord.type==='grab') && ord.part!=null && !g.run[i].done[n] && !gripOf(g,i,n) && t<(L.knee?.65:punchOf(f,n,ord)===PUNCHES.hay?.27:.5)) {
         const tp=opp.p[ord.part], reach=L.head ? .42 : L.knee ? .4 : limbSize(f,L).reduce((a,b)=>a+b,0)*.85;
@@ -1819,7 +1829,7 @@ function step(g){
   }
   // aim follows the chosen body part, slowly enough that ducking and stepping away work
   for (let i=0;i<2;i++) for (const [n,aim] of Object.entries(g.run[i].aim)) {
-    if (g.run[1-i].roll || ['sideKick','flyingKick','sweepKick'].includes(g.run[i].tk)) continue;
+    if (g.run[1-i].roll || sideKickOf(F[i],n,g.run[i].o.limbs[n]) || ['sideKick','flyingKick','sweepKick'].includes(g.run[i].tk)) continue;
     const d=sub(F[1-i].p[g.run[i].o.limbs[n].part], aim), l=len(d), track=g.run[i].assist==='rocket'?12:(g.run[i].special||g.run[i].ground)?2.4:.8;
     if (g.run[1-i].o.duck && d[1]<0) d[1]=0;   // a duck goes under high strikes
     if (g.run[1-i].o.limbs.hd.type==='move' && g.run[i].o.limbs[n].part===0) continue;   // a slipped head isn't followed
@@ -1925,7 +1935,7 @@ function step(g){
         const joint=f.p[0][1]<f.p[1][1]?0:1;
         hurt(g,i,f.slam.dmg,'floor',f.p[joint],f.slam.finale,f.slam.statKey||'throw',f.slam.statTurn??g.turn,false,joint);
         if (f.slam.finale) g.events[g.events.length-1].tech='piledriver';
-        if ((g.assist&&i===0?g.events[g.events.length-1].dmg:rulesOf(g).damage===1?f.slam.dmg:g.events[g.events.length-1].dmg)>=critThreshold(g) && canCrit(g,1-i)) {
+        if ((g.assist&&i===0?(g.events.at(-1).impactDamage??g.events.at(-1).dmg):rulesOf(g).damage===1?f.slam.dmg:g.events[g.events.length-1].dmg)>=critThreshold(g) && canCrit(g,1-i)) {
           g.crit[1-i]=g.turn; statFracture(g,1-i);
           const brace=gentlemanBrace(g,i,joint);
           detachHat(g,i,joint,[f.fx,f.fz]);
@@ -2153,19 +2163,22 @@ function hurt(g,i,dmg,kind,at,fromFinale,statKey,statTurn,statBlocked,joint){
   if (g.run?.[i]?.unstoppable && kind!=='ringout' && kind!=='recoil') dmg=Math.max(1,Math.round(dmg*UN_SOAK));
   const protectedByIron=i===0&&g.run?.[0]?.assist==='iron';
   if(protectedByIron){dmg=0;if(!['ringout','missed'].includes(kind)&&(kind!=='floor'||statKey||fromFinale)){g.fighters[0].counter={limb:'rh'};kind='block';statBlocked=true;}}
-  if(i===0&&g.assist?.id==='gloves'&&(kind==='block'||statBlocked))dmg=0;
-  const gear=i===0&&g.assist?.id==='headgear'&&!g.assist.used&&joint===0&&kind!=='block'&&!statBlocked&&!g.run?.[i]?.unstoppable&&dmg>=critThreshold(g)&&canCrit(g,1-i);
+  let heal=0;
+  if(i===0&&g.assist?.id==='gloves'&&(kind==='block'||statBlocked)){heal=Math.max(0,Math.min(5,dmg,(g.fighters[i].hpMax||100)-g.fighters[i].hp));dmg=0;}
+  const gear=i===0&&g.assist?.id==='headgear'&&!g.assist.used&&Number.isInteger(joint)&&joint>=0&&joint<15&&kind!=='block'&&!statBlocked&&!g.run?.[i]?.unstoppable&&dmg>=critThreshold(g)&&canCrit(g,1-i);
   if(gear){dmg=1;g.assist.used=true;g.crit[1-i]=g.turn;detachHat(g,i,0,assistDir(g,1));assistEvent(g,i,'HEADGEAR BROKEN');}
+  const impactDamage=dmg;
+  if(i===0&&g.assist?.id==='mouthguard'&&!['recoil','missed','ringout'].includes(kind)&&(kind!=='floor'||fromFinale||statKey))dmg=Math.min(15,dmg);
   const by=g.fighters[1-i];
   // landing things feeds the wrestler's finale
   if (by.style==='wres' && !fromFinale && !['block','recoil','ringout','missed'].includes(kind)) by.meter=Math.min(FINALE_FULL, by.meter+dmg*FINALE_GAIN);
-  const f=g.fighters[i], oldHp=f.hp; f.hp=Math.max(g.practice?1:0,f.kelly&&f.kellyPhase===1?50:0,f.hp-dmg);
+  const f=g.fighters[i], oldHp=f.hp; f.hp=Math.max(g.practice?1:0,f.kelly&&f.kellyPhase===1?50:0,f.hp-dmg+heal);
   if(!['recoil','missed','ringout'].includes(kind)&&(kind!=='floor'||fromFinale||statKey)){
     const run=g.run?.[1-i];const key=statKey||(run?.tech||fromFinale?'tech':kind==='lock'?'lock':kind==='throw'?'throw':kind==='drop'?'drop':kind==='grapple'?'tech':'impact');
     statContact(g,1-i,key,statBlocked??kind==='block',dmg,Math.max(0,oldHp-f.hp),statTurn??g.turn);
   }
   if (kind==='block'&&f.sta<100) f.sta=Math.min(100,f.sta+BLOCK_REGEN);
-  g.events.push({victim:i, dmg, kind, at:at.slice(), step:g.step,gearAbsorbed:gear||undefined,iron:protectedByIron||undefined});
+  g.events.push({victim:i, dmg, kind, at:at.slice(), step:g.step,impactDamage:impactDamage!==dmg?impactDamage:undefined,heal:heal||undefined,gearAbsorbed:gear||undefined,iron:protectedByIron||undefined});
 }
 function knockDown(g,i,secs){
   const f=g.fighters[i]; if (f.down>0 || goblinBraced(g,i) || (f.chudley&&!f.chudFall&&!f.ko)) return;
@@ -2198,9 +2211,9 @@ function collide(g, vel){
         continue;
       }
       if (ord.type!=='strike') continue;
-      const tk=run.tk&&TK_KICKS[run.tk];
+      const sideKick=sideKickOf(me,n,ord),tk=sideKick?TK_KICKS.sideKick:run.tk&&TK_KICKS[run.tk];
       if(tk&&(run.tkCancelled||g.step<TURN_STEPS*tk.from||g.step>TURN_STEPS*tk.to||['axeKick','groundAxeKick'].includes(run.tk)&&run.rattled))continue;
-      if(run.tk==='sideKick'&&Math.abs((opp.x-run.tkTarget[0])*(-run.tkFace[1])+(opp.z-run.tkTarget[1])*run.tkFace[0])>.25)continue;
+      if(sideKick&&run.sideTarget&&Math.abs((opp.x-run.sideTarget[0])*(-run.sideFace[1])+(opp.z-run.sideTarget[1])*run.sideFace[0])>.25)continue;
       const pu = run.special||run.counter ? undefined : punchOf(me,n,ord);
       // the wind-up can't hurt anyone: only the swing does
       if (pu && g.step < TURN_STEPS*{hook:.14,upper:.17,hay:.27}[ord.punch]) continue;
@@ -2279,7 +2292,7 @@ function collide(g, vel){
       hurt(g,1-i,dmg,blocked?'block':(L.arm?'punch':L.head?'headbutt':L.knee?'knee':'kick'),q,false,n,undefined,blocked,joint);
       // for the picture only: who hit, with what, and which way
       const hit=Object.assign(g.events[g.events.length-1], {joint, by:i, limb:n, dir:norm(vel[i][found.pj])});
-      if(rulesOf(g).damage!==1||hit.gearAbsorbed||hit.iron||g.assist?.id==='gloves'&&i===1)dmg=hit.dmg;
+      if(rulesOf(g).damage!==1||hit.gearAbsorbed||hit.iron||g.assist?.id==='gloves'&&i===1)dmg=hit.impactDamage??hit.dmg;
       if(hit.iron)blocked=true;
       if (guarded) hit.guarded=true;
       if (low) hit.low=true;
@@ -2292,6 +2305,7 @@ function collide(g, vel){
       // your own skull pays a little for a headbutt, more against a guard
       if (L.head) hurt(g,i,blocked?5:2,'recoil',me.p[0]);
       run.done[n]=true;
+      if(hit.gearAbsorbed)continue; // headgear absorbs all direct impact force and fracture reaction
       if (raw>=18 && !solid) g.grips=g.grips.filter(k=>k.by!==1-i);
       // a hard enough hit stops a lift before it happens
       const them=g.run[1-i];
@@ -2315,7 +2329,11 @@ function collide(g, vel){
       }
       if(tk&&!blocked&&!solid&&!brace){const boost=tk.push*(run.power??1)*rulesOf(g).knockbackForce*(opp.bigliam?.14:1);if(!opp.chudley||opp.chudFall){opp.slide=[opp.slide[0]+kx/kl*boost,opp.slide[1]+kz/kl*boost];if(run.tk==='puntKick')for(const j of [0,1,2,9,12])opp.v[j]=add(opp.v[j],[kx/kl*boost,0,kz/kl*boost]);}if(run.tk==='sweepKick')opp.bal-=18;}
       if (arm && !blocked && raw>=5) g.grips=g.grips.filter(k=>!(k.by===1-i && LIMBS[k.limb].parts.includes(joint)));
-      if ((run.ground==='sweepUp' || run.counter==='cSweep'||run.tk==='sweepKick'&&!blocked&&!solid) && joint>=9) { knockDown(g,1-i,1.35); g.grips=g.grips.filter(k=>k.by!==1-i);
+      if(run.tk==='sweepKick'&&!blocked&&!solid&&!brace&&joint>=9&&!opp.ko&&!goblinBraced(g,1-i)){
+        if(opp.bal<=TK_SWEEP_DOWN_BAL&&!opp.chudley){knockDown(g,1-i,1.35);g.grips=g.grips.filter(k=>k.by!==1-i);}
+        else if(opp.down<=0){const was=kneeling(opp);opp.kneel=Math.max(opp.kneel,1.25);opp.kneeCd=Math.max(opp.kneeCd,2.6);opp.kneeSide=joint<=11?-1:1;g.grips=g.grips.filter(k=>k.by!==1-i);if(!was)g.events.push({victim:1-i,dmg:0,kind:'kneel',at:q.slice(),step:g.step});}
+      }
+      if ((run.ground==='sweepUp' || run.counter==='cSweep') && joint>=9) { knockDown(g,1-i,1.35); g.grips=g.grips.filter(k=>k.by!==1-i);
         const sx=-me.fz, sz=me.fx; for (const j of [10,11,13,14]) opp.p[j]=add(opp.p[j],mul([sx*2.6*DT,1.4*DT,sz*2.6*DT],(opp.bigliam?.14:1)*rulesOf(g).attackForce)); }
       if (!brace && !opp.chudley && !(opp.bigliam && !blocked && !solid && dmg>=critThreshold(g) && canCrit(g,i)) && opp.bal<=0) { knockDown(g,1-i,1.2); g.grips=g.grips.filter(k=>k.by!==1-i); }
       if (!blocked && !solid && dmg>=critThreshold(g) && canCrit(g,i)) {
@@ -2433,13 +2451,13 @@ function endTurn(g){
     const revived=g.fighters[0].hp<=0&&reviveAssist(g,true);finished=g.fighters.map(f=>!g.practice&&f.hp<=0);
     // a ring-out that ends the match leaves the loser where they are
     if (finished[0]||finished[1]) g.fighters.forEach((f,i)=>{ if(f.hp<=0 && !f.ko) knockOut(g,i); });
-    else if(!revived){ const keep=g.fighters.map(f=>[f.hp,f.sta,f.meter,f.unTurn,f.outfit,f.hatLost,f.hpMax,f.assistHeadgear,f.medalLost]), fresh=newGame(g.arena, g.fighters.map(f=>f.style),g.rules).fighters;
-      fresh.forEach((f,i)=>[f.hp,f.sta,f.meter,f.unTurn,f.outfit,f.hatLost,f.hpMax,f.assistHeadgear,f.medalLost]=keep[i]); fresh.forEach((f,i)=>{if(g.fighters[i].bossId)configureBoss(f,g.fighters[i].bossId);}); g.fighters=fresh; g.grips=[]; g.lock=null; }
+    else if(!revived){ const keep=g.fighters.map(f=>[f.hp,f.sta,f.meter,f.unTurn,f.outfit,f.hatLost,f.hpMax,f.assistHeadgear,f.medalLost,f.tkNext]), fresh=newGame(g.arena, g.fighters.map(f=>f.style),g.rules).fighters;
+      fresh.forEach((f,i)=>[f.hp,f.sta,f.meter,f.unTurn,f.outfit,f.hatLost,f.hpMax,f.assistHeadgear,f.medalLost,f.tkNext]=keep[i]); fresh.forEach((f,i)=>{if(g.fighters[i].bossId)configureBoss(f,g.fighters[i].bossId);}); g.fighters=fresh; g.grips=[]; g.lock=null; }
   }
   // practice: whoever went off the roof is put back
   if (g.practice && g.fighters.some(f=>f.fell)) {
-    const keep=g.fighters.map(f=>[f.hp,f.sta,f.meter,f.unTurn,f.outfit,f.hatLost,f.hpMax,f.assistHeadgear,f.medalLost]), fresh=newGame(g.arena, g.fighters.map(f=>f.style),g.rules).fighters;
-    fresh.forEach((f,i)=>[f.hp,f.sta,f.meter,f.unTurn,f.outfit,f.hatLost,f.hpMax,f.assistHeadgear,f.medalLost]=keep[i]); fresh.forEach((f,i)=>{if(g.fighters[i].bossId)configureBoss(f,g.fighters[i].bossId);}); g.fighters=fresh; g.grips=[]; g.lock=null;
+    const keep=g.fighters.map(f=>[f.hp,f.sta,f.meter,f.unTurn,f.outfit,f.hatLost,f.hpMax,f.assistHeadgear,f.medalLost,f.tkNext]), fresh=newGame(g.arena, g.fighters.map(f=>f.style),g.rules).fighters;
+    fresh.forEach((f,i)=>[f.hp,f.sta,f.meter,f.unTurn,f.outfit,f.hatLost,f.hpMax,f.assistHeadgear,f.medalLost,f.tkNext]=keep[i]); fresh.forEach((f,i)=>{if(g.fighters[i].bossId)configureBoss(f,g.fighters[i].bossId);}); g.fighters=fresh; g.grips=[]; g.lock=null;
   }
   g.run=null; g.turn++;
   const [a,b]=g.fighters;
@@ -2501,7 +2519,7 @@ function victoryPose(g,i,t){const f=g.fighters[i];if(f.ko||f.fell||f.down>0||kne
  const runs=g.fighters.map(()=>({o:defaultOrders(),done:{},aim:{}}));runs[i].taunt=cleanOutfit(f.outfit).taunt1;
  const view={...g,over:null,grips:[],lock:null,run:runs};return pose(view,i,t).T;
 }
-return {TK_KICKS,applyAssist,assistReady,newMatchStats,victoryPose,configureBoss,pose3,pileKeys,pressKeys,finaleWorld,canTaunt,TECH,UN_EVERY,FINALE_FULL,unReady,unWait,finaleReady,canKickFree,FOOTWORK,FOOT_COST,BOX_STEP,canFoot,STYLES,PUNCHES,HIGH_GUARD,ARENAS,clampSpot,CRIT_DMG,CRIT_EVERY,canCrit,dropNow,BLOCK_REGEN,TURN_REGEN,REST_REGEN,specials,onFloor,FLOOR_MOVES,GROUND_MOVES,COUNTERS,aftermath,kneeling,leaping,BREAK_AGE,J,STAND,LIMBS,TURN_STEPS,DT,RING,MAX_TURNS,newGame,defaultOrders,startTurn,tick,runTurn,gripsBy,gripOf,inReach,toLocal,toWorld,basis};
+return {TK_KICKS,tkWait,tkCooling,applyAssist,assistReady,newMatchStats,victoryPose,configureBoss,pose3,pileKeys,pressKeys,finaleWorld,canTaunt,TECH,UN_EVERY,FINALE_FULL,unReady,unWait,finaleReady,canKickFree,FOOTWORK,FOOT_COST,BOX_STEP,canFoot,STYLES,PUNCHES,HIGH_GUARD,ARENAS,clampSpot,CRIT_DMG,CRIT_EVERY,canCrit,dropNow,BLOCK_REGEN,TURN_REGEN,REST_REGEN,specials,onFloor,FLOOR_MOVES,GROUND_MOVES,COUNTERS,aftermath,kneeling,leaping,BREAK_AGE,J,STAND,LIMBS,TURN_STEPS,DT,RING,MAX_TURNS,newGame,defaultOrders,startTurn,tick,runTurn,gripsBy,gripOf,inReach,toLocal,toWorld,basis};
 })();
 if (typeof module!=='undefined') module.exports = Sim;
 
@@ -2564,7 +2582,7 @@ function habitRaw(g,i,rand){
   if(can.floor.length){const o=blank(g,i);o.special=pick((wres(g,1-i)?['up','up','rollB','rollL','rollR','rollB','cover','upkick']:['up','up','up','kip','rollB','rollL','cover','upkick','sweepUp']).filter(m=>can.floor.includes(m)));return o}
   if(can.counter.length&&rand()<.75){const o=blank(g,i);o.special=pick(can.counter);return o}
   if(wres(g,i)){const o=showman(g,i,can,rand);if(o)return o}
-  if(g.fighters[i].style==='tkd'){const me=g.fighters[i],d=gap(g),choices=[...can.tech,...can.ground].filter(m=>S.TK_KICKS[m]&&me.sta>=S.TK_KICKS[m].cost&&(m==='flyingKick'?d<3.3:m==='sideKick'?d<1.9:m==='axeKick'||m==='sweepKick'?d<1.7:d<1.45));if(choices.length&&rand()<.68){const o=blank(g,i);o.special=pick(choices);o.part=pick([0,1,1,2]);return o}}
+  if(g.fighters[i].style==='tkd'){const me=g.fighters[i],d=gap(g),choices=[...can.tech,...can.ground].filter(m=>S.TK_KICKS[m]&&me.sta>=S.TK_KICKS[m].cost&&(m==='flyingKick'?d<3.3:m==='sideKick'?d<1.9:m==='axeKick'||m==='sweepKick'?d<1.7:d<1.45));if(d<1.9&&!can.ground.length&&me.sta>=18&&rand()<.23){const o=blank(g,i);o.limbs[pick(['lf','rf'])]={type:'strike',part:pick([0,1,1,2]),kick:'sideKick'};return o}if(choices.length&&rand()<.68){const o=blank(g,i);o.special=pick(choices);o.part=pick([0,1,1,2]);return o}}
   if(can.ground.length&&rand()<.7){const o=blank(g,i);o.special=pick(['stomp','soccer','puntKick','groundAxeKick','pound','pound','drop'].filter(m=>can.ground.includes(m)));return o}
   const o=blank(g,i), me=g.fighters[i], you=g.fighters[1-i], d=gap(g);
   // caught by a wrestler: hit them to stop the lift
@@ -2628,7 +2646,7 @@ function sloppyRaw(g,i,rand){
   if(x<.4) return o;                                   // stands there with the guard up
   if(x<.5){o.limbs.lh={type:'block'};o.limbs.rh={type:'block'};return o}
   const n=pick(boxer(g,i)||x<.85?['lh','rh']:['lf','rf']);
-  o.limbs[n]={type:'strike',part:pick([0,1,1,2])};
+  o.limbs[n]={type:'strike',part:pick([0,1,1,2]),...(g.fighters[i].style==='tkd'&&['lf','rf'].includes(n)&&rand()<.4?{kick:'sideKick'}:{})};
   return o;
 }
 
@@ -2664,6 +2682,7 @@ function ideas(g,i,rand){
   } else {
     for(const n of ['lf','rf'])for(const part of [1,10])make({[n]:{type:'strike',part}},near);
     make({rf:{type:'strike',part:0}},near);
+    if(me.style==='tkd')for(const n of ['lf','rf'])for(const part of [0,1,10])make({[n]:{type:'strike',part,kick:'sideKick'}},near);
     if(me.style!=='tkd'&&d<1.3){make({rk:{type:'strike',part:2}});make({lk:{type:'strike',part:1}})}
   }
   make({hd:{type:'move',local:pick(SLIPS)}});
@@ -3180,7 +3199,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 const styles=()=>[$('fs0').value,$('fs1').value];
 const boxer=i=>!Sim.STYLES[G.fighters[i].style].legs;
 const myLimbs=()=>Object.keys(LIMBNAME).filter(k=>(!boxer(planner)||Sim.LIMBS[k].arm||Sim.LIMBS[k].head)&&!(Sim.LIMBS[k].arm&&armMissing(G.fighters[planner],k)));
-function pickLimb(k){if(!myLimbs().includes(k))return;limb=k;const o=mine().limbs[k];tool=o.type==='grab'?'grab':'strike';punch=o.punch}
+function pickLimb(k){if(!myLimbs().includes(k))return;limb=k;const o=mine().limbs[k];tool=o.type==='grab'?'grab':o.kick==='sideKick'?'sideKick':'strike';punch=o.punch}
 function blank(i){const o=Sim.defaultOrders();for(const k of Sim.gripsBy(G,i))o.limbs[k.limb]={type:'hold'};return o}
 const mine=()=>orders[planner];
 
@@ -3400,12 +3419,13 @@ function aimAt(part){
  if(phase==='plan'&&mine().special==='hammer'&&[0,1,2].includes(part)){mine().part=part;return refresh()}
  const grip=Sim.gripOf(G,planner,limb); if(grip)return;
  const type=(tool==='grab'&&Sim.LIMBS[limb].arm)?'grab':'strike';
- setOrder(limb,{type,part,then:type==='grab'?mine().limbs[limb].then:undefined,punch:type==='strike'&&Sim.LIMBS[limb].arm?punch:undefined});
+ setOrder(limb,{type,part,then:type==='grab'?mine().limbs[limb].then:undefined,punch:type==='strike'&&Sim.LIMBS[limb].arm?punch:undefined,kick:type==='strike'&&['lf','rf'].includes(limb)&&G.fighters[planner].style==='tkd'&&(tool==='sideKick'||mine().limbs[limb].kick==='sideKick')?'sideKick':undefined});
 }
 function chooseTool(t){
  if(legOut())return;
  tool=t; const cur=mine().limbs[limb];
  const L=Sim.LIMBS[limb];
+ if(t==='sideKick'&&G.fighters[planner].style==='tkd'&&['lf','rf'].includes(limb)){punch=undefined;return setOrder(limb,{type:'strike',part:cur.part??1,kick:'sideKick'});}
  if(Sim.PUNCHES[t]){ tool='strike'; punch=t; return setOrder(limb,{type:'strike',part:[0,1,2].includes(cur.part)?cur.part:0,punch:t}) }
  if(t==='strike')punch=undefined;
  if(t==='strike'||t==='grab')setOrder(limb,{type:t,part:cur.part??(t==='grab'?1:L.arm||L.head?0:1),then:t==='grab'?cur.then:undefined});
@@ -3418,6 +3438,7 @@ function describe(i,name,o){
  if(k)return words[o.type]+' · '+PARTNAME[k.joint];
  if(o.type==='grab'&&o.then)return'Grab and throw '+dirName(o.then);
  const L=Sim.LIMBS[name];
+ if(o.type==='strike'&&o.kick==='sideKick')return 'Side Kick '+PARTNAME[o.part];
  if(o.type==='strike'&&o.punch)return Sim.PUNCHES[o.punch].name+' '+PARTNAME[o.part];
  if(o.type==='strike'||o.type==='grab')return(o.type==='grab'?'Grab ':L.arm?'Punch ':L.head?'Butt ':L.knee?'Knee ':'Kick ')+PARTNAME[o.part];
  return words[o.type];
@@ -3439,18 +3460,18 @@ function techChoices(can,o){
  const me=G.fighters[planner];
  if(can.lock.length)return{label:'Ankle lock',list:can.lock.map(v=>[v,SPECIAL[v],v==='twist'&&o.special==='twist'||v==='release'&&o.special==='release',false])};
  if(can.hold.length)return{label:'Grab move',list:can.hold.map(v=>[v,SPECIAL[v],o.special===v,false])};
- if(me.style==='tkd')return{label:'Kicks',list:can.tech.filter(v=>Sim.TK_KICKS[v]).map(v=>[v,SPECIAL[v],o.special===v,false])};
+ if(me.style==='tkd'){const wait=Sim.tkWait(G,planner);return{label:'Kicks',list:can.tech.filter(v=>Sim.TK_KICKS[v]).map(v=>[v,SPECIAL[v]+(wait?` (${wait})`:''),o.special===v,!!wait])};}
  if(me.style!=='wres'||!can.tech.length)return{label:'',list:[]};
  const wait=Sim.unWait(G,planner);
  return{label:'Moves',list:WRESTECH.map(v=>{const ok=can.tech.includes(v);return[v,SPECIAL[v]+(!ok&&wait?` (${wait})`:''),o.special===v,!ok]})};
 }
 const NOSPECIAL={floor:[],ground:[],counter:[],tech:[],hold:[],lock:[]};
 function specialRows(){
- const planning=phase==='plan', can=planning?Object.assign({},NOSPECIAL,Sim.specials(G,planner)):NOSPECIAL, o=planning?mine():{};
+ const planning=phase==='plan', can=planning?Object.assign({},NOSPECIAL,Sim.specials(G,planner,true)):NOSPECIAL, o=planning?mine():{};
  const floored=can.floor.length>0, locked=floored&&can.floor.includes('kickfree'), locking=can.lock.length>0;
  const idle=locked?'endure':'up';
- const fill=(row,box,list)=>{$(row).hidden=!list.length;$(row).classList.toggle('many',list.length>4);buttons($(box),list.map(v=>{const stuck=v==='kickfree'&&!Sim.canKickFree(G,planner);
-  return[v,SPECIAL[v]+(stuck?' (1)':''),floored?(o.special||idle)===v:o.special===v,stuck]}),setSpecial)};
+ const fill=(row,box,list)=>{$(row).hidden=!list.length;$(row).classList.toggle('many',list.length>4);buttons($(box),list.map(v=>{const wait=Sim.tkCooling(v)?Sim.tkWait(G,planner):0,stuck=v==='kickfree'&&!Sim.canKickFree(G,planner);
+  return[v,SPECIAL[v]+(wait?` (${wait})`:stuck?' (1)':''),floored?(o.special||idle)===v:o.special===v,stuck||!!wait]}),setSpecial)};
  fill('crow','counters',can.counter);
  fill('frow','floors',floored?can.floor:can.ground);
  const k=planning?techChoices(can,o):{list:[]};
@@ -3562,11 +3583,11 @@ const SPECIALHINT={cBlow:'A hard punch to the head that ignores their guard.',cC
  release:'Let go of the lock.',
  kickfree:'Kick them off and break the lock.',
  endure:'Hold on and save your strength.',
- sideKick:'18 stamina. Long straight kick with strong knockback; sidesteps evade it.',axeKick:'26 stamina. Slow, interruptible overhead kick. Choose a target.',groundAxeKick:'26 stamina. Downward axe kick to a grounded opponent; interruptible wind-up.',sweepKick:'17 stamina. Low spinning arc that can sweep the legs.',flyingKick:'38 stamina. Long rushing airborne kick; costly if it misses.',kipKick:'25 stamina. Kick while springing up from the floor.',puntKick:'20 stamina. Kick a downed opponent away.',
+ sideKick:'18 stamina. Long straight leg attack with strong knockback; sidesteps evade it. No cooldown.',axeKick:'26 stamina. Slow, interruptible overhead kick. Choose a target.',groundAxeKick:'26 stamina. Downward axe kick to a grounded opponent; interruptible wind-up.',sweepKick:'17 stamina. Forces one knee down; full knockdown at 25 balance or less after impact.',flyingKick:'38 stamina. Long rushing airborne kick; costly if it misses.',kipKick:'25 stamina. Kick while springing up from the floor.',puntKick:'20 stamina. Kick a downed opponent away.',
  stomp:'Stamp on their head. A roll escapes it.',soccer:'Kick them in the body while they are down.',pound:'Drop to a knee and punch twice.',drop:'Leap on them elbow first. Miss and you hurt yourself, and you both end up down.',
  up:'Stand back up.',kip:'Spring straight to your feet.',rollL:'Roll out of the way and stay low.',rollR:'Roll out of the way and stay low.',rollB:'Roll back out of range.',cover:'Guard your head and body. Soaking a hit can earn a counter.',upkick:'Kick up at them from the mat.',sweepUp:'Scythe their legs and bring them down too.'};
 function setSpecial(v){
- if(mine()?.assist)return;const o=mine(), floor=Sim.specials(G,planner).floor.length;
+ if(mine()?.assist||Sim.tkCooling(v)&&Sim.tkWait(G,planner))return;const o=mine(), floor=Sim.specials(G,planner).floor.length;
  const next=o.special===v&&!floor?undefined:v, kept=o.step||[0,0];
  // a special move uses your whole body, so it replaces other orders
  orders[planner]=blank(planner); orders[planner].special=next; if(next==='swing')orders[planner].dir=throwDir; if(next==='hammer'){orders[planner].part=1;orders[planner].step=kept}if(Sim.TK_KICKS[next])orders[planner].part=1; refresh();
@@ -3590,9 +3611,9 @@ function refresh(){
   b.innerHTML=`<b>${SHORT[k]}</b><em>${d}</em>`;b.onclick=()=>{pickLimb(k);refresh()};return b}));
  const grip=Sim.gripOf(G,planner,limb), cur=o.limbs[limb], arm=Sim.LIMBS[limb].arm, knelt=planning&&Sim.kneeling(G.fighters[planner]), noLeg=knelt&&!arm;
  const L=Sim.LIMBS[limb], baseList=grip?GRIPACTS:L.head?HEADACTS:L.knee?KNEEACTS:arm&&boxer(planner)?BOXACTS:ACTS.filter(a=>arm||a[0]!=='grab');
- const list=G.fighters[planner].style==='tkd'&&(L.head||L.knee)?baseList.filter(a=>a[0]!=='strike'):baseList;
+ const list=G.fighters[planner].style==='tkd'&&(L.head||L.knee)?baseList.filter(a=>a[0]!=='strike'):G.fighters[planner].style==='tkd'&&['lf','rf'].includes(limb)?[...baseList.slice(0,1),['sideKick','Side Kick'],...baseList.slice(1)]:baseList;
  $('acts').classList.toggle('boxing',list===BOXACTS);
- buttons($('acts'),list.map(([v,l])=>[v,l,planning&&(cur.preset?cur.preset===v:cur.punch?cur.punch===v:cur.type===v),!planning||noLeg]),v=>{
+ buttons($('acts'),list.map(([v,l])=>[v,l,planning&&(cur.preset?cur.preset===v:cur.punch?cur.punch===v:cur.kick?cur.kick===v:cur.type===v),!planning||noLeg]),v=>{
   if(SLIPS[v])return setOrder(limb,{type:'move',local:SLIPS[v],preset:v});
   if(v==='Kneel')return setOrder(limb,{type:'move',local:[L.side*.16,.09,.12],preset:v});
   if(!grip)return chooseTool(v);
@@ -3693,7 +3714,7 @@ function costLine(){
  el.textContent=t; el.className=low?'low':'';
 }
 let hudCacheGame=null,hudCacheHP=[null,null],hudCacheMax=[null,null],hudDeferredGame=null;
-const STATUS_ICONS={grabbed:'<path d="M7 8l3-3a4 4 0 016 6l-3 3M9 16l-3 3a4 4 0 01-6-6l3-3" transform="translate(3 -1)"/><path d="M8 15l8-8"/>',down:'<circle cx="5" cy="13" r="2"/><path d="M9 14h9l4 3M3 20h19M12 14l3-5"/>',balance:'<path d="M12 3L2 21h20zM12 9v5M12 17v1"/>',counter:'<path d="M13 2L4 13h7l-1 9 10-13h-8z"/>'};
+const STATUS_ICONS={cooldown:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',grabbed:'<path d="M7 8l3-3a4 4 0 016 6l-3 3M9 16l-3 3a4 4 0 01-6-6l3-3" transform="translate(3 -1)"/><path d="M8 15l8-8"/>',down:'<circle cx="5" cy="13" r="2"/><path d="M9 14h9l4 3M3 20h19M12 14l3-5"/>',balance:'<path d="M12 3L2 21h20zM12 9v5M12 17v1"/>',counter:'<path d="M13 2L4 13h7l-1 9 10-13h-8z"/>'};
 function hud(){
  const reset=hudCacheGame!==G;if(reset){hudCacheGame=G;hudCacheHP=[null,null];hudCacheMax=[null,null];hudDeferredGame=null;}
  // A physics step can emit several events before the fracture event is processed.
@@ -3712,10 +3733,10 @@ function hud(){
  const st=Math.max(0,Math.round(f.sta)),enabled=rulesOf(G).stamina,pre=enabled&&phase==='plan'&&planner===i&&!watching()&&!(practice()&&endless)?ghost?.previewCost:null,cost=pre?Math.max(0,pre.cost||0):0,left=Math.max(0,st-cost),spend=st-left;
  const barMax=Math.max(100,st);$('t'+i).style.width=((pre?left:st)/barMax*100)+'%';const overlay=$('ts'+i);overlay.style.width=(spend/barMax*100)+'%';overlay.style[i?'right':'left']=(left/barMax*100)+'%';
  $('s'+i).textContent=!enabled?'STA OFF':cost?'STA '+st+' → '+left:'STAMINA '+st;$('s'+i).className=cost?'preview':st>100?'overcharge':st<25?'low':'';overlay.parentElement.title=cost?'Planned cost: '+cost+' stamina, before recovery'+(cost>st?' (reduced attack strength)':''):'Stamina';
- const status=[];if(!G.over&&!f.ko){if((G.grips||[]).some(k=>k&&!k.dead&&k.by===1-i)||G.lock?.by===1-i)status.push(['grabbed','Grabbed','Opponent is holding you']);if(Sim.onFloor(f))status.push(['down','Downed','Fighter is downed']);if(f.bal<=30&&!Sim.onFloor(f))status.push(['balance','Low balance','Balance at or below 30']);if(phase==='plan'&&Sim.specials(G,1-i).counter.length)status.push(['counter','Counter risk','Opponent can counter this turn']);}
- const root=$('fsHud'+i),key=status.map(a=>a[0]).join(',');if(root.dataset.status!==key){root.dataset.status=key;root.innerHTML=status.map(([k,label,tip])=>`<span class="${k==='grabbed'?'grabbed':k==='balance'?'':'danger'}" title="${tip}"><svg viewBox="0 0 24 24" aria-hidden="true">${STATUS_ICONS[k]}</svg>${label}</span>`).join('');}
+ const status=[];if(!G.over&&!f.ko){if(f.style==='tkd'&&phase==='plan'&&Sim.tkWait(G,i))status.push(['cooldown','Kicks in '+Sim.tkWait(G,i),'Standing special kicks share a two-turn cooldown']);if((G.grips||[]).some(k=>k&&!k.dead&&k.by===1-i)||G.lock?.by===1-i)status.push(['grabbed','Grabbed','Opponent is holding you']);if(Sim.onFloor(f))status.push(['down','Downed','Fighter is downed']);if(f.bal<=30&&!Sim.onFloor(f))status.push(['balance','Low balance','Balance at or below 30']);if(phase==='plan'&&Sim.specials(G,1-i).counter.length)status.push(['counter','Counter risk','Opponent can counter this turn']);}
+ const root=$('fsHud'+i),key=status.map(a=>a[0]+a[1]).join(',');if(root.dataset.status!==key){root.dataset.status=key;root.innerHTML=status.map(([k,label,tip])=>`<span class="${k==='grabbed'?'grabbed':k==='balance'?'':'danger'}" title="${tip}"><svg viewBox="0 0 24 24" aria-hidden="true">${STATUS_ICONS[k]}</svg>${label}</span>`).join('');}
  });
- const a=G.assist,ah=$('assistHud');ah.hidden=!a; if(a)ah.textContent=ASSISTS[a.id].name.toUpperCase()+' · '+(a.used?'Spent':a.id==='banana'&&G.turn<a.next?'Ready in '+(a.next-G.turn):a.id==='supplements'?'Unstoppable '+(G.turn%3===0?'this turn':'in '+(3-G.turn%3)+' turns'):a.id==='spiked'&&G.turn>1?'Spent':a.id==='energy'?'Bonus HP / stamina':a.id==='gloves'?'Zero block damage':'Ready');
+ const a=G.assist,ah=$('assistHud');ah.hidden=!a; if(a)ah.textContent=ASSISTS[a.id].name.toUpperCase()+' · '+(a.used?'Spent':a.id==='banana'&&G.turn<a.next?'Ready in '+(a.next-G.turn):a.id==='supplements'?'Unstoppable '+(G.turn%3===0?'this turn':'in '+(3-G.turn%3)+' turns'):a.id==='spiked'?(G.turn>2?'Spent':(3-G.turn)+' turn'+(G.turn===1?'s':'')+' skipped'):a.id==='energy'?'Bonus HP / stamina':a.id==='gloves'?'Heal on block (max 5)':a.id==='mouthguard'?'Max 15 damage per hit':'Ready');
  $('turn').innerHTML=practice()?'∞<small>TRAINING</small>':`${Math.min(G.turn,rulesOf(G).turnLimit)}<small>OF ${rulesOf(G).turnLimit}${mutated(G.rules)?' · MUTATORS':''}</small>`;
 }
 
@@ -3843,7 +3864,7 @@ function impact(e){
  fx.hold=Math.max(fx.hold,blocked?.05:.07+k*.14);
  if(!blocked&&e.dmg>=9)fx.slow=Math.max(fx.slow,.18+k*.22);
  if(!calm){fx.shake=Math.max(fx.shake,blocked?.012:.02+k*.075); if(!blocked)fx.punch=Math.max(fx.punch,k*.09)}
- if(e.by!=null&&Sim.LIMBS[e.limb]){
+ if(!e.gearAbsorbed&&e.by!=null&&Sim.LIMBS[e.limb]){
   const L=Sim.LIMBS[e.limb]; fx.landed[e.by+e.limb]=1;
   fx.jolts.push({i:e.by,j:L.end,v:mul(dir,.13),t:0},{i:e.by,j:L.mid,v:mul(dir,.07),t:0});
   const v=mul(dir,(blocked?.03:.07+k*.17)), j=e.joint;
@@ -3904,11 +3925,11 @@ function popups(){
   if(e.crit||fx.fracture){impact(e);hud();continue}   // the close-up speaks for itself
   const el=document.createElement('div'), [x,y]=project(e.at);
   el.className='pop';
-  el.textContent=e.low?'LOW BLOCK '+e.dmg:e.tech&&e.dmg&&e.kind!=='block'&&e.kind!=='missed'?(e.kind==='floor'?SPECIAL[e.tech]||'SLAM':e.kind==='grapple'?'GRAB':SPECIAL[e.tech]||'HIT').toUpperCase()+' '+e.dmg:
+  el.textContent=e.heal?'BLOCK · +'+e.heal+' HP':e.low?'LOW BLOCK '+e.dmg:e.tech&&e.dmg&&e.kind!=='block'&&e.kind!=='missed'?(e.kind==='floor'?SPECIAL[e.tech]||'SLAM':e.kind==='grapple'?'GRAB':SPECIAL[e.tech]||'HIT').toUpperCase()+' '+e.dmg:
    WRESPOP[e.kind]?WRESPOP[e.kind]+(e.dmg?' '+e.dmg:''):e.punch&&e.kind==='punch'?Sim.PUNCHES[e.punch].name.toUpperCase()+' '+e.dmg:e.guarded?'GUARD '+e.dmg:{overswing:'OVERSWING!',opening:'OPENING!',countered:'COUNTER!',caught:'CAUGHT!',missed:'MISSED '+e.dmg,drop:'ELBOW '+e.dmg,landed:'LANDED IT',kneel:'TO ONE KNEE',grab:'GRABBED',down:'DOWN!',block:'Blocked '+e.dmg,throw:'THROW '+e.dmg,floor:'SLAM '+e.dmg,ringout:'RING OUT '+e.dmg,headbutt:'HEADBUTT '+e.dmg,knee:'KNEE '+e.dmg,recoil:'ow '+e.dmg}[e.kind]||String(e.dmg);
   const quiet=['block','recoil','missed'].includes(e.kind), size=quiet?20:Math.round(24+Math.min(18,e.dmg||4));
  el.classList.add(e.kind==='countered'||e.kind==='opening'||e.kind==='caught'?'hit-counter':e.kind==='block'||e.low||e.guarded?'hit-block':['missed','whiff','overswing','cancel','recoil'].includes(e.kind)?'hit-miss':['throw','floor','grapple','grab','locked'].includes(e.kind)?'hit-throw':e.dmg>=12?'hit-heavy':'hit-normal');
-  el.style.cssText=`left:${x}px;top:${y-(['down','kneel','countered','caught','whiff','cancel','locked','escape'].includes(e.kind)?62:e.kind==='opening'?78:34)}px;font-size:${size}px;color:${quiet?'var(--mute)':e.dmg>=12?'#fff3d6':'var(--gold)'}`;
+  el.style.cssText=`left:${x}px;top:${y-(['down','kneel','countered','caught','whiff','cancel','locked','escape'].includes(e.kind)?62:e.kind==='opening'?78:34)}px;font-size:${size}px;color:${e.heal?'var(--sta)':quiet?'var(--mute)':e.dmg>=12?'#fff3d6':'var(--gold)'}`;
   $('stage').appendChild(el);setTimeout(()=>el.remove(),1100);
   impact(e); hud();
  }
@@ -5263,7 +5284,7 @@ cv.addEventListener('pointermove',e=>{
  if(!drag)return; const [x,y]=at(e);
  if(drag.kind==='limb'&&phase==='plan'&&!legOut()&&!Sim.onFloor(G.fighters[planner])&&!Sim.gripOf(G,planner,limb)&&Math.hypot(x-drag.sx,y-drag.sy)>6){
   const over=specterHidden()?null:nearest(G.fighters[1-planner].p,x,y,[...Array(15).keys()].filter(j=>!jointMissing(G.fighters[1-planner],j)),26);
-  if(over){const type=tool==='grab'&&Sim.LIMBS[limb].arm?'grab':'strike';assign(limb,{type,part:over.j,punch:type==='strike'&&Sim.LIMBS[limb].arm?punch:undefined})}
+  if(over){const type=tool==='grab'&&Sim.LIMBS[limb].arm?'grab':'strike';assign(limb,{type,part:over.j,punch:type==='strike'&&Sim.LIMBS[limb].arm?punch:undefined,kick:type==='strike'&&['lf','rf'].includes(limb)&&G.fighters[planner].style==='tkd'&&(tool==='sideKick'||mine().limbs[limb].kick==='sideKick')?'sideKick':undefined})}
   else{const f=G.fighters[planner],L=Sim.LIMBS[limb];const w=unproject(x,y,f.p[L.end]);w[1]=Math.max(.08,Math.min(2.1,w[1]));assign(limb,{type:'move',local:Sim.toLocal(f,w)})}
   refresh();
  }else if(drag.kind==='dest'){
