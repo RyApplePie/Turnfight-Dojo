@@ -100,7 +100,7 @@ body.busLobby #online>div{max-width:330px;overflow-y:auto;max-height:95vh}
 @media(min-width:900px) and (min-height:560px){#tutorialGuide{max-width:680px;width:100%;justify-self:center;align-self:center;box-sizing:border-box}#app.guided #pad{gap:9px}}
 @media(max-width:700px){#tutorialSelect{justify-content:flex-end;padding:10px;background:linear-gradient(0deg,#0b101bfa,#0b101bba 75%,transparent)}#tutorialSelect .tutorialMenuPanel{width:100%;padding:10px}#tutorialGuide{padding:5px 7px;gap:2px}#tutorialGuideTitle{font-size:17px}#tutorialGuideText{font-size:12px}#tutorialFeedback{font-size:11px}#tutorialGuideActions button{min-height:26px}#app.guided #stage{min-height:130px}}
 
-#daily{justify-content:center;align-items:flex-start;background:linear-gradient(90deg,#080c14f5,#080c14a0 55%,transparent)}.dailyPanel{width:min(520px,100%);max-height:100%;overflow:auto;box-sizing:border-box;background:#151e2dee;border-left:3px solid var(--gold);padding:16px 20px;display:grid;gap:9px}.dailyPanel h1,.dailyPanel h2,.dailyPanel h3,.dailyPanel p{margin:0}.dailyPanel h1{font:italic 900 46px var(--head);text-transform:uppercase}.dailyPanel h2{font:italic 900 32px var(--head);color:var(--ink)}.dailyPanel h3,#dailyCategory{color:var(--gold)}.dailyPanel small,.dailyPanel p{color:var(--mute)}#dailyRules{display:flex;flex-wrap:wrap;gap:5px}#dailyRules span{background:#263449;border:1px solid #506079;padding:5px 7px;font-size:12px}#dailyItems{display:grid;gap:6px}#dailyRecord{border-top:1px solid #526175;padding-top:8px;display:grid;gap:6px}#dailyRecord[hidden]{display:none}#dailyScoreRows>div{display:flex;justify-content:space-between;padding:4px;border-bottom:1px solid #354357;font-size:13px}#dailyScoreRows strong{color:var(--gold)}.dailyPanel table{width:100%;border-collapse:collapse;font-size:13px;text-align:right}.dailyPanel td,.dailyPanel th{padding:6px 3px;border-bottom:1px solid #354357}.dailyPanel td:nth-child(2),.dailyPanel th:nth-child(2){text-align:left;overflow-wrap:anywhere}.dailyPanel input,.dailyPanel select{width:100%;box-sizing:border-box}.dailyPanel button{min-height:38px}.dailyPanel [hidden]{display:none!important}@media(max-width:700px){#daily{padding:10px;justify-content:flex-end}.dailyPanel{padding:10px;max-height:100%}.dailyPanel h1{font-size:32px}}
+#daily{justify-content:center;align-items:flex-start;box-sizing:border-box;padding:clamp(12px,2vw,28px);background:linear-gradient(90deg,#080c14eb,#080c14a0 34%,transparent 69%)}.dailyPanel{width:min(420px,43vw);min-width:0;max-height:100%;overflow:auto;box-sizing:border-box;background:#151e2dee;border-left:3px solid var(--gold);padding:16px 20px;display:grid;gap:9px}.dailyPanel h1,.dailyPanel h2,.dailyPanel h3,.dailyPanel p{margin:0}.dailyPanel h1{font:italic 900 46px var(--head);text-transform:uppercase}.dailyPanel h2{font:italic 900 32px var(--head);color:var(--ink)}.dailyPanel h3,#dailyCategory{color:var(--gold)}#daily[data-fight-level=easy] #dailyInfo{color:#8ed2a1}#daily[data-fight-level=normal] #dailyInfo{color:#e2bf76}#daily[data-fight-level=hard] #dailyInfo{color:#ee9291}.dailyPanel small,.dailyPanel p{color:var(--mute)}#dailyRules{display:flex;flex-wrap:wrap;gap:5px}#dailyRules span{background:#263449;border:1px solid #506079;padding:5px 7px;font-size:12px}#dailyItems{display:grid;gap:6px}#dailyRecord{border-top:1px solid #526175;padding-top:8px;display:grid;gap:6px}#dailyRecord[hidden]{display:none}#dailyScoreRows>div{display:flex;justify-content:space-between;padding:4px;border-bottom:1px solid #354357;font-size:13px}#dailyScoreRows strong{color:var(--gold)}.dailyPanel table{width:100%;border-collapse:collapse;font-size:13px;text-align:right}.dailyPanel td,.dailyPanel th{padding:6px 3px;border-bottom:1px solid #354357}.dailyPanel td:nth-child(2),.dailyPanel th:nth-child(2){text-align:left;overflow-wrap:anywhere}.dailyPanel input,.dailyPanel select{width:100%;box-sizing:border-box}.dailyPanel button{min-height:38px}.dailyPanel [hidden]{display:none!important}@media(max-width:700px){#daily{padding:8px;justify-content:flex-end;background:linear-gradient(0deg,#080c14ed,transparent 90%)}.dailyPanel{width:100%;padding:10px;max-height:58vh}.dailyPanel h1{font-size:28px}.dailyPanel h2{font-size:26px}}
 </style></head><body>
 <title>Turnfight Dojo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -3325,6 +3325,7 @@ let screen='title', gen=0, from='title', G=Sim.newGame(), history=[], planner=0,
 let tutorial=null, tutorialSaved=null;
 // Daily Fight v1: frozen seed and pools, independent of tournament randomness.
 const DAILY_VERSION='v1',DAILY_LIMIT=10,DAILY_ARENAS=['dojo','ring','roof','alley','subway','warehouse','showdown'],DAILY_STYLES=['kick','box','wres','tkd'];
+const DAILY_BOSS_ARENAS=[...DAILY_ARENAS,'inferno'];
 const DAILY_RULES={turnLimit:[30,100],health:[50,75,150,200],damage:[.5,1.5,2],attackForce:[.5,1.5,2],knockbackForce:[.5,1.5,2],stamina:[false],fractures:[false]};
 const DAILY_ITEMS=['headgear','energy','spiked','supplements','laststand','mouthguard','manual','stuffed','egg','turtle','farewell','never','steroids','gloves','iron','rocket','c4','banana'];
 let daily=null,dailyPreview=null,dailyChoice=null,dailyBoardCache=new Map(),dailyBusy=false;
@@ -3334,9 +3335,9 @@ function dailyGenerate(date){
  const rand=()=>{state=(state+0x6D2B79F5)>>>0;let z=state;z=Math.imul(z^(z>>>15),z|1);z^=z+Math.imul(z^(z>>>7),z|61);return ((z^(z>>>14))>>>0)/4294967296;};
  const pick=a=>a[Math.floor(rand()*a.length)],take=a=>a.splice(Math.floor(rand()*a.length),1)[0];
  const category=pick(['Standard','Special','Boss']),style=pick(DAILY_STYLES),arena=pick(DAILY_ARENAS),roll=rand();
- const level=category==='Boss'?(roll<.3?'normal':roll<.85?'hard':'expert'):roll<.08?'easy':roll<.53?'normal':roll<.93?'hard':'expert';
+ const level=category==='Boss'?(roll<.3?'normal':'hard'):roll<.08?'easy':roll<.53?'normal':'hard';
  let opponent;
- if(category==='Boss'){opponent=pick([chudOpponent,kellyOpponent,bigLiamOpponent])(level);opponent.arena=rand()<.35?'inferno':arena;}
+ if(category==='Boss'){opponent=pick([chudOpponent,kellyOpponent,bigLiamOpponent])(level);opponent.arena=pick(DAILY_BOSS_ARENAS);}
  else if(category==='Special'&&rand()<.65){const x=pick(TOUR_SPECIALS);opponent={name:x.name,style:pick(x.styles||DAILY_STYLES),arena,level,special:x.id,ability:x.ability,dialogue:x.dialogue,outfit:cleanOutfit(x.outfit)};}
  else {const palette=pick([['#35465b','#a7b7c4','#d6aa55'],['#632e40','#302b39','#c59a79'],['#41634f','#263934','#b6c8a4'],['#b06933','#34343d','#e0c187'],['#534367','#292b3b','#ac9ccf']]);opponent={name:pick(TOUR_NAMES),style:pick(DAILY_STYLES),arena,level,outfit:cleanOutfit({skin:pick(['#f6dfcf','#e9bca1','#d6a078','#a76d49','#754734','#482c22']),head:pick(['bald','bandana','cap','backcap','top','beanie','headband','bucket','cowboy']),face:pick(['none','none','none','blindfold','eyepatch','glasses']),shirt:pick(['none','vest','tee','suit','long','hoodie','jersey']),legs:pick(['boxers','shorts','jeans','fancy','track','cargo','camo']),hands:pick(['none','wraps','gloves','fingerless']),headColor:palette[1],shirtColor:palette[0],legsColor:palette[1],handsColor:palette[2],accentColor:palette[2]})};}
  const rules=cleanRules(),keys=Object.keys(DAILY_RULES),count=category==='Special'?1+Math.floor(rand()*3):1+Math.floor(rand()*2);
@@ -3362,7 +3363,7 @@ function dailyRetry(){if(!daily)return;daily.result=null;newFight();show(null);}
 function dailyRuleLabels(r){return ruleFields.filter(([k])=>r[k]!==RULE_DEFAULTS[k]).map(([k,label])=>label+': '+({true:'On',false:'Off',big:'Big',small:'Small',one:'One arm',none:'No arms'}[String(r[k])]||r[k])+(['damage','attackForce','knockbackForce'].includes(k)?'×':''));}
 function dailyMenu(fromResults=false){
  const date=fromResults&&daily?daily.challenge.date:dailyDate(),d=dailyGenerate(date);dailyPreview=d;dailyChoice=daily?.challenge.date===date&&daily.assist?daily.assist:d.items[0]||null;
- $('dailyDate').textContent=date+' · Resets 00:00 UTC';$('dailyCategory').textContent=d.category.toUpperCase();$('dailyOpponent').textContent=d.opponent.name;$('dailyInfo').textContent=TOUR_ARENA[d.opponent.arena]+' · '+TOUR_STYLE[d.opponent.style]+' opponent · '+TOUR_LEVEL_LABEL[d.opponent.level];$('dailyAbility').textContent=d.opponent.ability||'';$('dailyRules').replaceChildren(...dailyRuleLabels(d.rules).map(x=>{const el=document.createElement('span');el.textContent=x;return el;}));$('dailyAssigned').textContent='Your style: '+(d.category==='Boss'?'Choose below':TOUR_STYLE[d.style]);$('dailyBoss').hidden=d.category!=='Boss';$('dailyStyle').value=daily?.challenge.date===date?daily.style:d.style;
+ $('dailyDate').textContent=date+' · Resets 00:00 UTC';$('dailyCategory').textContent=d.category.toUpperCase();$('dailyOpponent').textContent=d.opponent.name;$('dailyInfo').textContent=TOUR_ARENA[d.opponent.arena]+' · '+TOUR_STYLE[d.opponent.style]+' opponent · '+TOUR_LEVEL_LABEL[d.opponent.level];$('dailyAbility').textContent=d.opponent.ability||'';$('daily').dataset.fightLevel=d.opponent.level;$('dailyRules').replaceChildren(...dailyRuleLabels(d.rules).map(x=>{const el=document.createElement('span');el.textContent=x;return el;}));$('dailyAssigned').textContent='Your style: '+(d.category==='Boss'?'Choose below':TOUR_STYLE[d.style]);$('dailyBoss').hidden=d.category!=='Boss';$('dailyStyle').value=daily?.challenge.date===date?daily.style:d.style;
  dailyChoices();$('dailyBoardRows').replaceChildren();$('dailyBoardNote').textContent='Open the leaderboard to load up to 10 first-attempt winners.';$('dailyBackResult').hidden=!(fromResults&&daily&&phase==='over');$('dailyPlay').textContent=dailyRecord(date)?'Retry for fun':'Start daily fight';$('dailyStatus').textContent=dailyPublishStatus.get(tourOwner()+':'+date)||'';dailyResultUI();show('daily');}
 function dailyChoices(){if(!dailyPreview)return;$('dailyItems').replaceChildren(...dailyPreview.items.map(id=>tourAssistCard(id,id===dailyChoice,()=>{dailyChoice=id;dailyChoices();})));}
 function dailyResultUI(){if(!dailyPreview)return;const first=dailyRecord(dailyPreview.date),latest=daily?.challenge.date===dailyPreview.date?daily.result:null;$('dailyRecord').hidden=!first;$('dailyRecordTitle').textContent=first?'First score: '+first.score.toLocaleString()+(first.won?' · WIN':' · '+(first.won===false?'NOT WON':'')):'';$('dailyLatest').textContent=latest?'This fight: '+latest.score.toLocaleString()+(latest.won?' · WIN':' · NOT WON')+(first&&latest!==first?' · First score stays fixed':''):'';
@@ -5661,22 +5662,24 @@ function busRender(dt){
  }finally{G=old;headHurt=oldH;}
 }
 function tourSceneRender(dt){
- const preview=!!tournament&&!$('tourPreview').hidden,results=!!tournament&&!$('tourResult').hidden,o=preview?tournament.roster[tournament.index]:null;
- const arena=o?o.arena:'ring',style=o?o.style:results?tournament.style:$('tourStyle').value,slot=preview?1:0,rules=o?tourRules(o):cleanRules();
- const sceneKey=preview?tournament.id+':'+tournament.index+':'+o.name+':'+arena+':'+style+':'+JSON.stringify(rules):results?'result:'+tournament.id:'setup';
+ const isDaily=screen==='daily'&&!!dailyPreview,preview=isDaily||!!tournament&&!$('tourPreview').hidden,results=!isDaily&&!!tournament&&!$('tourResult').hidden,o=isDaily?dailyPreview.opponent:preview?tournament.roster[tournament.index]:null;
+ const arena=o?o.arena:'ring',style=o?o.style:results?tournament.style:$('tourStyle').value,slot=preview?1:0,rules=isDaily?dailyPreview.rules:o?tourRules(o):cleanRules();
+ const sceneKey=isDaily?'daily:'+dailyPreview.date+':'+o.name+':'+arena+':'+style+':'+JSON.stringify(rules):preview?tournament.id+':'+tournament.index+':'+o.name+':'+arena+':'+style+':'+JSON.stringify(rules):results?'result:'+tournament.id:'setup';
  const poseKey=sceneKey+':'+style;
  if(!hub.tourScene||hub.tourScene.poseKey!==poseKey){
   const game=Sim.newGame(arena,[style,style],rules),f=game.fighters[slot];game.fighters[1-slot].fell=true;f.x=0;f.z=0;
   // Face the camera with a slight three-quarter angle, using the selected style's true stance.
-  const yaw=arena==='subway'?1.32:.18;f.fx=Math.sin(yaw);f.fz=Math.cos(yaw);f.outfit=o?tourOutfit(o):resolveWardMedal(results?tournament.outfit:outfit);f.p=Sim.STYLES[style].stand.map(l=>Sim.toWorld(f,l));if(o?.bossId)Sim.configureBoss(f,o.bossId);
+  const yaw=arena==='subway'?1.32:.18;f.fx=Math.sin(yaw);f.fz=Math.cos(yaw);f.outfit=o?tourOutfit(o):resolveWardMedal(results?tournament.outfit:outfit);f.p=Sim.STYLES[style].stand.map(l=>Sim.toWorld(f,l));if(o?.bossId){if(isDaily)dailyApplyBoss(game,o.bossId);else Sim.configureBoss(f,o.bossId);}
+  // Keep the render-only opponent consistent with the actual match mutators.
+  for(const [n,L] of Object.entries(Sim.LIMBS))if(L.arm&&armMissing(f,n)){f.p[L.mid]=f.p[L.root].slice();f.p[L.end]=f.p[L.root].slice();}
   hub.tourScene={poseKey,sceneKey,game,slot,base:f.p.map(p=>p.slice()),clock:0};
  }
  if(hub.tourSceneShown!==sceneKey){hub.tourSceneShown=sceneKey;const shade=$('tourSceneFade');shade.classList.remove('reveal');void shade.offsetWidth;shade.classList.add('reveal');}
  const v=hub.tourScene,old=G,saved={fx,pools,headHurt};G=v.game;fx={ropes:[],parts:[],trails:{},jolts:[],shake:0,punch:0};pools=[];headHurt=[0,0];
  try{
   const f=G.fighters[slot];if(!preview&&!results)f.outfit=resolveWardMedal(outfit);v.clock+=dt;const bob=calm?0:Math.sin(v.clock*2.6)*.012;f.p=v.base.map((p,j)=>[p[0],p[1]+bob*(j<9?1:j===10||j===13?.4:0),p[2]]);for(const [n,L] of Object.entries(Sim.LIMBS))if(L.arm&&armMissing(f,n)){f.p[L.mid]=f.p[L.root].slice();f.p[L.end]=f.p[L.root].slice();}
-  const panel=$('tournament').querySelector('.wardrobePanel').getBoundingClientRect(),width=cv.clientWidth,height=cv.clientHeight,mobile=width<=700,head=f.p[0][1],center=(head+.15)*.5;
-  const intro=!$('tourBossIntro').hidden;const available=intro?.72:mobile?Math.max(.34,panel.top/Math.max(1,height)):.84;
+  const panel=(isDaily?$('daily').querySelector('.dailyPanel'):$('tournament').querySelector('.wardrobePanel')).getBoundingClientRect(),width=cv.clientWidth,height=cv.clientHeight,mobile=width<=700,head=f.p[0][1]+(isDaily?Math.max(0,headScale(f)-1)*.22:0),center=(head+.15)*.5;
+  const intro=!isDaily&&!$('tourBossIntro').hidden;const available=intro?.72:mobile?Math.max(.34,panel.top/Math.max(1,height)):.84;
   const distance=Math.max(3.15,(head+.24)/(2*Math.tan(.35)*available)*1.12, mobile?(head+.24)/(2*Math.tan(.35)*Math.max(.4,width/height))*.85:0);
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches,angle=intro&&!reduced?.28+Math.max(0,1-v.clock/2.6)*.30:arena==='subway'?1.42:.28,zoom=intro&&!reduced?1+.13*Math.max(0,1-v.clock/2.6):1,eye=[Math.sin(angle)*distance*zoom,center+.42,Math.cos(angle)*distance*zoom],target=[0,center,0];
   const x=intro?0:mobile?0:Math.min(.68,(panel.right+12)/Math.max(1,width)),y=intro?0:mobile?Math.max(0,1-available):0;
@@ -5684,7 +5687,7 @@ function tourSceneRender(dt){
  }finally{G=old;({fx,pools,headHurt}=saved);}
 }
 function hubRender(dt){
- if(screen==='tournament'){$('hubLabels').hidden=true;$('busLabels').hidden=true;tourSceneRender(dt);return;}hub.tourSceneShown=null;
+ if(screen==='tournament'||screen==='daily'&&dailyPreview){$('hubLabels').hidden=true;$('busLabels').hidden=true;tourSceneRender(dt);return;}hub.tourSceneShown=null;
  if(busOn()){ $('hubLabels').hidden=true;busRender(dt);return; }$('busLabels').hidden=true;
  if(!hub.game)hubNew();
  if(!hub.visuals)hub.visuals={fx:{parts:[],trails:{},ropes:[],jolts:[],shake:0,punch:0},pools:makeBloodPools().map(s=>({...s,cap:6000})),drops:[],wounds:[[],[]],headHurt:[0,0]};
@@ -5720,7 +5723,7 @@ function frame(now){
  $('app').classList.toggle('cine',!!(fx.fracture||fx.fall||fx.fin));
  if(fx.fin&&!fx.fracture&&(!r||!r.paused&&!r.seek))fx.fin.t+=dt;
  if(hubOn()){
-  try{if(screen==='tournament'){if(hub.tourFailed)render();else hubRender(dt);}else if(hub.failed)render();else hubRender(dt)}catch(e){if(screen==='tournament'){if(!hub.tourFailed)console.error('Tournament scene render failed:',e);hub.tourFailed=true;}else{if(!hub.failed)console.error('Alley hub render failed:',e);hub.failed=true;}}
+  try{if(screen==='daily'){if(hub.dailyFailed)render();else hubRender(dt);}else if(screen==='tournament'){if(hub.tourFailed)render();else hubRender(dt);}else if(hub.failed)render();else hubRender(dt)}catch(e){if(screen==='daily'){if(!hub.dailyFailed)console.error('Daily opponent preview failed:',e);hub.dailyFailed=true;}else if(screen==='tournament'){if(!hub.tourFailed)console.error('Tournament scene render failed:',e);hub.tourFailed=true;}else{if(!hub.failed)console.error('Alley hub render failed:',e);hub.failed=true;}}
   requestAnimationFrame(frame);return;
  }
  if(paused()){render();requestAnimationFrame(frame);return}
@@ -5842,7 +5845,7 @@ function sound(){try{
 const paused=()=>screen!==null||!$('helpbox').hidden;
 function syncInert(){$('app').inert=paused();$('results').inert=paused()}
 function show(name){
- screen=name;if(name!=='tournament'){tourCloseBossIntro();$('tourSceneFade').classList.remove('reveal');hub.tourSceneShown=null;hub.tourScene=null;} drag=null; sticking=false;$('busLabels').hidden=true;document.body.classList.toggle('busLobby',busOn()); document.body.classList.toggle('alleyHub',hubOn());$('hubLabels').hidden=true;
+ const previousScreen=screen;screen=name;if(name!=='tournament')tourCloseBossIntro();if((name!=='tournament'&&name!=='daily')||previousScreen!==name){$('tourSceneFade').classList.remove('reveal');hub.tourSceneShown=null;hub.tourScene=null;}if(name==='daily'&&previousScreen!==name)hub.dailyFailed=false; drag=null; sticking=false;$('busLabels').hidden=true;document.body.classList.toggle('busLobby',busOn()); document.body.classList.toggle('alleyHub',hubOn());$('hubLabels').hidden=true;
  for(const id of ['title','select','pause','training','online','wardrobe','settings','profile','tournament','changelog','tutorialSelect','daily'])$(id).hidden=id!==name;
  $('app').classList.toggle('menu',name==='title'||name==='select'||name==='online'||name==='wardrobe'||name==='settings'||name==='profile'||name==='tournament'||name==='changelog'||name==='tutorialSelect'||name==='daily');
  syncInert();
