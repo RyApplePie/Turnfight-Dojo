@@ -853,8 +853,8 @@ function techHit(g,i,o){
   else if (o.knock && !(blocked && o.blockStands) && !(opp.bigliam && crit)) {
     g.grips=[];
     knockDown(g,1-i,o.knock);
-    const force=rulesOf(g).attackForce,push=(o.push??2.6)*(opp.bigliam?.14:1)*force;
-    for (let j=0;j<15;j++) { const high=j<=8; opp.v[j]=add(opp.v[j], [dir[0]*push*(high?1:.35), (high?(o.lift??.8):.9)*(opp.bigliam?.22:1)*force, dir[2]*push*(high?1:.35)]); }
+    const force=rulesOf(g).attackForce,push=(o.push??2.6)*(opp.bigliam?.28:1)*force;
+    for (let j=0;j<15;j++) { const high=j<=8; opp.v[j]=add(opp.v[j], [dir[0]*push*(high?1:.35), (high?(o.lift??.8):.9)*(opp.bigliam?.33:1)*force, dir[2]*push*(high?1:.35)]); }
     opp.slide=[dir[0]*push*.6, dir[2]*push*.6];
   } else react(g,1-i,joint,[dir[0],dir[2]],dmg,blocked);
   if(opp.chudley&&joint>=9&&!blocked)chudKneel(g,1-i,joint);
@@ -964,9 +964,9 @@ function runTech(g,i){
     knockDown(g,1-i,1.6); opp.thrownFall=false;
     if (m==='swing') {
       const d=run.o.dir||[0,1], {r}=basis({fx:run.face[0], fz:run.face[1]}), l=Math.hypot(d[0],d[1])||1;
-      const dir=[r[0]*d[0]/l+run.face[0]*d[1]/l, 0, r[2]*d[0]/l+run.face[1]*d[1]/l], resist=opp.bigliam?.22:1;
+      const dir=[r[0]*d[0]/l+run.face[0]*d[1]/l, 0, r[2]*d[0]/l+run.face[1]*d[1]/l], resist=opp.bigliam?.44:1;
       opp.flung=.9*resist; opp.grounded=false; opp.thrownFall=true;
-      for (let j=0;j<15;j++) opp.v[j]=add(opp.v[j], [dir[0]*4.6*pw*resist, 2.4*(opp.bigliam?.4:1)*rulesOf(g).knockbackForce, dir[2]*4.6*pw*resist]);
+      for (let j=0;j<15;j++) opp.v[j]=add(opp.v[j], [dir[0]*4.6*pw*resist, 2.4*(opp.bigliam?.6:1)*rulesOf(g).knockbackForce, dir[2]*4.6*pw*resist]);
       me.fx=run.face[0]; me.fz=run.face[1];
       hurt(g,1-i,Math.max(1,Math.round(6*pw)),'throw',opp.p[1]);
       return;
@@ -974,8 +974,8 @@ function runTech(g,i){
     opp.flung=opp.bigliam?.12:.3;
     if (m==='suplex') {
       // up and over backwards, both of them
-      const resist=(opp.bigliam?.22:1)*rulesOf(g).knockbackForce;
-      for (let j=0;j<15;j++) opp.v[j]=add(opp.v[j], [-fw[0]*2.6*resist, (j<=8?3.2:2.2)*(opp.bigliam?.4:1)*rulesOf(g).knockbackForce, -fw[2]*2.6*resist]);
+      const resist=(opp.bigliam?.44:1)*rulesOf(g).knockbackForce;
+      for (let j=0;j<15;j++) opp.v[j]=add(opp.v[j], [-fw[0]*2.6*resist, (j<=8?3.2:2.2)*(opp.bigliam?.6:1)*rulesOf(g).knockbackForce, -fw[2]*2.6*resist]);
       knockDown(g,i,.8); me.grounded=true; me.floorCd=1.6;
       for (let j=0;j<=8;j++) me.v[j]=add(me.v[j], [-fw[0]*1.6, 0, -fw[2]*1.6]);
       opp.slam={dmg:Math.round(20*pw), statKey:"tech",statTurn:g.turn,age:-12, drive:[-fw[0]*1.4*rulesOf(g).knockbackForce,-6*rulesOf(g).knockbackForce,-fw[2]*1.4*rulesOf(g).knockbackForce]};
@@ -1179,7 +1179,7 @@ const chudLocal=p=>[p[0]*.9,.07+(p[1]-.07)*1.52,p[2]*1.16];
 const chudStand=STAND.map(chudLocal);
 const chudBones=BONES.map(([a,b])=>[a,b,len(sub(chudStand[a],chudStand[b]))]);
 function limbSize(f,L){if(!f.chudley)return [L.a,L.b];return [len(sub(chudStand[L.root],chudStand[L.head||L.knee?L.end:L.mid])),L.head||L.knee?0:len(sub(chudStand[L.mid],chudStand[L.end]))];}
-function configureBoss(f,id){f.bossId=id||null;f.kelly=id==='kelly';f.kellyPhase=1;f.kellyExploded=false;f.chudley=id==='chudley';f.bigliam=id==='bigliam';f.hpMax=f.bigliam?150:100;if(f.chudley){f.p=STYLES[f.style].stand.map(l=>toWorld(f,chudLocal(l)));f.v=STAND.map(()=>[0,0,0]);}}
+function configureBoss(f,id){f.bossId=id||null;f.kelly=id==='kelly';f.kellyPhase=1;f.kellyExploded=false;f.chudley=id==='chudley';f.bigliam=id==='bigliam';f.hpMax=f.bigliam?135:100;if(f.chudley){f.p=STYLES[f.style].stand.map(l=>toWorld(f,chudLocal(l)));f.v=STAND.map(()=>[0,0,0]);}}
 function chudKneel(g,i,joint){const f=g.fighters[i];if(!f.chudley||f.down>0||f.ko)return;const was=kneeling(f);f.kneel=Math.max(f.kneel,1.8);f.kneeSide=joint<=11?-1:1;f.bal=Math.max(f.bal,45);if(!was)g.events.push({victim:i,dmg:0,kind:'kneel',at:f.p[joint].slice(),step:g.step});}
 function makeFighter(x, fx, style){
   if (!STYLES[style]) style='kick';
@@ -1240,7 +1240,7 @@ function react(g, v, joint, dir, dmg, blocked){
   const group = head ? [0] : arm||shoulder ? (joint<=5?[3,4,5]:[6,7,8]) : leg ? (joint<=11?[10,11]:[13,14]) : [0,1,3,6];
   if (f.bigliam) {
     const heavy = clamp(dmg/(blocked?8:20) + .08, .08, .4);
-    push('slide', (leg?.04:arm?.03:.08)*heavy*(blocked?.4:1), .22);
+    push('slide', (leg?.08:arm?.06:.16)*heavy*(blocked?.4:1), .44);
     if (!blocked) {
       if (head) { push('snapGoal', .04*heavy, .08); push('leanGoal', .03*heavy, .08); }
       else if (!leg && !arm) push('leanGoal', (shoulder?.035:.05)*heavy, .08);
@@ -1282,12 +1282,12 @@ function throwOpponent(g,i,d,power){
   const l=Math.hypot(d[0],d[1])||1, side=d[0]/l, ahead=d[1]/l;
   const dir=add(mul(r,side), mul(fw,ahead));
   const up=.45 + Math.max(0,-ahead)*.55;   // going behind you means going over you
-  const resist=(v.bigliam?.22:1)*rulesOf(g).knockbackForce;
+  const resist=(v.bigliam?.44:1)*rulesOf(g).knockbackForce;
   g.grips=g.grips.filter(k=>k.by!==i);
   knockDown(g,1-i,1.5); if(!v.chudley||v.chudFall){v.down=1.5;v.flung=.9*resist;} v.grounded=false; v.thrownFall=true;
   for (let j=0;j<15;j++) {
     const high = j<=8 ? 1 : .55, lift = j<=8 ? up : up*.8+.2;
-    v.v[j]=[v.v[j][0]+dir[0]*2.6*power*high*resist*(me.style==='tkd'?.72:1), v.v[j][1]+lift*3.2*power*(v.bigliam?.4:1)*rulesOf(g).knockbackForce, v.v[j][2]+dir[2]*2.6*power*high*resist*(me.style==='tkd'?.72:1)];
+    v.v[j]=[v.v[j][0]+dir[0]*2.6*power*high*resist*(me.style==='tkd'?.72:1), v.v[j][1]+lift*3.2*power*(v.bigliam?.6:1)*rulesOf(g).knockbackForce, v.v[j][2]+dir[2]*2.6*power*high*resist*(me.style==='tkd'?.72:1)];
   }
   hurt(g,1-i,Math.round(7*power),'throw',v.p[1]);
 }
@@ -2136,11 +2136,11 @@ function crateContact(g,p){const fl=p.flight,i=1-fl.by,opp=g.fighters[i],centre=
 function crateImpact(g,p,i,joint){const v=1-i,opp=g.fighters[v],q=opp.p[joint],dir=[p.flight.dx,p.flight.dz];if((joint===1||joint===2)&&crateHeld(g,v)){crateShield(g,v,'env:throw',p.flight.turn);warehouseBreak(g,p,i);return;}let blocked=joint>=3&&joint<=8&&crateArmBlocking(g,v,joint);if(g.run[v].ground==='cover')blocked=true;const dmg=Math.max(1,Math.round((blocked?8:20)*p.flight.power));hurt(g,v,dmg,blocked?'block':'crate',q,false,'env:throw',p.flight.turn,blocked,joint);const hit=Object.assign(g.events.at(-1),{by:i,joint,dir:[dir[0],0,dir[1]]});const impact=hit.impactDamage??hit.dmg;if(!hit.gearAbsorbed&&!hit.iron){
  // Give the projectile the same direct joint/body impulse as a strong strike,
  // in addition to its existing balance loss, stagger and stance knockback.
- const imp=5.5*rulesOf(g).attackForce*clamp(impact/(blocked?8:20),0,1.5)*(blocked?.35:1)*(unstoppable(g,v)?.2:1)*(opp.bigliam?.14:1),pushDir=[dir[0],0,dir[1]];
+ const imp=5.5*rulesOf(g).attackForce*clamp(impact/(blocked?8:20),0,1.5)*(blocked?.35:1)*(unstoppable(g,v)?.2:1)*(opp.bigliam?.28:1),pushDir=[dir[0],0,dir[1]];
  opp.v[joint]=add(opp.v[joint],mul(pushDir,imp*.8));
  for(const j of [1,2,0])opp.v[j]=add(opp.v[j],mul(pushDir,imp*.18));
  for(let j=0;j<15;j++)if(!jointMissing(opp,j))opp.p[j]=add(opp.p[j],mul(pushDir,imp*DT*.12));
- react(g,v,joint,dir,impact,blocked);if(!blocked&&!unstoppable(g,v)){opp.bal-=impact*2;opp.daze=Math.max(opp.daze,.18);const push=1.2*rulesOf(g).knockbackForce*(opp.bigliam?.14:1);opp.slide=[opp.slide[0]+dir[0]*push,opp.slide[1]+dir[1]*push];if(opp.bal<=0)knockDown(g,v,1.2);}}warehouseBreak(g,p,i);}
+ react(g,v,joint,dir,impact,blocked);if(!blocked&&!unstoppable(g,v)){opp.bal-=impact*2;opp.daze=Math.max(opp.daze,.18);const push=1.2*rulesOf(g).knockbackForce*(opp.bigliam?.28:1);opp.slide=[opp.slide[0]+dir[0]*push,opp.slide[1]+dir[1]*push];if(opp.bal<=0)knockDown(g,v,1.2);}}warehouseBreak(g,p,i);}
 function warehouseStep(g){
  const props=g.props||(g.props=warehouseProps());
  for(let i=0;i<2;i++){const f=g.fighters[i];if(f.fell)continue;const q=warehousePush(f.x,f.z,.28);f.x=q[0];f.z=q[1];for(let j=0;j<15;j++){if(jointMissing(f,j))continue;const p=f.p[j],v=f.v[j],q=warehousePush(p[0],p[2],j===0?.14*headScale(f):j===1||j===2?.17:.09,p[1]),dx=q[0]-p[0],dz=q[1]-p[2],d=Math.hypot(dx,dz);if(d>1e-6){p[0]=q[0];p[2]=q[1];const inward=(v[0]*dx+v[2]*dz)/d;if(inward<0){v[0]-=inward*dx/d;v[2]-=inward*dz/d;}const inwardSlide=(f.slide[0]*dx+f.slide[1]*dz)/d;if(j<=2&&inwardSlide<0){f.slide[0]-=inwardSlide*dx/d;f.slide[1]-=inwardSlide*dz/d;}}}
@@ -2398,7 +2398,7 @@ function collide(g, vel){
       if(opp.kelly&&opp.kellyPhase===2&&joint===0)dmg*=.35;
       const solid=unstoppable(g,1-i);
       if(run.assist==='rocket')dmg=blocked?6:30;
-      const raw=dmg, holding=g.grips.some(k=>k.by===1-i), heavy=opp.bigliam?.14:1;
+      const raw=dmg, holding=g.grips.some(k=>k.by===1-i), heavy=opp.bigliam?.28:1;
       if (holding) dmg=dmg*.6-1;   // braced against the person they are holding
       dmg=Math.max(1,Math.round(dmg));
       hurt(g,1-i,dmg,blocked?'block':(L.arm?'punch':L.head?'headbutt':L.knee?'knee':'kick'),q,false,n,undefined,blocked,joint);
@@ -2439,14 +2439,14 @@ function collide(g, vel){
         if (opp.bigliam) { opp.daze=Math.max(opp.daze,.03+dmg*.002); opp.bal-=dmg*(holding?.5:.7); }
         else { opp.daze=Math.max(opp.daze,.12+dmg*.008); opp.bal-=dmg*(holding?1.6:3.2); }
       }
-      if(tk&&!blocked&&!solid&&!brace){const boost=tk.push*(run.power??1)*rulesOf(g).knockbackForce*(opp.bigliam?.14:1);if(!opp.chudley||opp.chudFall){opp.slide=[opp.slide[0]+kx/kl*boost,opp.slide[1]+kz/kl*boost];if(run.tk==='puntKick')for(const j of [0,1,2,9,12])opp.v[j]=add(opp.v[j],[kx/kl*boost,0,kz/kl*boost]);}if(run.tk==='sweepKick')opp.bal-=18;}
+      if(tk&&!blocked&&!solid&&!brace){const boost=tk.push*(run.power??1)*rulesOf(g).knockbackForce*(opp.bigliam?.28:1);if(!opp.chudley||opp.chudFall){opp.slide=[opp.slide[0]+kx/kl*boost,opp.slide[1]+kz/kl*boost];if(run.tk==='puntKick')for(const j of [0,1,2,9,12])opp.v[j]=add(opp.v[j],[kx/kl*boost,0,kz/kl*boost]);}if(run.tk==='sweepKick')opp.bal-=18;}
       if (arm && !blocked && raw>=5) g.grips=g.grips.filter(k=>!(k.by===1-i && LIMBS[k.limb].parts.includes(joint)));
       if(run.tk==='sweepKick'&&!blocked&&!solid&&!brace&&joint>=9&&!opp.ko&&!goblinBraced(g,1-i)){
         if(opp.bal<=TK_SWEEP_DOWN_BAL&&!opp.chudley){knockDown(g,1-i,1.35);g.grips=g.grips.filter(k=>k.by!==1-i);}
         else if(opp.down<=0){const was=kneeling(opp);opp.kneel=Math.max(opp.kneel,1.25);opp.kneeCd=Math.max(opp.kneeCd,2.6);opp.kneeSide=joint<=11?-1:1;g.grips=g.grips.filter(k=>k.by!==1-i);if(!was)g.events.push({victim:1-i,dmg:0,kind:'kneel',at:q.slice(),step:g.step});}
       }
       if ((run.ground==='sweepUp' || run.counter==='cSweep') && joint>=9) { knockDown(g,1-i,1.35); g.grips=g.grips.filter(k=>k.by!==1-i);
-        const sx=-me.fz, sz=me.fx; for (const j of [10,11,13,14]) opp.p[j]=add(opp.p[j],mul([sx*2.6*DT,1.4*DT,sz*2.6*DT],(opp.bigliam?.14:1)*rulesOf(g).attackForce)); }
+        const sx=-me.fz, sz=me.fx; for (const j of [10,11,13,14]) opp.p[j]=add(opp.p[j],mul([sx*2.6*DT,1.4*DT,sz*2.6*DT],(opp.bigliam?.28:1)*rulesOf(g).attackForce)); }
       if (!brace && !opp.chudley && !(opp.bigliam && !blocked && !solid && dmg>=critThreshold(g) && canCrit(g,i)) && opp.bal<=0) { knockDown(g,1-i,1.2); g.grips=g.grips.filter(k=>k.by!==1-i); }
       if (!blocked && !solid && dmg>=critThreshold(g) && canCrit(g,i)) {
         g.crit[i]=g.turn; statFracture(g,i); hit.crit=true;
@@ -2487,8 +2487,8 @@ function blowAway(g,i,joint,dir){
  g.grips=[];
  if(f.bigliam&&!f.ko){
   // A fracture never initiates a fall for Liam. Preserve existing grounded states.
-  f.bal=Math.max(f.bal,45); f.slide=[dir[0]*1.05, dir[1]*1.05];
-  for (let j=0;j<15;j++) f.p[j]=add(f.p[j], [dir[0]*1.65*DT,0,dir[1]*1.65*DT]);
+  f.bal=Math.max(f.bal,45); f.slide=[dir[0]*2.1, dir[1]*2.1];
+  for (let j=0;j<15;j++) f.p[j]=add(f.p[j], [dir[0]*3.3*DT,0,dir[1]*3.3*DT]);
   return;
  }
  knockDown(g,i,1.4); f.grounded=true;    // the fall itself adds no damage on top
@@ -2565,7 +2565,7 @@ function endTurn(g){
     // a ring-out that ends the match leaves the loser where they are
     if (finished[0]||finished[1]) g.fighters.forEach((f,i)=>{ if(f.hp<=0 && !f.ko) knockOut(g,i); });
     else if(!revived){ const keep=g.fighters.map(f=>[f.hp,f.sta,f.meter,f.unTurn,f.outfit,f.hatLost,f.hpMax,f.assistHeadgear,f.medalLost,f.tkNext]), fresh=newGame(g.arena, g.fighters.map(f=>f.style),g.rules).fighters;
-      fresh.forEach((f,i)=>[f.hp,f.sta,f.meter,f.unTurn,f.outfit,f.hatLost,f.hpMax,f.assistHeadgear,f.medalLost,f.tkNext]=keep[i]); fresh.forEach((f,i)=>{if(g.fighters[i].bossId)configureBoss(f,g.fighters[i].bossId);}); g.fighters=fresh; g.grips=[]; g.lock=null; }
+      fresh.forEach((f,i)=>[f.hp,f.sta,f.meter,f.unTurn,f.outfit,f.hatLost,f.hpMax,f.assistHeadgear,f.medalLost,f.tkNext]=keep[i]); fresh.forEach((f,i)=>{if(g.fighters[i].bossId){const hpMax=f.hpMax;configureBoss(f,g.fighters[i].bossId);if(f.bigliam)f.hpMax=hpMax;}}); g.fighters=fresh; g.grips=[]; g.lock=null; }
   }
   // Four outer bands disappear after each completed fifth of the scheduled match.
   if(g.arena==='showdown'&&(g.showdownStage||0)<4&&g.turn%showdownInterval(g)===0&&(g.practice||g.fighters.every(f=>f.hp>0))){
@@ -2576,7 +2576,7 @@ function endTurn(g){
   // practice: whoever went off the roof is put back
   if (g.practice && g.fighters.some(f=>f.fell)) {
     const keep=g.fighters.map(f=>[f.hp,f.sta,f.meter,f.unTurn,f.outfit,f.hatLost,f.hpMax,f.assistHeadgear,f.medalLost,f.tkNext]), fresh=newGame(g.arena, g.fighters.map(f=>f.style),g.rules).fighters;
-    fresh.forEach((f,i)=>[f.hp,f.sta,f.meter,f.unTurn,f.outfit,f.hatLost,f.hpMax,f.assistHeadgear,f.medalLost,f.tkNext]=keep[i]); fresh.forEach((f,i)=>{if(g.fighters[i].bossId)configureBoss(f,g.fighters[i].bossId);}); g.fighters=fresh; g.grips=[]; g.lock=null;
+    fresh.forEach((f,i)=>[f.hp,f.sta,f.meter,f.unTurn,f.outfit,f.hatLost,f.hpMax,f.assistHeadgear,f.medalLost,f.tkNext]=keep[i]); fresh.forEach((f,i)=>{if(g.fighters[i].bossId){const hpMax=f.hpMax;configureBoss(f,g.fighters[i].bossId);if(f.bigliam)f.hpMax=hpMax;}}); g.fighters=fresh; g.grips=[]; g.lock=null;
   }
   const assist=g.assist,player=g.fighters[0];
   if(assist?.id==='egg'){
@@ -2632,7 +2632,7 @@ function tick(g){
       knockDown(g,1-i,1.4);
       // let go so nothing holds them up, and drive the upper body into the floor
       g.grips=g.grips.filter(k=>k.by!==i); g.run[i].slammed=true; v.flung=v.bigliam?.15:.35;
-      for (let j=0;j<=8;j++) v.v[j]=add(v.v[j], mul([fw[0]*1.8*power*(v.bigliam?.22:1), -3.8*power*(v.bigliam?.6:1), fw[2]*1.8*power*(v.bigliam?.22:1)],rulesOf(g).knockbackForce));
+      for (let j=0;j<=8;j++) v.v[j]=add(v.v[j], mul([fw[0]*1.8*power*(v.bigliam?.44:1), -3.8*power*(v.bigliam?.6:1), fw[2]*1.8*power*(v.bigliam?.44:1)],rulesOf(g).knockbackForce));
       v.slam={dmg:Math.round(18*power),statKey:"throw",statTurn:g.turn,age:0};
     }
   }
@@ -3295,7 +3295,7 @@ function tourDevSpecial(id){
 }
 function chudOpponent(level){return {name:'Chudley',baseName:'Chudley',boss:true,bossId:'chudley',dialogue:'',ability:'Towering reach. Break his legs’ balance to bring him to his knees; only a fracture while kneeling floors him. Escape his grabs before the next turn.',style:'kick',arena:'inferno',level,outfit:cleanOutfit({skin:'#f6c9a8',head:'bucket',shirt:'long',legs:'jeans',hands:'none',headColor:'#e8a5ec',shirtColor:'#e8a5ec',legsColor:'#6440ef',accentColor:'#ffffff'})};}
 function kellyOpponent(level){return {name:'Kelly',baseName:'Kelly',boss:true,bossId:'kelly',dialogue:'',ability:'A seemingly ordinary kickboxer. Something changes at half health.',style:'kick',arena:'inferno',level,outfit:cleanOutfit({skin:'#f5d8c5',head:'cap',shirt:'hoodie',legs:'cargo',hands:'none',headColor:'#c89b62',shirtColor:'#c89b62',legsColor:'#243b32',accentColor:'#ffffff'})};}
-function bigLiamOpponent(level){return {name:'Big Liam',baseName:'Big Liam',boss:true,bossId:'bigliam',dialogue:'',ability:'A colossal wrestler with 150 health. Sweeps force him to one knee instead of flooring him; ordinary leg strikes cannot buckle him. Fractures push him back without flooring him. He barely travels when thrown.',style:'wres',arena:'inferno',level,outfit:cleanOutfit({skin:'#edc8e9',head:'bandana',shirt:'tee',legs:'track',hands:'fingerless',headColor:'#ff1010',shirtColor:'#101010',legsColor:'#101010',handsColor:'#c72828',accentColor:'#ff1010'})};}
+function bigLiamOpponent(level){return {name:'Big Liam',baseName:'Big Liam',boss:true,bossId:'bigliam',dialogue:'',ability:'A colossal wrestler with 135 base health. Sweeps force him to one knee instead of flooring him; ordinary leg strikes cannot buckle him. Fractures push him back without flooring him. He resists knockback and travels less than ordinary fighters when thrown.',style:'wres',arena:'inferno',level,outfit:cleanOutfit({skin:'#edc8e9',head:'bandana',shirt:'tee',legs:'track',hands:'fingerless',headColor:'#ff1010',shirtColor:'#101010',legsColor:'#101010',handsColor:'#c72828',accentColor:'#ff1010'})};}
 function tourOpponent(index,total,levels,used){
  if(index===total-1)return tourPick([chudOpponent,kellyOpponent,bigLiamOpponent])(levels[index]);
  if(index<total-1&&Math.random()<.2){const special=tourSpecial(index,levels,used);if(special)return special;}
@@ -3357,7 +3357,7 @@ function dailyRecords(owner=tourOwner()){const local=dailyLocal(owner);return ow
 function dailyRecord(date,owner=tourOwner()){return dailyRecords(owner)[date]||null;}
 function dailyProfileRender(){const records=Object.values(dailyRecords()),wins=records.filter(r=>r.won).length,high=records.reduce((m,r)=>Math.max(m,r.score||0),0);const host=$(profile.uid?'accountDailyStats':'guestDailyStats');host.replaceChildren(...[['Daily Fights attempted',records.length],['Daily Fight Wins',wins],['Daily Fight Win Rate',records.length?Math.round(wins/records.length*100)+'%':'—'],['Highest Daily Fight Score',high]].map(([label,value])=>{const d=document.createElement('div'),b=document.createElement('strong'),s=document.createElement('small');b.textContent=value;s.textContent=label;d.append(b,s);return d;}));}
 function dailyFinish(){if(!daily||daily.result||phase!=='over')return;const result=dailyScore(G,history.length);daily.result=result;const owner=daily.owner,date=daily.challenge.date;if(!dailyRecord(date,owner)){dailySave(owner,date,result);if(owner===profile.uid){profileQueueResult('daily_'+DAILY_VERSION+'_'+date,{mode:'daily',date,record:result});if(result.won)dailyAutoSubmit(date,owner);}}dailyProfileRender();}
-function dailyApplyBoss(g,id){const f=g.fighters[1];Sim.configureBoss(f,id);f.hp=f.hpMax=rulesOf(g).health+(id==='bigliam'?50:0);}
+function dailyApplyBoss(g,id){const f=g.fighters[1];Sim.configureBoss(f,id);f.hp=f.hpMax=rulesOf(g).health+(id==='bigliam'?35:0);}
 function dailyStart(){if(profile.busy||dailyBusy||!dailyPreview)return;const d=dailyPreview;if(d.date!==dailyDate()){dailyMenu();$('dailyStatus').textContent='A new daily fight is available.';return;}const style=d.category==='Boss'?$('dailyStyle').value:d.style;daily={challenge:d,owner:tourOwner(),style,assist:d.category==='Boss'?dailyChoice:null,result:null};tournament=null;$('foe').value='cpu';$('style').value='both';$('fs0').value=style;$('fs1').value=d.opponent.style;$('lv1').value=d.opponent.level;$('arena').value=d.opponent.arena;NAME[0]=profile.username||'AKA';NAME[1]=d.opponent.name;newFight();show(null);}
 function dailyRetry(){if(!daily)return;daily.result=null;newFight();show(null);}
 function dailyRuleLabels(r){return ruleFields.filter(([k])=>r[k]!==RULE_DEFAULTS[k]).map(([k,label])=>label+': '+({true:'On',false:'Off',big:'Big',small:'Small',one:'One arm',none:'No arms'}[String(r[k])]||r[k])+(['damage','attackForce','knockbackForce'].includes(k)?'×':''));}
