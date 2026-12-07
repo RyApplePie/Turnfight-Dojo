@@ -628,7 +628,7 @@ h1,h2,h3{margin:0}
 </div></section>
 <div id="results" hidden>
  <div id="rbig"></div><div id="resultBottom"><div id="band"><div id="rmsg"></div><div id="resultMeta"></div></div>
- <nav><button class="arc primary" id="rematch">Rematch</button><button class="arc" id="watch">Watch replay</button><button class="arc" id="rarena">Change arena</button><button class="arc" id="resultStats" aria-expanded="false" aria-controls="matchStatsPanel">Stats</button><button class="arc" id="dailyResultButton" hidden>Daily score</button><button class="arc" id="rtitle">Title</button></nav></div>
+ <nav><button class="arc" id="dailyResultButton" hidden>View daily score</button><button class="arc primary" id="rematch">Rematch</button><button class="arc" id="watch">Watch replay</button><button class="arc" id="rarena">Change arena</button><button class="arc" id="resultStats" aria-expanded="false" aria-controls="matchStatsPanel">Stats</button><button class="arc" id="rtitle">Title</button></nav></div>
  <section id="matchStatsPanel" hidden aria-label="Match statistics"><div class="matchStatsCard"><div class="matchStatsHeader"><h2>Match statistics</h2><button id="closeMatchStats" aria-label="Close statistics">✕</button></div><div id="matchStatsNames"></div><div id="matchStatsRows"></div><small id="matchStatsNote"></small><button class="arc" id="backMatchStats">Back to results</button></div></section>
 </div>
 <section class="screen" id="helpbox" hidden aria-label="How to play"><div id="help">
@@ -686,7 +686,7 @@ const armMissing=(f,n)=>f?.arms==='none'||(f?.arms==='one'&&n==='lh');
 const jointMissing=(f,j)=>((j===4||j===5)&&armMissing(f,'lh'))||((j===7||j===8)&&armMissing(f,'rh'));
 const headScale=f=>f?.headScale||1;
 const ASSISTS={
- headgear:{name:'Headgear',icon:'⬡',desc:'First fracture anywhere deals only 1 damage, with no impact knockback. Headgear breaks off.'},
+ headgear:{name:'Headgear',icon:'⬡',desc:'First fracture anywhere deals 0 damage, with no impact knockback. Headgear breaks off.'},
  energy:{name:'Energy Bar',icon:'ϟ',desc:'Start with +30 maximum HP and 50 temporary stamina overcharge.'},
  spiked:{name:'Spiked Drink',icon:'◉',desc:'Opponent skips their first two turns.'},
  supplements:{name:'Supplements',icon:'✦',desc:'Unstoppable on turns 3, 6, 9 and every third turn thereafter.'},
@@ -694,13 +694,17 @@ const ASSISTS={
  mouthguard:{name:'Mouth Guard',icon:'▰',desc:'Incoming attacks deal a maximum of 15 HP damage each.'},
  manual:{name:'Training Manual',icon:'▤',desc:'Every fourth turn, see the opponent’s committed action before planning yours.'},
  stuffed:{name:'Stuffed Gloves',icon:'◆',desc:'Punches deal 40% more damage.'},
- egg:{name:'Boiled Egg',icon:'◉',desc:'Recover 35% of damage taken at the end of the following turn, if you take no damage on that turn.'},
+ spikedshoes:{name:'Spiked Shoes',icon:'✧',desc:'All kick damage is increased by 40%.'},
+ faketeeth:{name:'Fake Teeth',icon:'▥',desc:'Heal for 30% of actual damage dealt, up to maximum HP.'},
+ superglue:{name:'Superglue',icon:'⛓',desc:'Damage and impact cannot break your grabs. Deliberate escapes, releases and throws still work.'},
+ ragebait:{name:'Ragebait',icon:'✹',desc:'After a successful taunt, deal double damage and receive 25% more damage on the next turn.'},
+ egg:{name:'Boiled Egg',icon:'◉',desc:'Recover 50% of damage taken at the end of the following turn, if you take no damage on that turn.'},
  turtle:{name:'Turtle Shell',icon:'⬟',desc:'Take 50% less damage while downed or on one knee.'},
  farewell:{name:'Farewell',icon:'✝',active:true,desc:'Once per fight: if you are knocked out this turn, instantly knock out your opponent and win despite being down.'},
  never:{name:'Never Punished',icon:'⊘',desc:'The opponent cannot use counter moves.'},
  steroids:{name:'Steroids',icon:'✚',active:true,desc:'Activate once: deal 50% more attack damage for the rest of the fight, but lose 4 HP at the end of each turn.'},
  gloves:{name:'Sparring Gloves',icon:'◆',desc:'Successfully blocked damage heals you instead, up to 5 HP per block.'},
- iron:{name:'Iron Defense',icon:'⬢',active:true,desc:'One turn of total damage immunity. Incoming attacks grant a counter.'},
+ iron:{name:'Iron Defense',icon:'⬢',active:true,desc:'One turn of total damage immunity. Incoming attacks grant a counter. Reusable every 8 turns.'},
  rocket:{name:'Rocket Punch',icon:'➤',active:true,desc:'Rush up to 5 metres; a connecting punch deals 30 base damage to the target.'},
  c4:{name:'C4',icon:'✹',active:true,desc:'Blast: 12 base self damage, 30 base enemy damage within 2.2 metres; powerful knockback.'},
  banana:{name:'Banana Peel',icon:'⌁',active:true,desc:'Force the enemy down this turn. Reusable every 8 turns.'}
@@ -843,7 +847,7 @@ function techHit(g,i,o){
   const blocked = !o.noBlock && opp.down<=0 && ['lh','rh'].some(h=>!armMissing(opp,h)&&g.run[1-i].o.limbs[h].type==='block');
   let dmg=o.dmg*(run.power??1)*(blocked?(o.blockSoak??.5):1);if(opp.kelly&&opp.kellyPhase===2&&joint===0)dmg*=.35;
   const hx=opp.x-me.x, hz=opp.z-me.z, hl=Math.hypot(hx,hz)||1, dir=[hx/hl,0,hz/hl];
-  hurt(g,1-i,Math.max(1,Math.round(dmg)),blocked?'block':(o.kind||'punch'),at,TECH[run.tech]?.finale,'tech',g.turn,blocked||!!o.statBlocked,joint);
+  hurt(g,1-i,Math.max(1,Math.round(dmg)),blocked?'block':(o.kind||'punch'),at,TECH[run.tech]?.finale,'tech',g.turn,blocked||!!o.statBlocked,joint,o.kind);
   const hit=g.events[g.events.length-1];
   Object.assign(hit,{joint, by:i, limb:'rh', dir, tech:run.tech});
   if (hit.gearAbsorbed||unstoppable(g,1-i)) return hit;       // they shrug it off
@@ -851,7 +855,7 @@ function techHit(g,i,o){
   const brace=crit&&gentlemanBrace(g,1-i,joint);
   if (brace) { /* hat-breaking fracture absorbs the impact */ }
   else if (o.knock && !(blocked && o.blockStands) && !(opp.bigliam && crit)) {
-    g.grips=[];
+    impactBreakGrips(g,()=>true);
     knockDown(g,1-i,o.knock);
     const force=rulesOf(g).attackForce,push=(o.push??2.6)*(opp.bigliam?.28:1)*force;
     for (let j=0;j<15;j++) { const high=j<=8; opp.v[j]=add(opp.v[j], [dir[0]*push*(high?1:.35), (high?(o.lift??.8):.9)*(opp.bigliam?.33:1)*force, dir[2]*push*(high?1:.35)]); }
@@ -1372,7 +1376,7 @@ function applySpecial(g,i,run,can){
     const midAir = me.thrownFall && !me.grounded;
     const m = midAir ? 'up' : can.floor.includes(o.special) ? o.special : 'up';
     clear(); run.ground=m;
-    g.grips=g.grips.filter(k=>k.by!==i);
+    if(m==='up')impactBreakGrips(g,k=>k.by===i);else g.grips=g.grips.filter(k=>k.by!==i);
     if (m==='up') { if (!midAir) me.down=Math.min(me.down,.72); }
     else if (m==='kip') { me.down=.2; for (const j of [0,1,2,3,6,9,12]) me.v[j]=add(me.v[j],[0,j<=1?2.6:2,0]); me.x=me.p[2][0]; me.z=me.p[2][2]; }
     else {
@@ -1574,7 +1578,7 @@ function startTurn(g, orders){
   g.run.forEach((run,i)=>footwork(g,i,run));
   if(g.assist?.id==='supplements'&&g.turn%3===0){g.run[0].unstoppable=true;g.grips=g.grips.filter(k=>k.by===0);assistEvent(g,0,'UNSTOPPABLE');}
   if(g.assist?.id==='spiked'&&g.turn<=2){g.run[1]={o:defaultOrders(),done:{},aim:{},power:1};assistEvent(g,1,'TURN '+g.turn+' SKIPPED');}
-  if(active){const r=g.run[0];r.assist=active;if(active==='banana')g.assist.next=g.turn+8;else g.assist.used=true;
+  if(active){const r=g.run[0];r.assist=active;if(active==='banana'||active==='iron')g.assist.next=g.turn+8;else g.assist.used=true;
     if(active==='steroids')g.assist.steroidOn=true;
     if(active==='iron'){r.unstoppable=true;g.grips=g.grips.filter(k=>k.by===0);}
     if(active==='rocket'){r.rush={at:r.o.limbs.rh.part,follow:.48,speed:11,until:.83,left:5};delete r.dest;}
@@ -1987,7 +1991,7 @@ function step(g){
         const joint=f.p[0][1]<f.p[1][1]?0:1;
         hurt(g,i,f.slam.dmg,'floor',f.p[joint],f.slam.finale,f.slam.statKey||'throw',f.slam.statTurn??g.turn,false,joint);
         if (f.slam.finale) g.events[g.events.length-1].tech='piledriver';
-        if ((g.assist&&i===0?(g.events.at(-1).impactDamage??g.events.at(-1).dmg):rulesOf(g).damage===1?f.slam.dmg:g.events[g.events.length-1].dmg)>=critThreshold(g) && canCrit(g,1-i)) {
+        if (((g.assist&&i===0||g.assist?.id==='ragebait'&&g.assist.rageTurn===g.turn)?(g.events.at(-1).impactDamage??g.events.at(-1).dmg):rulesOf(g).damage===1?f.slam.dmg:g.events[g.events.length-1].dmg)>=critThreshold(g) && canCrit(g,1-i)) {
           g.crit[1-i]=g.turn; statFracture(g,1-i);
           const brace=gentlemanBrace(g,i,joint);
           detachHat(g,i,joint,[f.fx,f.fz]);
@@ -2209,11 +2213,12 @@ function fall(g,i){
   if(i===0&&reviveAssist(g,true))return;
   const f=g.fighters[i], ax=g.arena==='subway'?2:Math.abs(f.p[2][0])>Math.abs(f.p[2][2])?0:2, s=Math.sign(f.p[2][ax])||1;
   const at=f.p[2].slice(), dir=[0,0,0]; dir[ax]=s;if(g.arena==='showdown'){const d=Math.hypot(at[0],at[2])||1;dir[0]=at[0]/d;dir[2]=at[2]/d;}
+  const fatalRingOut=!g.practice&&f.hp>0;
   detachMedal(g,i);f.fell=true; f.ko=true; f.down=1e9; f.kneel=0; f.flung=0; f.slam=null; f.hp=g.practice?1:0;
   g.grips=[];
   // the whole body clears the ledge together
   for (let j=0;j<15;j++) { if(g.arena==='showdown'){f.v[j][0]+=dir[0]*2.4;f.v[j][2]+=dir[2]*2.4;}else f.v[j][ax]=s*Math.max(2.4, s*f.v[j][ax]); f.v[j][1]+=.8; }
-  g.events.push({victim:i, dmg:0, kind:'fall', at, dir, step:g.step});
+  g.events.push({victim:i, dmg:0, kind:'fall', at, dir, step:g.step,fatalRingOut});
   if(i===0)triggerFarewell(g);
 }
 
@@ -2245,11 +2250,13 @@ function elbowDrop(g,i){
   }
 }
 
+function glueGrip(g,k){return g.assist?.id==='superglue'&&k.by===0&&!k.dead&&g.fighters.every(f=>!f.ko&&!f.fell&&f.hp>0);}
+function impactBreakGrips(g,breaks){g.grips=g.grips.filter(k=>{if(!breaks(k))return true;if(!glueGrip(g,k))return false;k.glueImpactUntil=g.turn+1;return true;});}
 function solveGrips(g){
   for (const k of g.grips) {
     const a=g.fighters[k.by], b=g.fighters[1-k.by], h=LIMBS[k.limb].end;
     const d=sub(b.p[k.joint], a.p[h]), l=len(d)||1e-6;
-    if (l>.9) { k.dead=true; continue; }
+    if (l>.9 && !(glueGrip(g,k)&&k.glueImpactUntil>=g.turn)) { k.dead=true; continue; }
     if (l>k.rest) {
       const c=mul(d,(l-k.rest)/l);
       a.p[h]=add(a.p[h], mul(c,.6)); b.p[k.joint]=sub(b.p[k.joint], mul(c,.4));
@@ -2258,10 +2265,12 @@ function solveGrips(g){
   g.grips=g.grips.filter(k=>!k.dead);
 }
 
-function hurt(g,i,dmg,kind,at,fromFinale,statKey,statTurn,statBlocked,joint){
+function hurt(g,i,dmg,kind,at,fromFinale,statKey,statTurn,statBlocked,joint,attackKind){
   const attack=!['recoil','missed','ringout'].includes(kind)&&(kind!=='floor'||fromFinale||statKey);
   if(i===1&&attack&&g.assist?.id==='steroids'&&g.assist.steroidOn)dmg=Math.round(dmg*1.5);
   if(i===1&&g.assist?.id==='stuffed'&&(kind==='punch'||kind==='block')&&['lh','rh'].includes(statKey))dmg=Math.round(dmg*1.4);
+  if(i===1&&attack&&g.assist?.id==='spikedshoes'&&(kind==='kick'||attackKind==='kick'||kind==='block'&&['lf','rf'].includes(statKey)))dmg=Math.round(dmg*1.4);
+  if(!g.after&&g.assist?.id==='ragebait'&&g.assist.rageTurn===g.turn){if(i===1&&attack)dmg=Math.round(dmg*2);else if(i===0)dmg=Math.round(dmg*1.25);}
   if(rulesOf(g).damage!==1&&kind!=='ringout')dmg=Math.max(1,Math.round(dmg*rulesOf(g).damage));
   if (g.run?.[i]?.unstoppable && kind!=='ringout' && kind!=='recoil') dmg=Math.max(1,Math.round(dmg*UN_SOAK));
   const protectedByIron=i===0&&g.run?.[0]?.assist==='iron';
@@ -2269,7 +2278,7 @@ function hurt(g,i,dmg,kind,at,fromFinale,statKey,statTurn,statBlocked,joint){
   let heal=0;
   if(i===0&&g.assist?.id==='gloves'&&(kind==='block'||statBlocked)){heal=Math.max(0,Math.min(5,dmg,(g.fighters[i].hpMax||100)-g.fighters[i].hp));dmg=0;}
   const gear=kind!=='crate'&&statKey!=='env:throw'&&i===0&&g.assist?.id==='headgear'&&!g.assist.used&&Number.isInteger(joint)&&joint>=0&&joint<15&&kind!=='block'&&!statBlocked&&!g.run?.[i]?.unstoppable&&dmg>=critThreshold(g)&&canCrit(g,1-i);
-  if(gear){dmg=1;g.assist.used=true;g.crit[1-i]=g.turn;detachHat(g,i,0,assistDir(g,1));assistEvent(g,i,'HEADGEAR BROKEN');}
+  if(gear){dmg=0;g.assist.used=true;g.crit[1-i]=g.turn;detachHat(g,i,0,assistDir(g,1));assistEvent(g,i,'HEADGEAR BROKEN');}
   const impactDamage=dmg;
   if(i===0&&g.assist?.id==='turtle'&&(g.fighters[0].down>0||kneeling(g.fighters[0])))dmg=Math.round(dmg*.5);
   if(i===0&&g.assist?.id==='mouthguard'&&!['recoil','missed','ringout'].includes(kind)&&(kind!=='floor'||fromFinale||statKey))dmg=Math.min(15,dmg);
@@ -2278,12 +2287,17 @@ function hurt(g,i,dmg,kind,at,fromFinale,statKey,statTurn,statBlocked,joint){
   if (by.style==='wres' && !fromFinale && !['block','recoil','ringout','missed'].includes(kind)) by.meter=Math.min(FINALE_FULL, by.meter+dmg*FINALE_GAIN);
   const f=g.fighters[i], oldHp=f.hp; f.hp=Math.max(g.practice?1:0,f.kelly&&f.kellyPhase===1?(g.dailyVersion?f.hpMax*.5:50):0,f.hp-dmg+heal);
   if(i===0&&g.assist?.id==='egg'&&!g.after)g.assist.eggTaken=(g.assist.eggTaken||0)+Math.max(0,oldHp-f.hp);
+  const actual=Math.max(0,oldHp-f.hp);
+  if(actual>0&&!g.after&&g.assist?.id==='superglue')for(const k of g.grips)if(glueGrip(g,k))k.glueImpactUntil=g.turn+1;
+  if(i===1&&attack&&actual>0&&!g.after&&g.assist?.id==='faketeeth'&&!by.ko&&!by.fell&&by.hp>0){
+    const recovery=Math.max(0,Math.min(by.hpMax-by.hp,Math.round(actual*.30)));if(recovery>0){by.hp+=recovery;assistEvent(g,0,'FAKE TEETH · +'+recovery+' HP');}
+  }
   if(attack){
     const run=g.run?.[1-i];const key=statKey||(run?.tech||fromFinale?'tech':kind==='lock'?'lock':kind==='throw'?'throw':kind==='drop'?'drop':kind==='grapple'?'tech':'impact');
     statContact(g,1-i,key,statBlocked??kind==='block',dmg,Math.max(0,oldHp-f.hp),statTurn??g.turn);
   }
   if (kind==='block'&&f.sta<100) f.sta=Math.min(100,f.sta+BLOCK_REGEN);
-  g.events.push({victim:i, dmg, kind, at:at.slice(), step:g.step,impactDamage:impactDamage!==dmg?impactDamage:undefined,heal:heal||undefined,gearAbsorbed:gear||undefined,iron:protectedByIron||undefined});
+  g.events.push({victim:i, dmg, kind, at:at.slice(), step:g.step,impactDamage:impactDamage!==dmg?impactDamage:undefined,heal:heal||undefined,gearAbsorbed:gear||undefined,iron:protectedByIron||undefined,...(kind==='ringout'?{fatalRingOut:!g.practice&&oldHp>0&&f.hp<=0}:{})});
 }
 function knockDown(g,i,secs){
   const f=g.fighters[i]; if (f.down>0 || goblinBraced(g,i) || (f.chudley&&!f.chudFall&&!f.ko)) return;
@@ -2356,7 +2370,7 @@ function collide(g, vel){
           opp.kneel=Math.max(opp.kneel,1.25); opp.kneeCd=Math.max(opp.kneeCd,2.6);
           opp.kneeSide=joint>=9?(joint<=11?-1:1):(n==='lf'?-1:1);
           opp.bal=Math.max(opp.bal,45);
-          g.grips=g.grips.filter(k=>k.by!==1-i);
+          impactBreakGrips(g,k=>k.by===1-i);
           if(!was)g.events.push({victim:1-i,dmg:0,kind:'kneel',at:q.slice(),step:g.step});
         } else g.events.push({victim:1-i,dmg:0,kind:'sweepResisted',at:q.slice(),step:g.step});
         continue;
@@ -2404,7 +2418,7 @@ function collide(g, vel){
       hurt(g,1-i,dmg,blocked?'block':(L.arm?'punch':L.head?'headbutt':L.knee?'knee':'kick'),q,false,n,undefined,blocked,joint);
       // for the picture only: who hit, with what, and which way
       const hit=Object.assign(g.events[g.events.length-1], {joint, by:i, limb:n, dir:norm(vel[i][found.pj])});
-      if(rulesOf(g).damage!==1||hit.gearAbsorbed||hit.iron||g.assist?.id==='gloves'&&i===1||i===0&&['stuffed','steroids'].includes(g.assist?.id))dmg=hit.impactDamage??hit.dmg;
+      if(rulesOf(g).damage!==1||hit.gearAbsorbed||hit.iron||g.assist?.id==='gloves'&&i===1||i===0&&['stuffed','steroids','spikedshoes'].includes(g.assist?.id)||g.assist?.id==='ragebait'&&g.assist.rageTurn===g.turn)dmg=hit.impactDamage??hit.dmg;
       if(hit.iron)blocked=true;
       if (guarded) hit.guarded=true;
       if (low) hit.low=true;
@@ -2418,11 +2432,11 @@ function collide(g, vel){
       if (L.head) hurt(g,i,blocked?5:2,'recoil',me.p[0]);
       run.done[n]=true;
       if(hit.gearAbsorbed)continue; // headgear absorbs all direct impact force and fracture reaction
-      if (raw>=18 && !solid) g.grips=g.grips.filter(k=>k.by!==1-i);
+      if (raw>=18 && !solid) impactBreakGrips(g,k=>k.by===1-i);
       // a hard enough hit stops a lift before it happens
       const them=g.run[1-i];
       if (them.tech==='suplex' && !them.done.tech && !them.cancelled && !blocked && (g.events[g.events.length-1].dmg>=3 || LIMBS[n].head)) {
-        them.cancelled=true; g.grips=g.grips.filter(k=>k.by!==1-i);
+        them.cancelled=true; impactBreakGrips(g,k=>k.by===1-i);
         g.events.push({victim:1-i,dmg:0,kind:'cancel',at:q.slice(),step:g.step});
       }
       const brace=!blocked&&!solid&&dmg>=critThreshold(g)&&canCrit(g,i)&&gentlemanBrace(g,1-i,joint);
@@ -2440,14 +2454,14 @@ function collide(g, vel){
         else { opp.daze=Math.max(opp.daze,.12+dmg*.008); opp.bal-=dmg*(holding?1.6:3.2); }
       }
       if(tk&&!blocked&&!solid&&!brace){const boost=tk.push*(run.power??1)*rulesOf(g).knockbackForce*(opp.bigliam?.28:1);if(!opp.chudley||opp.chudFall){opp.slide=[opp.slide[0]+kx/kl*boost,opp.slide[1]+kz/kl*boost];if(run.tk==='puntKick')for(const j of [0,1,2,9,12])opp.v[j]=add(opp.v[j],[kx/kl*boost,0,kz/kl*boost]);}if(run.tk==='sweepKick')opp.bal-=18;}
-      if (arm && !blocked && raw>=5) g.grips=g.grips.filter(k=>!(k.by===1-i && LIMBS[k.limb].parts.includes(joint)));
+      if (arm && !blocked && raw>=5) impactBreakGrips(g,k=>k.by===1-i && LIMBS[k.limb].parts.includes(joint));
       if(run.tk==='sweepKick'&&!blocked&&!solid&&!brace&&joint>=9&&!opp.ko&&!goblinBraced(g,1-i)){
-        if(opp.bal<=TK_SWEEP_DOWN_BAL&&!opp.chudley){knockDown(g,1-i,1.35);g.grips=g.grips.filter(k=>k.by!==1-i);}
-        else if(opp.down<=0){const was=kneeling(opp);opp.kneel=Math.max(opp.kneel,1.25);opp.kneeCd=Math.max(opp.kneeCd,2.6);opp.kneeSide=joint<=11?-1:1;g.grips=g.grips.filter(k=>k.by!==1-i);if(!was)g.events.push({victim:1-i,dmg:0,kind:'kneel',at:q.slice(),step:g.step});}
+        if(opp.bal<=TK_SWEEP_DOWN_BAL&&!opp.chudley){knockDown(g,1-i,1.35);impactBreakGrips(g,k=>k.by===1-i);}
+        else if(opp.down<=0){const was=kneeling(opp);opp.kneel=Math.max(opp.kneel,1.25);opp.kneeCd=Math.max(opp.kneeCd,2.6);opp.kneeSide=joint<=11?-1:1;impactBreakGrips(g,k=>k.by===1-i);if(!was)g.events.push({victim:1-i,dmg:0,kind:'kneel',at:q.slice(),step:g.step});}
       }
-      if ((run.ground==='sweepUp' || run.counter==='cSweep') && joint>=9) { knockDown(g,1-i,1.35); g.grips=g.grips.filter(k=>k.by!==1-i);
+      if ((run.ground==='sweepUp' || run.counter==='cSweep') && joint>=9) { knockDown(g,1-i,1.35); impactBreakGrips(g,k=>k.by===1-i);
         const sx=-me.fz, sz=me.fx; for (const j of [10,11,13,14]) opp.p[j]=add(opp.p[j],mul([sx*2.6*DT,1.4*DT,sz*2.6*DT],(opp.bigliam?.28:1)*rulesOf(g).attackForce)); }
-      if (!brace && !opp.chudley && !(opp.bigliam && !blocked && !solid && dmg>=critThreshold(g) && canCrit(g,i)) && opp.bal<=0) { knockDown(g,1-i,1.2); g.grips=g.grips.filter(k=>k.by!==1-i); }
+      if (!brace && !opp.chudley && !(opp.bigliam && !blocked && !solid && dmg>=critThreshold(g) && canCrit(g,i)) && opp.bal<=0) { knockDown(g,1-i,1.2); impactBreakGrips(g,k=>k.by===1-i); }
       if (!blocked && !solid && dmg>=critThreshold(g) && canCrit(g,i)) {
         g.crit[i]=g.turn; statFracture(g,i); hit.crit=true;
         blowAway(g,1-i,joint,[kx/kl,kz/kl]);
@@ -2484,7 +2498,7 @@ function blowAway(g,i,joint,dir){
  if(goblinBraced(g,i))return;
  const f=g.fighters[i];
  if(f.chudley&&!f.ko){if(!f.chudWasKneeling){if(joint>=9)chudKneel(g,i,joint);return;}f.chudFall=true;}
- g.grips=[];
+ impactBreakGrips(g,()=>true);
  if(f.bigliam&&!f.ko){
   // A fracture never initiates a fall for Liam. Preserve existing grounded states.
   f.bal=Math.max(f.bal,45); f.slide=[dir[0]*2.1, dir[1]*2.1];
@@ -2581,11 +2595,12 @@ function endTurn(g){
   const assist=g.assist,player=g.fighters[0];
   if(assist?.id==='egg'){
     const taken=assist.eggTaken||0,pending=assist.eggPending||0;
-    if(!taken&&pending&&!player.ko&&!player.fell&&player.hp>0){const heal=Math.max(0,Math.min(player.hpMax-player.hp,Math.round(pending*.35)));if(heal){player.hp+=heal;assistEvent(g,0,'BOILED EGG · +'+heal+' HP');}}
+    if(!taken&&pending&&!player.ko&&!player.fell&&player.hp>0){const heal=Math.max(0,Math.min(player.hpMax-player.hp,Math.round(pending*.5)));if(heal){player.hp+=heal;assistEvent(g,0,'BOILED EGG · +'+heal+' HP');}}
     assist.eggPending=taken;assist.eggTaken=0;
   }
   if(assist?.id==='steroids'&&assist.steroidOn&&!player.ko&&!player.fell&&player.hp>0){const loss=Math.min(4,player.hp);player.hp-=loss;assistEvent(g,0,'STEROIDS · −'+loss+' HP');if(player.hp<=0)knockOut(g,0);}
   if(assist?.id==='never')g.fighters[1].counter=null;
+  if(assist?.id==='ragebait'){assist.rageTurn=assist.ragePending===g.turn+1?g.turn+1:0;delete assist.ragePending;}
   g.run=null; g.turn++;
   const [a,b]=g.fighters;
   if (!g.practice && (a.hp<=0||b.hp<=0||g.turn>rulesOf(g).turnLimit)) g.over = g.assist?.farewellWon ? {winner:0,reason:'farewell'} : a.hp===b.hp ? {winner:-1} : {winner:a.hp>b.hp?0:1};
@@ -2609,6 +2624,7 @@ function tick(g){
   if(!rulesOf(g).stamina)g.fighters.forEach(f=>f.sta=100);
   if (!g.run) return false;
   if (g.after) { step(g); return true; }
+  if(g.step===Math.floor(TURN_STEPS/2)&&g.assist?.id==='ragebait'&&g.run[0].taunt&&canTaunt(g,0)&&g.fighters[0].hp>0){g.assist.ragePending=g.turn+1;assistEvent(g,0,'RAGEBAIT · NEXT TURN');}
   if(g.step===0&&g.run[0]?.assist){const id=g.run[0].assist;
    if(id==='banana'){g.run[1]={o:defaultOrders(),done:{},aim:{},power:1,rest:true};forceAssistDown(g,1,1.15,assistDir(g,0),1.3);assistEvent(g,1,'SLIPPED!');}
    if(id==='c4'){const dir=assistDir(g,0),a=g.fighters[0],b=g.fighters[1],nearby=Math.hypot(a.p[2][0]-b.p[2][0],a.p[2][2]-b.p[2][2])<=2.2;statAction(g,0,'assist:c4');hurt(g,0,12,'recoil',a.p[1]);forceAssistDown(g,0,1.0,[-dir[0],-dir[1]],2.4);if(nearby&&!b.ko){hurt(g,1,30,'explosion',b.p[1],false,'assist:c4');Object.assign(g.events.at(-1),{by:0,joint:1,dir:[dir[0],0,dir[1]]});forceAssistDown(g,1,1.4,dir,5.0);}assistEvent(g,0,'DETONATION!',true);}
@@ -3211,7 +3227,8 @@ const NAME=['AKA','AO'];
 // Tournament is a controller around the normal two-fighter simulation.
 const TOUR_LEVELS={challenger:['easy','easy','normal','normal'],combatant:['normal','normal','normal','hard','hard','hard'],champion:['normal','hard','hard','hard','hard','expert','expert','expert']};
 const TOUR_RARE_CHANCE=.05;
-const TOUR_NAMES=['Ash','Blaze','Cinder','Dusk','Echo','Flint','Grim','Haze','Jinx','Knox','Mako','Rook','Slate','Vex','Wolf','Zero'];
+const TOUR_BASE_NAMES=['Ash','Blaze','Cinder','Dusk','Echo','Flint','Grim','Haze','Jinx','Knox','Mako','Rook','Slate','Vex','Wolf','Zero'];
+ const TOUR_NAMES=[...TOUR_BASE_NAMES,'Ryan','Joe','Taylor','Little Liam','Harvey','Gurt','Barry','Alpha','Omega','You','The Reaper','Doom','Tenn','Kirk','Archibald','Dave'];
 let tournament=null;
 const TOUR_STYLE={kick:'Kickboxing',box:'Boxing',wres:'Wrestling',tkd:'Taekwondo'}, TOUR_ARENA={dojo:'Dojo',ring:'Boxing Ring',roof:'Rooftop',alley:'Alley',subway:'Subway',warehouse:'Warehouse',showdown:'Showdown',inferno:'Inferno Cage'};
 const tourOwner=()=>profile.uid||'guest';
@@ -3328,7 +3345,10 @@ const DAILY_VERSION='v1',DAILY_LIMIT=10,DAILY_ARENAS=['dojo','ring','roof','alle
 const DAILY_BOSS_ARENAS=[...DAILY_ARENAS,'inferno'];
 const DAILY_RULES={turnLimit:[30,100],health:[50,75,150,200],damage:[.5,1.5,2],attackForce:[.5,1.5,2],knockbackForce:[.5,1.5,2],stamina:[false],fractures:[false]};
 const DAILY_ITEMS=['headgear','energy','spiked','supplements','laststand','mouthguard','manual','stuffed','egg','turtle','farewell','never','steroids','gloves','iron','rocket','c4','banana'];
+const DAILY_NEW_ITEMS=['spikedshoes','faketeeth','superglue','ragebait'],DAILY_NEW_ITEMS_FROM='2026-12-08';
 let daily=null,dailyPreview=null,dailyChoice=null,dailyBoardCache=new Map(),dailyBusy=false;
+const dailyViewedScores=new Set(),dailyPendingSubmissions=new Map();let dailyMenuVisit=0;
+function dailyFirstScoreView(owner,date){const key='tfdojoDailyViewed:'+DAILY_VERSION+':'+owner+':'+date;if(dailyViewedScores.has(key))return false;try{if(localStorage.getItem(key)==='1')return false;localStorage.setItem(key,'1');}catch(e){}dailyViewedScores.add(key);return true;}
 const dailyDate=()=>new Date().toISOString().slice(0,10);
 function dailyGenerate(date){
  let hash=2166136261;for(const c of DAILY_VERSION+':'+date){hash=Math.imul(hash^c.charCodeAt(0),16777619)>>>0;}let state=hash;
@@ -3339,24 +3359,25 @@ function dailyGenerate(date){
  let opponent;
  if(category==='Boss'){opponent=pick([chudOpponent,kellyOpponent,bigLiamOpponent])(level);opponent.arena=pick(DAILY_BOSS_ARENAS);}
  else if(category==='Special'&&rand()<.65){const x=pick(TOUR_SPECIALS);opponent={name:x.name,style:pick(x.styles||DAILY_STYLES),arena,level,special:x.id,ability:x.ability,dialogue:x.dialogue,outfit:cleanOutfit(x.outfit)};}
- else {const palette=pick([['#35465b','#a7b7c4','#d6aa55'],['#632e40','#302b39','#c59a79'],['#41634f','#263934','#b6c8a4'],['#b06933','#34343d','#e0c187'],['#534367','#292b3b','#ac9ccf']]);opponent={name:pick(TOUR_NAMES),style:pick(DAILY_STYLES),arena,level,outfit:cleanOutfit({skin:pick(['#f6dfcf','#e9bca1','#d6a078','#a76d49','#754734','#482c22']),head:pick(['bald','bandana','cap','backcap','top','beanie','headband','bucket','cowboy']),face:pick(['none','none','none','blindfold','eyepatch','glasses']),shirt:pick(['none','vest','tee','suit','long','hoodie','jersey']),legs:pick(['boxers','shorts','jeans','fancy','track','cargo','camo']),hands:pick(['none','wraps','gloves','fingerless']),headColor:palette[1],shirtColor:palette[0],legsColor:palette[1],handsColor:palette[2],accentColor:palette[2]})};}
+ else {const palette=pick([['#35465b','#a7b7c4','#d6aa55'],['#632e40','#302b39','#c59a79'],['#41634f','#263934','#b6c8a4'],['#b06933','#34343d','#e0c187'],['#534367','#292b3b','#ac9ccf']]);opponent={name:pick(date>='2026-12-08'?TOUR_NAMES:TOUR_BASE_NAMES),style:pick(DAILY_STYLES),arena,level,outfit:cleanOutfit({skin:pick(['#f6dfcf','#e9bca1','#d6a078','#a76d49','#754734','#482c22']),head:pick(['bald','bandana','cap','backcap','top','beanie','headband','bucket','cowboy']),face:pick(['none','none','none','blindfold','eyepatch','glasses']),shirt:pick(['none','vest','tee','suit','long','hoodie','jersey']),legs:pick(['boxers','shorts','jeans','fancy','track','cargo','camo']),hands:pick(['none','wraps','gloves','fingerless']),headColor:palette[1],shirtColor:palette[0],legsColor:palette[1],handsColor:palette[2],accentColor:palette[2]})};}
  const rules=cleanRules(),keys=Object.keys(DAILY_RULES),count=category==='Special'?1+Math.floor(rand()*3):1+Math.floor(rand()*2);
  for(let i=0;i<count;i++){const key=take(keys);rules[key]=pick(DAILY_RULES[key]);}
  if(category==='Special'||category==='Boss'&&rand()<.30){const pool=[{head:'big'},{head:'small'},{arms:'one'}];if(category!=='Boss'&&style!=='box'&&opponent.style!=='box'&&opponent.style!=='wres'&&style!=='wres')pool.push({arms:'none'});if(rules.fractures)pool.push({glass:true});Object.assign(rules,pick(pool));}
- const items=[],pool=DAILY_ITEMS.filter(x=>x!=='headgear'||rules.fractures);if(category==='Boss')for(let i=0;i<3;i++)items.push(take(pool));
+ const items=[],pool=[...DAILY_ITEMS,...(date>=DAILY_NEW_ITEMS_FROM?DAILY_NEW_ITEMS:[])].filter(x=>x!=='headgear'||rules.fractures);if(category==='Boss')for(let i=0;i<3;i++)items.push(take(pool));
  return {date,category,style,opponent,rules,items};
 }
 function dailyScore(g,turns){const s=g.matchStats?.[0]||Sim.newMatchStats()[0],f=g.fighters[0],hp=Math.max(0,Math.round(f.hp)),max=Math.max(1,f.hpMax),accuracy=s.attempts?100*s.hits/s.attempts:0,won=g.over?.winner===0;
  const tier=(value,thresholds)=>thresholds.reduce((sum,[t,p])=>sum+(value>=t?p:0),0);
- const parts=[['Damage done',Math.round(s.damage*10)],['Health lost',-Math.round(500*(1-Math.min(1,hp/max)))],['Attacks blocked',s.blocks*25],['Fractures inflicted',s.fractures*100],['Accuracy bonus',tier(accuracy,[[25,50],[50,100],[75,150],[90,200]])],['Biggest hit bonus',tier(s.biggest,[[10,50],[20,100],[30,150],[40,200]])],['Speed bonus',Math.round(500*Math.max(0,1-turns/rulesOf(g).turnLimit))]];
- const subtotal=Math.max(0,parts.reduce((sum,p)=>sum+p[1],0)),score=Math.round(subtotal*(won?1:.5));return {score,won,turns,hp,max,accuracy:Math.round(accuracy),parts,subtotal};
+ const enemy=g.fighters[1],fatalRingOut=won&&enemy.hp<=0&&['dojo','roof','subway','showdown'].includes(g.arena)&&(g.events||[]).some(e=>e.victim===1&&e.fatalRingOut===true&&['fall','ringout'].includes(e.kind)),damage=fatalRingOut?enemy.hpMax:s.damage;
+ const parts=[[fatalRingOut?'Damage done (full enemy HP)': 'Damage done',Math.round(damage*10)],['Health lost',-Math.round(500*(1-Math.min(1,hp/max)))],['Attacks blocked',s.blocks*25],['Fractures inflicted',s.fractures*100],['Accuracy bonus',tier(accuracy,[[25,50],[50,100],[75,150],[90,200]])],['Biggest hit bonus',tier(s.biggest,[[10,50],[20,100],[30,150],[40,200]])],['Speed bonus',Math.round(1000*Math.max(0,1-turns/rulesOf(g).turnLimit))]];
+ const subtotal=Math.max(0,parts.reduce((sum,p)=>sum+p[1],0)),score=Math.round(subtotal*(won?1:.5)*(fatalRingOut?1.15:1));return {score,won,turns,hp,max,accuracy:Math.round(accuracy),parts,subtotal,fatalRingOut};
 }
 const dailyMemory={};function dailyLocal(owner){try{return {...(JSON.parse(localStorage.getItem('tfdojoDaily:'+DAILY_VERSION+':'+owner)||'{}')||{}),...dailyMemory[owner]};}catch(e){return {...dailyMemory[owner]};}}
 function dailySave(owner,date,record){const all=dailyLocal(owner);if(!all[date]){all[date]=record;dailyMemory[owner]=all;try{localStorage.setItem('tfdojoDaily:'+DAILY_VERSION+':'+owner,JSON.stringify(all));}catch(e){console.warn('Daily local save failed',e);}}return all[date];}
 function dailyRecords(owner=tourOwner()){const local=dailyLocal(owner);return owner===profile.uid?{...local,...(profile.data?.daily?.[DAILY_VERSION]||{})}:local;}
 function dailyRecord(date,owner=tourOwner()){return dailyRecords(owner)[date]||null;}
 function dailyProfileRender(){const records=Object.values(dailyRecords()),wins=records.filter(r=>r.won).length,high=records.reduce((m,r)=>Math.max(m,r.score||0),0);const host=$(profile.uid?'accountDailyStats':'guestDailyStats');host.replaceChildren(...[['Daily Fights attempted',records.length],['Daily Fight Wins',wins],['Daily Fight Win Rate',records.length?Math.round(wins/records.length*100)+'%':'—'],['Highest Daily Fight Score',high]].map(([label,value])=>{const d=document.createElement('div'),b=document.createElement('strong'),s=document.createElement('small');b.textContent=value;s.textContent=label;d.append(b,s);return d;}));}
-function dailyFinish(){if(!daily||daily.result||phase!=='over')return;const result=dailyScore(G,history.length);daily.result=result;const owner=daily.owner,date=daily.challenge.date;if(!dailyRecord(date,owner)){dailySave(owner,date,result);if(owner===profile.uid){profileQueueResult('daily_'+DAILY_VERSION+'_'+date,{mode:'daily',date,record:result});if(result.won)dailyAutoSubmit(date,owner);}}dailyProfileRender();}
+function dailyFinish(){if(!daily||daily.result||phase!=='over')return;const result=dailyScore(G,history.length);daily.result=result;const owner=daily.owner,date=daily.challenge.date;if(!dailyRecord(date,owner)){dailySave(owner,date,result);if(owner===profile.uid){profileQueueResult('daily_'+DAILY_VERSION+'_'+date,{mode:'daily',date,record:result});if(result.won){const key=owner+':'+date,pending=dailyAutoSubmit(date,owner);dailyPendingSubmissions.set(key,pending);pending.finally(()=>{if(dailyPendingSubmissions.get(key)===pending)dailyPendingSubmissions.delete(key);});}}}dailyProfileRender();}
 function dailyApplyBoss(g,id){const f=g.fighters[1];Sim.configureBoss(f,id);f.hp=f.hpMax=rulesOf(g).health+(id==='bigliam'?35:0);}
 function dailyStart(){if(profile.busy||dailyBusy||!dailyPreview)return;const d=dailyPreview;if(d.date!==dailyDate()){dailyMenu();$('dailyStatus').textContent='A new daily fight is available.';return;}const style=d.category==='Boss'?$('dailyStyle').value:d.style;daily={challenge:d,owner:tourOwner(),style,assist:d.category==='Boss'?dailyChoice:null,result:null};tournament=null;$('foe').value='cpu';$('style').value='both';$('fs0').value=style;$('fs1').value=d.opponent.style;$('lv1').value=d.opponent.level;$('arena').value=d.opponent.arena;NAME[0]=profile.username||'AKA';NAME[1]=d.opponent.name;newFight();show(null);}
 function dailyRetry(){if(!daily)return;daily.result=null;newFight();show(null);}
@@ -3364,14 +3385,21 @@ function dailyRuleLabels(r){return ruleFields.filter(([k])=>r[k]!==RULE_DEFAULTS
 function dailyMenu(fromResults=false){
  const date=fromResults&&daily?daily.challenge.date:dailyDate(),d=dailyGenerate(date);dailyPreview=d;dailyChoice=daily?.challenge.date===date&&daily.assist?daily.assist:d.items[0]||null;
  $('dailyDate').textContent=date+' · Resets 00:00 UTC';$('dailyCategory').textContent=d.category.toUpperCase();$('dailyOpponent').textContent=d.opponent.name;$('dailyInfo').textContent=TOUR_ARENA[d.opponent.arena]+' · '+TOUR_STYLE[d.opponent.style]+' opponent · '+TOUR_LEVEL_LABEL[d.opponent.level];$('dailyAbility').textContent=d.opponent.ability||'';$('daily').dataset.fightLevel=d.opponent.level;$('dailyRules').replaceChildren(...dailyRuleLabels(d.rules).map(x=>{const el=document.createElement('span');el.textContent=x;return el;}));$('dailyAssigned').textContent='Your style: '+(d.category==='Boss'?'Choose below':TOUR_STYLE[d.style]);$('dailyBoss').hidden=d.category!=='Boss';$('dailyStyle').value=daily?.challenge.date===date?daily.style:d.style;
- dailyChoices();$('dailyBoardRows').replaceChildren();$('dailyBoardNote').textContent='Open the leaderboard to load up to 10 first-attempt winners.';$('dailyBackResult').hidden=!(fromResults&&daily&&phase==='over');$('dailyPlay').textContent=dailyRecord(date)?'Retry for fun':'Start daily fight';$('dailyStatus').textContent=dailyPublishStatus.get(tourOwner()+':'+date)||'';dailyResultUI();show('daily');}
+ dailyChoices();$('dailyBoardRows').replaceChildren();$('dailyBoardNote').textContent='Open the leaderboard to load up to 10 first-attempt winners.';$('dailyBackResult').hidden=!(fromResults&&daily&&phase==='over');$('dailyPlay').textContent=dailyRecord(date)?'Retry for fun':'Start daily fight';$('dailyStatus').textContent=dailyPublishStatus.get(tourOwner()+':'+date)||'';dailyResultUI();show('daily');
+ const owner=tourOwner(),visit=++dailyMenuVisit;
+ if(dailyRecord(date,owner)&&dailyFirstScoreView(owner,date)){
+  const pending=dailyPendingSubmissions.get(owner+':'+date);
+  if(pending)$('dailyBoardNote').textContent='Waiting for first score submission…';
+  const load=()=>{if(screen==='daily'&&dailyMenuVisit===visit&&dailyPreview?.date===date&&tourOwner()===owner)dailyBoard(true);};
+  if(pending)pending.then(load,load);else load();
+ }}
 function dailyChoices(){if(!dailyPreview)return;$('dailyItems').replaceChildren(...dailyPreview.items.map(id=>tourAssistCard(id,id===dailyChoice,()=>{dailyChoice=id;dailyChoices();})));}
 function dailyResultUI(){if(!dailyPreview)return;const first=dailyRecord(dailyPreview.date),latest=daily?.challenge.date===dailyPreview.date?daily.result:null;$('dailyRecord').hidden=!first;$('dailyRecordTitle').textContent=first?'First score: '+first.score.toLocaleString()+(first.won?' · WIN':' · '+(first.won===false?'NOT WON':'')):'';$('dailyLatest').textContent=latest?'This fight: '+latest.score.toLocaleString()+(latest.won?' · WIN':' · NOT WON')+(first&&latest!==first?' · First score stays fixed':''):'';
- const r=latest||first;$('dailyScoreRows').replaceChildren(...(r?.parts||[]).map(([label,v])=>{const row=document.createElement('div'),a=document.createElement('span'),b=document.createElement('strong');a.textContent=label;b.textContent=(v>=0?'+':'')+v;row.append(a,b);return row;}));$('dailyMultiplier').textContent=r?(r.won?'Win ×1':'Loss / draw ×0.5')+' · Total '+r.score+' · '+r.turns+' turns · '+r.hp+' HP left':'';$('dailySubmit').hidden=!first?.won;$('dailyGuestName').hidden=!!profile.uid||!first?.won;try{$('dailyGuestName').value=localStorage.getItem('tfdojoDailyName')||'';}catch(e){$('dailyGuestName').value='';}}
+ const r=latest||first;$('dailyScoreRows').replaceChildren(...(r?.parts||[]).map(([label,v])=>{const row=document.createElement('div'),a=document.createElement('span'),b=document.createElement('strong');a.textContent=label;b.textContent=(v>=0?'+':'')+v;row.append(a,b);return row;}));$('dailyMultiplier').textContent=r?(r.won?'Win ×1':'Loss / draw ×0.5')+(r.fatalRingOut?' · Fatal ring-out ×1.15':'')+' · Total '+r.score+' · '+r.turns+' turns · '+r.hp+' HP left':'';$('dailySubmit').hidden=!first?.won;$('dailyGuestName').hidden=!!profile.uid||!first?.won;try{$('dailyGuestName').value=localStorage.getItem('tfdojoDailyName')||'';}catch(e){$('dailyGuestName').value='';}}
 async function dailyConnection(){if(profile.uid){await profileInit();return {db:profile.db,uid:profile.uid};}await initFirebase();return {db:net.db,uid:net.uid};}
 function dailyBoardPath(date){return 'dailyLeaderboard/'+DAILY_VERSION+'/'+date;}
 function dailyBoardRender(rows){$('dailyBoardRows').replaceChildren(...rows.map((r,i)=>{const row=document.createElement('tr');for(const v of [i+1,r.name,r.score,r.turns,r.hp]){const td=document.createElement('td');td.textContent=v;row.append(td);}return row;}));$('dailyBoardNote').textContent=rows.length?'Top '+rows.length+' first-attempt winners · manual refresh':'No submitted winners yet.';}
-async function dailyBoard(){if(dailyBusy||!dailyPreview)return;const date=dailyPreview.date,cached=dailyBoardCache.get(date);if(cached&&Date.now()-cached.at<30000){dailyBoardRender(cached.rows);return;}dailyBusy=true;$('dailyBoardNote').textContent='Loading leaderboard…';try{const {db}=await dailyConnection();const snap=await db.ref(dailyBoardPath(date)).orderByChild('score').limitToLast(DAILY_LIMIT).once('value');const rows=[];snap.forEach(x=>{const r=x.val();if(r&&typeof r.name==='string'&&Number.isFinite(r.score))rows.push(r);});rows.sort((a,b)=>b.score-a.score||a.turns-b.turns||b.hp-a.hp||a.name.localeCompare(b.name));dailyBoardCache.set(date,{at:Date.now(),rows});if(dailyPreview?.date===date&&screen==='daily')dailyBoardRender(rows);}catch(e){if(screen==='daily')$('dailyBoardNote').textContent='Leaderboard unavailable: '+(e.message||'check connection / database rules');}finally{dailyBusy=false;if(!profile.uid&&!net.active&&net.db)net.db.goOffline();}}
+async function dailyBoard(force=false){if(dailyBusy||!dailyPreview)return;const date=dailyPreview.date,visit=dailyMenuVisit,cached=dailyBoardCache.get(date);if(!force&&cached&&Date.now()-cached.at<30000){dailyBoardRender(cached.rows);return;}dailyBusy=true;$('dailyBoardNote').textContent='Loading leaderboard…';try{const {db}=await dailyConnection();const snap=await db.ref(dailyBoardPath(date)).orderByChild('score').limitToLast(DAILY_LIMIT).once('value');const rows=[];snap.forEach(x=>{const r=x.val();if(r&&typeof r.name==='string'&&Number.isFinite(r.score))rows.push(r);});rows.sort((a,b)=>b.score-a.score||a.turns-b.turns||b.hp-a.hp||a.name.localeCompare(b.name));dailyBoardCache.set(date,{at:Date.now(),rows});if(dailyPreview?.date===date&&screen==='daily'&&dailyMenuVisit===visit)dailyBoardRender(rows);}catch(e){if(screen==='daily'&&dailyMenuVisit===visit)$('dailyBoardNote').textContent='Leaderboard unavailable: '+(e.message||'check connection / database rules');}finally{dailyBusy=false;if(!profile.uid&&!net.active&&net.db)net.db.goOffline();}}
 const dailyPublishStatus=new Map();
 async function dailyAutoSubmit(date,owner){const key=owner+':'+date;dailyPublishStatus.set(key,'Submitting first score…');try{await profileFlushStats();if(profile.uid!==owner||!profile.ref)throw Error('Account changed.');const snap=await profile.ref.child('daily/'+DAILY_VERSION+'/'+date).once('value'),r=snap.val();if(!r?.won)throw Error('Your saved first attempt did not win.');const ref=profile.db.ref(dailyBoardPath(date)+'/'+owner),old=await ref.once('value');if(!old.exists())await ref.set({name:profile.username,score:r.score,turns:r.turns,hp:r.hp});dailyPublishStatus.set(key,'First score submitted!');dailyBoardCache.delete(date);}catch(e){dailyPublishStatus.set(key,'Automatic submission unavailable. Use Submit first score to retry.');}if(screen==='daily'&&dailyPreview?.date===date&&tourOwner()===owner)$('dailyStatus').textContent=dailyPublishStatus.get(key);}
 async function dailySubmit(){if(dailyBusy||!dailyPreview||profile.busy)return;const date=dailyPreview.date,owner=tourOwner(),first=dailyRecord(date,owner);if(!first?.won)return;if(dailyPublishStatus.get(owner+':'+date)==='Submitting first score…'){$('dailyStatus').textContent='Submitting first score…';return;}const name=profile.uid?profile.username:$('dailyGuestName').value.trim();if(!/^[\p{L}\p{N} _.-]{3,18}$/u.test(name)){$('dailyStatus').textContent='Enter a display name (3–18 letters, numbers, spaces, _, . or -).';return;}dailyBusy=true;$('dailySubmit').disabled=true;$('dailyStatus').textContent='Submitting first score…';try{const {db,uid}=await dailyConnection();if(tourOwner()!==owner)throw Error('Account changed.');let r=first;if(profile.uid){await profileFlushStats();const snap=await profile.ref.child('daily/'+DAILY_VERSION+'/'+date).once('value');r=snap.val();if(!r?.won)throw Error('Your saved first attempt did not win.');}const ref=db.ref(dailyBoardPath(date)+'/'+uid),row={name,score:r.score,turns:r.turns,hp:r.hp};const existing=await ref.once('value');if(existing.exists()){$('dailyStatus').textContent='Your first score is already on the leaderboard.';}else{await ref.set(row);$('dailyStatus').textContent='Score submitted!';}if(!profile.uid)try{localStorage.setItem('tfdojoDailyName',name);}catch(e){}dailyBoardCache.delete(date);}catch(e){$('dailyStatus').textContent='Could not submit: '+(e.message||'check Firebase rules');}finally{dailyBusy=false;$('dailySubmit').disabled=false;if(!profile.uid&&!net.active&&net.db)net.db.goOffline();}}
@@ -3921,7 +3949,7 @@ function refresh(){
  $('go').disabled=phase==='replay'||(!planning&&!G.over); $('go').classList.toggle('long',$('go').textContent.length>6);
  $('trainbtn').hidden=!practice(); $('replay').hidden=practice();
  $('replay').disabled=practice()||!history.length||phase==='play'||phase==='replay'||phase==='think';
- $('n1').textContent=(net.active||tournament)?NAME[1]:practice()?'DUMMY':cpu()?'AO (CPU)':'AO';
+ $('n1').textContent=daily?daily.challenge.opponent.name:(net.active||tournament)?NAME[1]:practice()?'DUMMY':cpu()?'AO (CPU)':'AO';
  $('n0').textContent=(net.active||tournament)?NAME[0]:watching()?'AKA (CPU)':'AKA';
  G.fighters.forEach((f,i)=>$('y'+i).textContent=Sim.STYLES[f.style].name+(watching()||cpu()&&!practice()&&i===1?' · '+AI.LEVELS[level(i)]:''));
  $('app').classList.toggle('watching',watching());
@@ -4005,7 +4033,7 @@ function hud(){
  const status=[];if(!G.over&&!f.ko){if(f.style==='tkd'&&phase==='plan'&&Sim.tkWait(G,i))status.push(['cooldown','Kicks in '+Sim.tkWait(G,i),'Standing special kicks share a two-turn cooldown']);if((G.grips||[]).some(k=>k&&!k.dead&&k.by===1-i)||G.lock?.by===1-i)status.push(['grabbed','Grabbed','Opponent is holding you']);if(Sim.onFloor(f))status.push(['down','Downed','Fighter is downed']);if(f.bal<=30&&!Sim.onFloor(f))status.push(['balance','Low balance','Balance at or below 30']);if(phase==='plan'&&Sim.specials(G,1-i).counter.length)status.push(['counter','Counter risk','Opponent can counter this turn']);}
  const root=$('fsHud'+i),key=status.map(a=>a[0]+a[1]).join(',');if(root.dataset.status!==key){root.dataset.status=key;root.innerHTML=status.map(([k,label,tip])=>`<span class="${k==='grabbed'?'grabbed':k==='balance'?'':'danger'}" title="${tip}"><svg viewBox="0 0 24 24" aria-hidden="true">${STATUS_ICONS[k]}</svg>${label}</span>`).join('');}
  });
- const a=G.assist,ah=$('assistHud');ah.hidden=!a; if(a)ah.textContent=ASSISTS[a.id].name.toUpperCase()+' · '+(a.id==='farewell'&&a.farewellWon?'Victory secured':a.id==='farewell'&&G.run?.[0]?.assist==='farewell'?'Armed this turn':a.id==='steroids'&&a.steroidOn?'+50% damage · −4 HP/turn':a.used?'Spent':a.id==='banana'&&G.turn<a.next?'Ready in '+(a.next-G.turn):a.id==='supplements'?'Unstoppable '+(G.turn%3===0?'this turn':'in '+(3-G.turn%3)+' turns'):a.id==='spiked'?(G.turn>2?'Spent':(3-G.turn)+' turn'+(G.turn===1?'s':'')+' skipped'):a.id==='energy'?'Bonus HP / stamina':a.id==='gloves'?'Heal on block (max 5)':a.id==='mouthguard'?'Max 15 damage per hit':a.id==='manual'?(G.turn%4===0?'Opponent revealed':'Reveal in '+(4-G.turn%4)+' turns'):a.id==='stuffed'?'+40% punch damage':a.id==='egg'?(a.eggPending?'Heal '+Math.round(a.eggPending*.35)+' if unharmed':'Delayed healing'):a.id==='never'?'Enemy counters disabled':a.id==='turtle'?(G.fighters[0].down>0||Sim.kneeling(G.fighters[0])?'Shell active · 50% damage':'50% damage while downed / kneeling'):'Ready');
+ const a=G.assist,ah=$('assistHud');ah.hidden=!a; if(a)ah.textContent=ASSISTS[a.id].name.toUpperCase()+' · '+(a.id==='farewell'&&a.farewellWon?'Victory secured':a.id==='farewell'&&G.run?.[0]?.assist==='farewell'?'Armed this turn':a.id==='steroids'&&a.steroidOn?'+50% damage · −4 HP/turn':a.used?'Spent':(a.id==='banana'||a.id==='iron')&&G.turn<a.next?'Ready in '+(a.next-G.turn):a.id==='supplements'?'Unstoppable '+(G.turn%3===0?'this turn':'in '+(3-G.turn%3)+' turns'):a.id==='spiked'?(G.turn>2?'Spent':(3-G.turn)+' turn'+(G.turn===1?'s':'')+' skipped'):a.id==='energy'?'Bonus HP / stamina':a.id==='gloves'?'Heal on block (max 5)':a.id==='mouthguard'?'Max 15 damage per hit':a.id==='manual'?(G.turn%4===0?'Opponent revealed':'Reveal in '+(4-G.turn%4)+' turns'):a.id==='stuffed'?'+40% punch damage':a.id==='spikedshoes'?'+40% kick damage':a.id==='faketeeth'?'Heal 30% of damage dealt':a.id==='superglue'?'Grips resist damaging impacts':a.id==='ragebait'?(a.rageTurn===G.turn?'ACTIVE · 2× damage / +25% received':a.ragePending===G.turn+1?'Charged for next turn':'Taunt to empower next turn'):a.id==='egg'?(a.eggPending?'Heal '+Math.round(a.eggPending*.5)+' if unharmed':'Delayed healing'):a.id==='never'?'Enemy counters disabled':a.id==='turtle'?(G.fighters[0].down>0||Sim.kneeling(G.fighters[0])?'Shell active · 50% damage':'50% damage while downed / kneeling'):'Ready');
  $('turn').innerHTML=practice()?'∞<small>TRAINING</small>':`${Math.min(G.turn,rulesOf(G).turnLimit)}<small>OF ${rulesOf(G).turnLimit}${mutated(G.rules)?' · MUTATORS':''}</small>`;
  if(G.arena==='showdown'&&!G.over){const stage=G.showdownStage||0,next=(stage+1)*Sim.showdownInterval(G),left=Math.max(0,next-G.turn+1);$('turn').innerHTML+=`<small style="color:${left<=2&&stage<4?'#ff9c69':'#ffc42e'}">${stage===4?'FINAL CIRCLE':left===1?'RING LOWERS THIS TURN':'RING IN '+left}</small>`;}
 }
@@ -5869,7 +5897,7 @@ function openMatchStats(){if(phase!=='over'||screen||$('results').hidden)return;
 function showResults(){
  $('rarena').hidden=!!daily||!!tournament||net.active&&net.slot!==0;
  $('rematch').textContent=daily?'Retry for fun':tournament?(tournament.status==='won'||tournament.status==='lost'?'Tournament results':tournament.outcome==='draw'?'Retry fight':'Next fight'):'Rematch';
- const on=phase==='over'&&!screen, wasHidden=$('results').hidden;$('dailyResultButton').hidden=!daily||!on;
+ const on=phase==='over'&&!screen, wasHidden=$('results').hidden;$('dailyResultButton').hidden=!daily||!on;$('dailyResultButton').classList.toggle('primary',!!daily);$('rematch').classList.toggle('primary',!daily);
  if(on){
   if(fx.fin)endFinale();const winner=G.over?.winner??-1,fall=G.fighters.some(f=>f.fell),ko=G.fighters.some(f=>f.ko),ring=fall||G.events.some(e=>e.kind==='ringout'&&G.fighters[e.victim]?.hp<=0);
   $('rbig').textContent=G.over?.reason==='farewell'?'FAREWELL!':winner<0?'DRAW':ring?'RING OUT!':ko?'K.O.':'TIME!';
@@ -6079,7 +6107,7 @@ $('tourDevForce').onclick=()=>{if($('tourDevTools').hidden)return;$('tourDevResu
 $('tourBossIntroSkip').onclick=()=>tourCloseBossIntro(true);
 $('tourFightNow').onclick=()=>{tourCancelConfirm();if(tournament&&tournament.owner===tourOwner())tourFight();};
 $('tourAbandon').onclick=()=>{if(!tournament)return;const t=tournament;tourAsk('Abandon this tournament? Its progress will be lost.',()=>{if(tournament!==t||t.owner!==tourOwner())return;tourClear(t.owner);toTitle();});};
-$('dailyMenu').onclick=()=>{sound();dailyMenu();};$('dailyPlay').onclick=dailyStart;$('dailyBack').onclick=toTitle;$('dailyBackResult').onclick=()=>show(null);$('dailyResultButton').onclick=()=>dailyMenu(true);$('dailyLoadBoard').onclick=dailyBoard;$('dailySubmit').onclick=dailySubmit;
+$('dailyMenu').onclick=()=>{sound();dailyMenu();};$('dailyPlay').onclick=dailyStart;$('dailyBack').onclick=toTitle;$('dailyBackResult').onclick=()=>show(null);$('dailyResultButton').onclick=()=>dailyMenu(true);$('dailyLoadBoard').onclick=()=>dailyBoard();$('dailySubmit').onclick=dailySubmit;
 $('arena').value=G.arena;
 beginPlanning(0);
 show('title');
