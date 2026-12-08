@@ -749,7 +749,13 @@ const BOX_STAND = STAND.map(p=>p.slice());
 Object.assign(BOX_STAND, {0:[0,1.65,.08], 4:[-.20,1.20,.17], 5:[-.09,1.55,.27], 7:[.20,1.19,.12], 8:[.10,1.53,.23]});
 const TK_STAND=STAND.map(p=>p.slice());
 Object.assign(TK_STAND,{0:[0,1.66,.03],1:[0,1.35,0],2:[0,.94,0],3:[-.15,1.43,.14],6:[.15,1.43,-.14],4:[-.28,1.13,.18],5:[-.22,1.34,.38],7:[.31,1.15,-.13],8:[.25,1.31,.15],9:[-.08,.91,.08],12:[.08,.91,-.08],10:[-.17,.48,.29],11:[-.23,.07,.42],13:[.18,.48,-.24],14:[.27,.07,-.38]});
-const TK_KICKS={sideKick:{name:'Side Kick',cost:18,damage:16,from:.18,to:.76,push:1.65},axeKick:{name:'Axe Kick',cost:26,damage:23,from:.49,to:.94,push:.20},groundAxeKick:{name:'Ground Axe Kick',cost:26,damage:23,from:.49,to:.94,push:.20},sweepKick:{name:'Sweep Kick',cost:17,damage:10,from:.23,to:.82,push:.30},flyingKick:{name:'Flying Kick',cost:38,damage:26,from:.18,to:.87,push:1.75},kipKick:{name:'Kip-Up Kick',cost:25,damage:14,from:.12,to:.68,push:.85},puntKick:{name:'Punt Kick',cost:20,damage:17,from:.26,to:.85,push:2.1}};
+const TK_KICKS={sideKick:{name:'Side Kick',cost:18,damage:16,from:.18,to:.76,push:1.65},axeKick:{name:'Axe Kick',cost:26,damage:23,from:.40,to:.94,push:.20},groundAxeKick:{name:'Ground Axe Kick',cost:26,damage:23,from:.40,to:.94,push:.20},sweepKick:{name:'Sweep Kick',cost:17,damage:10,from:.23,to:.82,push:.30},flyingKick:{name:'Flying Kick',cost:32,damage:26,from:.18,to:.87,push:1.75},kipKick:{name:'Kip-Up Kick',cost:25,damage:14,from:.12,to:.68,push:.85},puntKick:{name:'Punt Kick',cost:20,damage:17,from:.19,to:.85,push:2.1}};
+// Commitment is limited to the active attack window, not the entire turn.
+const TK_COMMIT={axeKick:{interrupt:15},groundAxeKick:{interrupt:15},sweepKick:{balance:.5},flyingKick:{balance:.4,force:.4},kipKick:{interrupt:12}};
+function tkCommit(g,i){const r=g.run?.[i],f=g.fighters[i];return !g.after&&r?.tk&&!r.tkCancelled&&!r.tkInterrupted&&!r.done.rf&&!f.ko&&!f.fell&&f.hp>0&&g.step<=TURN_STEPS*TK_KICKS[r.tk].to?TK_COMMIT[r.tk]:undefined;}
+const tkBalance=(g,i)=>tkCommit(g,i)?.balance??1;
+const tkForce=(g,i)=>tkCommit(g,i)?.force??1;
+function tkAirborne(g,i){return g.run?.[i]?.tk==='flyingKick'&&!!tkCommit(g,i)&&g.step>=TURN_STEPS*.12;}
 const STYLES = {
   kick:{name:'Kickboxing', stand:STAND, legs:true},
   box:{name:'Boxing', stand:BOX_STAND, legs:false},
@@ -1254,7 +1260,7 @@ function react(g, v, joint, dir, dmg, blocked){
     for (const j of group) f.weak[j]=Math.max(f.weak[j], loose*(head||arm||shoulder?1:.7));
     return;
   }
-  const slide = (leg?.35:arm?.25:.9)*m*(blocked?.5:1);
+  const slide = (leg?.35:arm?.25:.9)*m*(blocked?.5:1)*tkForce(g,v);
   push('slide', slide, 1.6);
   if (blocked) { push('leanGoal', .07*m, .44); return; }
   if (head) { push('snapGoal', .22*m, .3); push('leanGoal', .17*m, .44); }
@@ -1263,7 +1269,7 @@ function react(g, v, joint, dir, dmg, blocked){
   const loose = Math.min(.85, .35+.45*m);
   for (const j of group) f.weak[j]=Math.max(f.weak[j], loose*(head||arm||shoulder?1:.7));
   if (leg && f.chudley && dmg>=1) chudKneel(g,v,joint);
-  else if (leg && dmg>=4 && f.kneeCd<=0 && f.down<=0) {
+  else if (leg && dmg>=(tkCommit(g,v)?15:4) && f.kneeCd<=0 && f.down<=0) {
     f.kneel=1.25; f.kneeCd=2.6; f.kneeSide = joint<=11 ? -1 : 1;
     g.events.push({victim:v, dmg:0, kind:'kneel', at:f.p[joint].slice(), step:g.step});
   }
@@ -1361,13 +1367,13 @@ function applySpecial(g,i,run,can){
     if(m==='kipKick'){run.ground=m;me.down=Math.max(.72,me.down);g.grips=g.grips.filter(k=>k.by!==i);}
     if(m==='flyingKick'||m==='sideKick'||m==='puntKick'||m==='groundAxeKick'){
       const q=opp.p[part],dx=q[0]-me.x,dz=q[2]-me.z,d=Math.hypot(dx,dz)||1, travel=Math.min(m==='flyingKick'?2.35:m==='sideKick'?.55:.85,Math.max(0,d-(m==='puntKick'||m==='groundAxeKick'?.48:.79)));
-      run.rush={to:[me.x+dx/d*travel,me.z+dz/d*travel],speed:m==='flyingKick'?7:m==='sideKick'?2.8:3.2,until:m==='flyingKick'?.62:.53,left:travel};
+      run.rush={to:[me.x+dx/d*travel,me.z+dz/d*travel],speed:m==='flyingKick'?7:m==='sideKick'?2.8:m==='groundAxeKick'?4.1:3.2,until:m==='flyingKick'?.62:m==='groundAxeKick'?.40:.53,left:travel};
     }
     // Short committed entry steps; neither move homes in on a retreating opponent.
     if(m==='axeKick'||m==='sweepKick'){
       const dx=opp.x-me.x,dz=opp.z-me.z,d=Math.hypot(dx,dz)||1;
       const axe=m==='axeKick',travel=Math.min(axe?.85:.75,Math.max(0,d-(axe?.48:.58)));
-      run.rush={to:[me.x+dx/d*travel,me.z+dz/d*travel],speed:axe?3.6:4.2,until:axe?.49:.42,left:travel};
+      run.rush={to:[me.x+dx/d*travel,me.z+dz/d*travel],speed:axe?4.4:4.2,until:axe?.40:.42,left:travel};
     }
     return;
   }
@@ -1846,7 +1852,7 @@ function step(g){
       }
     }
     const kr=g.run[i];
-    if(kr.tk&&!kr.tkCancelled&&(kr.rattled&&(['axeKick','groundAxeKick'].includes(kr.tk)||kr.tk==='kipKick'&&!kr.tkRecovered)&&!kr.done.rf||g.grips.some(k=>k.by!==i&&!k.dead)||kneeling(f)||f.down>0&&kr.tk!=='kipKick')){kr.tkCancelled=true;kr.done.rf=true;delete kr.rush;g.events.push({victim:i,dmg:0,kind:'cancel',at:f.p[1].slice(),step:g.step});}
+    if(kr.tk&&!kr.tkCancelled&&(!kr.done.rf||kr.tk==='kipKick'&&!kr.tkRecovered)&&(kr.tkInterrupted||f.ko||f.hp<=0||f.fell||g.grips.some(k=>k.by!==i&&!k.dead)||g.lock?.by===1-i||kneeling(f)||f.down>0&&(kr.tk!=='kipKick'||f.thrownFall))){kr.tkCancelled=true;kr.done.rf=true;delete kr.rush;g.events.push({victim:i,dmg:0,kind:'cancel',at:f.p[1].slice(),step:g.step});}
     if(kr.tk==='kipKick'&&!kr.tkCancelled&&t>=.43&&!kr.tkRecovered&&!f.ko){kr.tkRecovered=true;f.down=.18;f.flung=0;f.x=f.p[2][0];f.z=f.p[2][2];for(const j of [0,1,2,3,6,9,12])f.v[j][1]+=2;}
     if (f.down>0) { f.kneel=0; continue; }
     if (kneeling(f)) continue;
@@ -2140,11 +2146,11 @@ function crateContact(g,p){const fl=p.flight,i=1-fl.by,opp=g.fighters[i],centre=
 function crateImpact(g,p,i,joint){const v=1-i,opp=g.fighters[v],q=opp.p[joint],dir=[p.flight.dx,p.flight.dz];if((joint===1||joint===2)&&crateHeld(g,v)){crateShield(g,v,'env:throw',p.flight.turn);warehouseBreak(g,p,i);return;}let blocked=joint>=3&&joint<=8&&crateArmBlocking(g,v,joint);if(g.run[v].ground==='cover')blocked=true;const dmg=Math.max(1,Math.round((blocked?8:20)*p.flight.power));hurt(g,v,dmg,blocked?'block':'crate',q,false,'env:throw',p.flight.turn,blocked,joint);const hit=Object.assign(g.events.at(-1),{by:i,joint,dir:[dir[0],0,dir[1]]});const impact=hit.impactDamage??hit.dmg;if(!hit.gearAbsorbed&&!hit.iron){
  // Give the projectile the same direct joint/body impulse as a strong strike,
  // in addition to its existing balance loss, stagger and stance knockback.
- const imp=5.5*rulesOf(g).attackForce*clamp(impact/(blocked?8:20),0,1.5)*(blocked?.35:1)*(unstoppable(g,v)?.2:1)*(opp.bigliam?.28:1),pushDir=[dir[0],0,dir[1]];
+ const imp=5.5*rulesOf(g).attackForce*clamp(impact/(blocked?8:20),0,1.5)*(blocked?.35:1)*(unstoppable(g,v)?.2:1)*(opp.bigliam?.28:1)*tkForce(g,v),pushDir=[dir[0],0,dir[1]];
  opp.v[joint]=add(opp.v[joint],mul(pushDir,imp*.8));
  for(const j of [1,2,0])opp.v[j]=add(opp.v[j],mul(pushDir,imp*.18));
  for(let j=0;j<15;j++)if(!jointMissing(opp,j))opp.p[j]=add(opp.p[j],mul(pushDir,imp*DT*.12));
- react(g,v,joint,dir,impact,blocked);if(!blocked&&!unstoppable(g,v)){opp.bal-=impact*2;opp.daze=Math.max(opp.daze,.18);const push=1.2*rulesOf(g).knockbackForce*(opp.bigliam?.28:1);opp.slide=[opp.slide[0]+dir[0]*push,opp.slide[1]+dir[1]*push];if(opp.bal<=0)knockDown(g,v,1.2);}}warehouseBreak(g,p,i);}
+ react(g,v,joint,dir,impact,blocked);if(!blocked&&!unstoppable(g,v)){opp.bal-=impact*2*tkBalance(g,v);opp.daze=Math.max(opp.daze,.18);const push=1.2*rulesOf(g).knockbackForce*(opp.bigliam?.28:1)*tkForce(g,v);opp.slide=[opp.slide[0]+dir[0]*push,opp.slide[1]+dir[1]*push];if(opp.bal<=0)knockDown(g,v,1.2);}}warehouseBreak(g,p,i);}
 function warehouseStep(g){
  const props=g.props||(g.props=warehouseProps());
  for(let i=0;i<2;i++){const f=g.fighters[i];if(f.fell)continue;const q=warehousePush(f.x,f.z,.28);f.x=q[0];f.z=q[1];for(let j=0;j<15;j++){if(jointMissing(f,j))continue;const p=f.p[j],v=f.v[j],q=warehousePush(p[0],p[2],j===0?.14*headScale(f):j===1||j===2?.17:.09,p[1]),dx=q[0]-p[0],dz=q[1]-p[2],d=Math.hypot(dx,dz);if(d>1e-6){p[0]=q[0];p[2]=q[1];const inward=(v[0]*dx+v[2]*dz)/d;if(inward<0){v[0]-=inward*dx/d;v[2]-=inward*dz/d;}const inwardSlide=(f.slide[0]*dx+f.slide[1]*dz)/d;if(j<=2&&inwardSlide<0){f.slide[0]-=inwardSlide*dx/d;f.slide[1]-=inwardSlide*dz/d;}}}
@@ -2280,6 +2286,7 @@ function hurt(g,i,dmg,kind,at,fromFinale,statKey,statTurn,statBlocked,joint,atta
   const gear=kind!=='crate'&&statKey!=='env:throw'&&i===0&&g.assist?.id==='headgear'&&!g.assist.used&&Number.isInteger(joint)&&joint>=0&&joint<15&&kind!=='block'&&!statBlocked&&!g.run?.[i]?.unstoppable&&dmg>=critThreshold(g)&&canCrit(g,1-i);
   if(gear){dmg=0;g.assist.used=true;g.crit[1-i]=g.turn;detachHat(g,i,0,assistDir(g,1));assistEvent(g,i,'HEADGEAR BROKEN');}
   const impactDamage=dmg;
+  const commit=tkCommit(g,i);if(attack&&kind!=='block'&&!statBlocked&&commit?.interrupt&&impactDamage>=commit.interrupt)g.run[i].tkInterrupted=true;
   if(i===0&&g.assist?.id==='turtle'&&(g.fighters[0].down>0||kneeling(g.fighters[0])))dmg=Math.round(dmg*.5);
   if(i===0&&g.assist?.id==='mouthguard'&&!['recoil','missed','ringout'].includes(kind)&&(kind!=='floor'||fromFinale||statKey))dmg=Math.min(15,dmg);
   const by=g.fighters[1-i];
@@ -2300,7 +2307,7 @@ function hurt(g,i,dmg,kind,at,fromFinale,statKey,statTurn,statBlocked,joint,atta
   g.events.push({victim:i, dmg, kind, at:at.slice(), step:g.step,impactDamage:impactDamage!==dmg?impactDamage:undefined,heal:heal||undefined,gearAbsorbed:gear||undefined,iron:protectedByIron||undefined,...(kind==='ringout'?{fatalRingOut:!g.practice&&oldHp>0&&f.hp<=0}:{})});
 }
 function knockDown(g,i,secs){
-  const f=g.fighters[i]; if (f.down>0 || goblinBraced(g,i) || (f.chudley&&!f.chudFall&&!f.ko)) return;
+  const f=g.fighters[i]; if(g.run?.[i]?.tk==='kipKick'&&!g.run[i].tkRecovered&&!g.run[i].done.rf&&!unstoppable(g,i))g.run[i].tkInterrupted=true; if (f.down>0 || goblinBraced(g,i) || (f.chudley&&!f.chudFall&&!f.ko)) return;
   if (g.run?.[i]?.unstoppable && !f.ko && !g.lock) return;
   f.down=secs; f.bal=100; f.grounded=false; f.thrownFall=false;
   g.events.push({victim:i, dmg:0, kind:'down', at:f.p[1].slice(), step:g.step});
@@ -2320,7 +2327,7 @@ function collide(g, vel){
       if (run.done[n] || gripOf(g,i,n) || (me.down>0 && !kicking) || opp.ko) continue;
       if (run.special==='pound' && n==='rh' && g.step<TURN_STEPS*.5) continue;
       if (ord.type==='grab' && L.arm) {
-        if (unstoppable(g,1-i)) continue;
+        if (unstoppable(g,1-i)||(!run.counter&&tkAirborne(g,1-i))) continue;
         let best=null, bd=run.counter==='cCatch'?.55:.30;
         for (let j=0;j<15;j++) { if(jointMissing(opp,j))continue;const d=len(sub(me.p[L.end],opp.p[j])) - (ord.part===j?.08:0); if (d<bd) {bd=d; best=j;} }
         if (best!=null) {
@@ -2331,7 +2338,7 @@ function collide(g, vel){
       }
       if (ord.type!=='strike') continue;
       const sideKick=sideKickOf(me,n,ord),tk=sideKick?TK_KICKS.sideKick:run.tk&&TK_KICKS[run.tk];
-      if(tk&&(run.tkCancelled||g.step<TURN_STEPS*tk.from||g.step>TURN_STEPS*tk.to||['axeKick','groundAxeKick'].includes(run.tk)&&run.rattled))continue;
+      if(tk&&(run.tkCancelled||run.tkInterrupted||run.tk&&(kneeling(me)||g.grips.some(k=>k.by!==i&&!k.dead)||g.lock?.by===1-i)||me.ko||me.hp<=0||g.step<TURN_STEPS*tk.from||g.step>TURN_STEPS*tk.to))continue;
       if(sideKick&&run.sideTarget&&Math.abs((opp.x-run.sideTarget[0])*(-run.sideFace[1])+(opp.z-run.sideTarget[1])*run.sideFace[0])>.25)continue;
       const pu = run.special||run.counter ? undefined : punchOf(me,n,ord);
       // the wind-up can't hurt anyone: only the swing does
@@ -2423,7 +2430,6 @@ function collide(g, vel){
       if (guarded) hit.guarded=true;
       if (low) hit.low=true;
       if (!blocked && dmg>=6) g.run[1-i].rattled=true;
-      if(!blocked&&dmg>=4&&['axeKick','groundAxeKick'].includes(g.run[1-i].tk)&&!g.run[1-i].done.rf)g.run[1-i].rattled=true;
       if (pu) { hit.punch=ord.punch; run.landedPunch=Object.assign(run.landedPunch||{}, {[n]:!blocked}); }
       // soaking nearly all of it leaves the attacker open next turn
       if (!(i===0&&g.assist?.id==='never')&&blocked && dmg<=3 && !opp.ko) { opp.counter={limb:n}; g.events.push({victim:1-i,dmg:0,kind:'opening',at:q.slice(),step:g.step}); }
@@ -2440,7 +2446,7 @@ function collide(g, vel){
         g.events.push({victim:1-i,dmg:0,kind:'cancel',at:q.slice(),step:g.step});
       }
       const brace=!blocked&&!solid&&dmg>=critThreshold(g)&&canCrit(g,i)&&gentlemanBrace(g,1-i,joint);
-      const imp = rulesOf(g).attackForce*(brace?.04:1)*Math.min(closing,6)*(blocked?.25:1)*weight*(pu&&ord.punch==='hay'?1.5:1)*(solid?.2:1)*heavy;
+      const imp = rulesOf(g).attackForce*(brace?.04:1)*Math.min(closing,6)*(blocked?.25:1)*weight*(pu&&ord.punch==='hay'?1.5:1)*(solid?.2:1)*heavy*tkForce(g,1-i);
       const push=[nrm[0], pu&&ord.punch==='upper'?.9:Math.max(nrm[1],-.2), nrm[2]];
       opp.v[joint]=add(opp.v[joint], mul(push, imp*.8));
       for (const j of [1,2,0]) opp.v[j]=add(opp.v[j], mul(push, imp*.18));
@@ -2450,10 +2456,10 @@ function collide(g, vel){
       if (solid) { opp.slide=[opp.slide[0]+kx/kl*.12*heavy, opp.slide[1]+kz/kl*.12*heavy]; }
       else if (!brace) react(g, 1-i, joint, [kx/kl,kz/kl], holding?dmg*.6:dmg, blocked);
       if (!blocked && !solid && !brace) {
-        if (opp.bigliam) { opp.daze=Math.max(opp.daze,.03+dmg*.002); opp.bal-=dmg*(holding?.5:.7); }
-        else { opp.daze=Math.max(opp.daze,.12+dmg*.008); opp.bal-=dmg*(holding?1.6:3.2); }
+        if (opp.bigliam) { opp.daze=Math.max(opp.daze,.03+dmg*.002); opp.bal-=dmg*(holding?.5:.7)*tkBalance(g,1-i); }
+        else { opp.daze=Math.max(opp.daze,.12+dmg*.008); opp.bal-=dmg*(holding?1.6:3.2)*tkBalance(g,1-i); }
       }
-      if(tk&&!blocked&&!solid&&!brace){const boost=tk.push*(run.power??1)*rulesOf(g).knockbackForce*(opp.bigliam?.28:1);if(!opp.chudley||opp.chudFall){opp.slide=[opp.slide[0]+kx/kl*boost,opp.slide[1]+kz/kl*boost];if(run.tk==='puntKick')for(const j of [0,1,2,9,12])opp.v[j]=add(opp.v[j],[kx/kl*boost,0,kz/kl*boost]);}if(run.tk==='sweepKick')opp.bal-=18;}
+      if(tk&&!blocked&&!solid&&!brace){const boost=tk.push*(run.power??1)*rulesOf(g).knockbackForce*(opp.bigliam?.28:1)*tkForce(g,1-i);if(!opp.chudley||opp.chudFall){opp.slide=[opp.slide[0]+kx/kl*boost,opp.slide[1]+kz/kl*boost];if(run.tk==='puntKick')for(const j of [0,1,2,9,12])opp.v[j]=add(opp.v[j],[kx/kl*boost,0,kz/kl*boost]);}if(run.tk==='sweepKick')opp.bal-=18*tkBalance(g,1-i);}
       if (arm && !blocked && raw>=5) impactBreakGrips(g,k=>k.by===1-i && LIMBS[k.limb].parts.includes(joint));
       if(run.tk==='sweepKick'&&!blocked&&!solid&&!brace&&joint>=9&&!opp.ko&&!goblinBraced(g,1-i)){
         if(opp.bal<=TK_SWEEP_DOWN_BAL&&!opp.chudley){knockDown(g,1-i,1.35);impactBreakGrips(g,k=>k.by===1-i);}
@@ -3871,7 +3877,7 @@ const SPECIALHINT={cBlow:'A hard punch to the head that ignores their guard.',cC
  release:'Let go of the lock.',
  kickfree:'Kick them off and break the lock.',
  endure:'Hold on and save your strength.',
- sideKick:'18 stamina. Long straight leg attack with strong knockback; sidesteps evade it. No cooldown.',axeKick:'26 stamina. Slow, interruptible overhead kick. Choose a target.',groundAxeKick:'26 stamina. Downward axe kick to a grounded opponent; interruptible wind-up.',sweepKick:'17 stamina. Forces one knee down; full knockdown at 25 balance or less after impact.',flyingKick:'38 stamina. Long rushing airborne kick; costly if it misses.',kipKick:'25 stamina. Kick while springing up from the floor.',puntKick:'20 stamina. Kick a downed opponent away.',
+ sideKick:'18 stamina. Long straight leg attack with strong knockback; sidesteps evade it. No cooldown.',axeKick:'26 stamina. Committed overhead kick; unblocked hits of 15 damage or more interrupt it. Choose a target.',groundAxeKick:'26 stamina. Downward axe kick to a grounded opponent; resists unblocked hits below 15 damage.',sweepKick:'17 stamina. 50% less balance loss during execution. Forces one knee down; full knockdown at 25 balance or less after impact.',flyingKick:'32 stamina. Long rushing airborne kick; 60% less incoming strike knockback and balance loss. Ordinary grabs cannot catch it once airborne.',kipKick:'25 stamina. Kick while springing up from the floor; resists unblocked hits below 12 damage.',puntKick:'20 stamina. Quick kick to send a downed opponent away.',
  stomp:'Stamp on their head. A roll escapes it.',soccer:'Kick them in the body while they are down.',pound:'Drop to a knee and punch twice.',drop:'Leap on them elbow first. Miss and you hurt yourself, and you both end up down.',
  up:'Stand back up.',kip:'Spring straight to your feet.',rollL:'Roll out of the way and stay low.',rollR:'Roll out of the way and stay low.',rollB:'Roll back out of range.',cover:'Guard your head and body. Soaking a hit can earn a counter.',upkick:'Kick up at them from the mat.',sweepUp:'Scythe their legs and bring them down too.'};
 function setSpecial(v){
