@@ -184,6 +184,7 @@ h1,h2,h3{margin:0}
 .special button,#acts button{font:italic 900 21px var(--head);text-transform:uppercase;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 #acts button{flex:1 1 76px;max-width:150px;padding:0 8px;line-height:1;white-space:nowrap;min-height:48px;background:#1c2238f5}
 #acts button[aria-pressed=true]{background:var(--ink)}
+#acts button.techThrowAction{white-space:normal;line-height:1;font-size:clamp(13px,2vw,19px);border-bottom:2px solid var(--gold)}
 #targets button,#dirs button,#feet button{flex:1 1 0;max-width:110px;padding:0 4px;font-size:13px;background:#151a2ef0;border:1px solid var(--line)}
 #targets button[aria-pressed=true],#dirs button[aria-pressed=true],#feet button[aria-pressed=true]{background:var(--ink)}
 #trow>label,#drow>label{display:none}
@@ -549,7 +550,7 @@ h1,h2,h3{margin:0}
 <div id="profileEntry"><label>Username<input id="profileUser" maxlength="18" autocomplete="username" placeholder="Your fighter name"></label><label>Password<input id="profilePass" type="password" autocomplete="current-password" placeholder="At least 6 characters"></label><small>3–18 letters, numbers or underscores. No email required. Use a password unique to this game; there is no password recovery.</small><div class="profileActions"><button id="profileLogin">Log in</button><button id="profileRegister">Create account</button></div><h3>Guest tournament medals</h3><div id="guestTourStats" class="profileStats"></div><div id="guestMedals" class="tourMedals"></div><h3>Daily Fight</h3><div id="guestDailyStats" class="profileStats"></div><button id="profileGuest">Continue as guest</button></div>
 <div id="profileAccount" hidden><h2 id="profileName"></h2><h3>Vs Bots</h3><div id="profileComputer" class="profileStats"></div><h3>Online</h3><div id="profileOnline" class="profileStats"></div><h3>Tournaments</h3><div id="profileTourStats" class="profileStats"></div><div id="profileMedals" class="tourMedals"></div><h3>Daily Fight</h3><div id="accountDailyStats" class="profileStats"></div><div id="profileLegacy" hidden><h3>Previous results</h3><small>Earlier results were not separated by mode.</small><div id="profileLegacyStats" class="profileStats"></div></div><small>Counts completed online and vs bot matches. Mutators exclude wins/losses but still count KOs. Draws, training, local PvP and replays do not count.</small><button id="profileRetry">Sync now</button><button id="profileLogout">Log out</button></div>
 <button id="profileBack">Back</button></div></section>
-<div id="tourSceneFade" aria-hidden="true"></div><section class="screen" id="tournament" hidden aria-label="Tournament"><div class="wardrobePanel"><h1 id="tourHeading">Tournament</h1><p id="tourSummary">Choose your challenge.</p><div id="tourSetup"><label class="tourNative" hidden>Difficulty <select id="tourDifficulty"><option value="challenger">Challenger · 4 fights</option><option value="combatant">Combatant · 6 fights</option><option value="champion">Champion · 8 fights</option></select></label><div id="tourDifficultyCards" class="tourDifficultyCards" role="group" aria-label="Difficulty"></div><label class="tourNative" hidden>Fighting style <select id="tourStyle"><option value="kick">Kickboxing</option><option value="box">Boxing</option><option value="wres">Wrestling</option><option value="tkd">Taekwondo</option></select></label><div class="tourSectionLabel">Fighting style</div><div id="tourStyleCards" role="group" aria-label="Fighting style"></div><p id="tourChallenge"></p><p>Win every fight to reach the final opponent. Full recovery between fights. A draw repeats the fight; a loss ends the run.</p><p>Regular fights: 30% chance of a custom rule, 5% chance of a mutator. Bosses use standard rules with tier-specific health. Health advantages do not apply in Smashed Bros.</p><button class="arc primary" id="tourStart">Begin tournament</button><button id="tourResume" hidden>Resume saved tournament</button><button id="tourPracticeStart" hidden>Secret practice · Test opponents</button></div><div id="tourPreview" hidden><div id="tourSteps" class="tourSteps"></div><div class="tourLegend" aria-label="Fight difficulty legend"><span data-fight-level="easy">Easy</span><span data-fight-level="normal">Normal</span><span data-fight-level="hard">Hard</span><span data-fight-level="expert">Expert</span><span data-fight-level="boss">Boss</span></div><div id="tourOpponentTag"></div><h2 id="tourOpponentName"></h2><p id="tourOpponentInfo"></p><span id="tourFightDifficulty" hidden></span><p id="tourDialogue" style="font-style:italic;color:#d9ac59"></p><p id="tourAbility"></p><div id="tourRulesNote"></div><div id="tourAssistBox" hidden><h3 id="tourAssistTitle">Assist items</h3><p id="tourAssistNote"></p><div id="tourAssistChoices"></div><div id="tourInventory"></div></div><p id="tourCheckpoint"></p><button class="arc primary" id="tourFightNow">Fight</button><button id="tourAbandon">Abandon tournament</button><details id="tourDevTools" hidden><summary>Practice encounter selector</summary><label>Force opponent <select id="tourDevChoice"><option value="chudley">Chudley (boss test)</option><option value="kelly">Kelly (boss test)</option><option value="bigliam">Big Liam (boss test)</option><option value="thinliam">Thin Liam (boss test)</option><option value="maier">Maier (boss test)</option><option value="">Random special</option><option value="ao">Ao</option><option value="indece">Indece Xposure</option><option value="gentleman">The Teal Gentleman</option><option value="sunburn">Sunburn</option><option value="goblin">The Goblin</option><option value="specter">The Specter</option><option value="salmon">Sargent Salmon</option><option value="greenglasses">Green Guy With Glasses</option><option value="noarmsandy">No Arms Andy</option><option value="guzzler">The Guzzler</option><option value="mirror">Player clone</option><option value="greengiant">Green Giant</option></select></label><button id="tourDevForce">Set encounter</button><p id="tourDevResult" role="status"></p></details></div><div id="tourResult" hidden><div id="tourResultMedal" aria-hidden="true"></div><h2 id="tourResultTitle"></h2><p id="tourResultNote" role="status"></p><div id="tourResultProgress" class="tourSteps"></div><p id="tourFinalOpponent"></p><button id="tourViewRun" aria-expanded="false">View run</button><div id="tourResultList" hidden></div><button class="arc primary" id="tourAgain">New tournament</button><button id="tourResultProfile">View profile</button></div><div id="tourConfirm" hidden style="padding:12px;border:1px solid #d9ac59;background:#182331"><p id="tourConfirmText"></p><button id="tourConfirmYes" class="arc primary">Confirm</button><button id="tourConfirmNo">Cancel</button></div><button id="tourBack">Back</button></div><div id="tourBossIntro" hidden role="dialog" aria-modal="true" aria-label="Final opponent reveal"><div class="bossIntroTop"><small>INFERNO CAGE</small><strong>FINAL OPPONENT</strong></div><div class="bossIntroBottom"><span>BOSS BATTLE</span><h2 id="tourBossIntroName"></h2><button id="tourBossIntroSkip" type="button">Continue ›</button></div></div></section>
+<div id="goldenBlack" aria-hidden="true" style="position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:10"></div><div id="tourSceneFade" aria-hidden="true"></div><section class="screen" id="tournament" hidden aria-label="Tournament"><div class="wardrobePanel"><h1 id="tourHeading">Tournament</h1><p id="tourSummary">Choose your challenge.</p><div id="tourSetup"><label class="tourNative" hidden>Difficulty <select id="tourDifficulty"><option value="challenger">Challenger · 4 fights</option><option value="combatant">Combatant · 6 fights</option><option value="champion">Champion · 8 fights</option></select></label><div id="tourDifficultyCards" class="tourDifficultyCards" role="group" aria-label="Difficulty"></div><label class="tourNative" hidden>Fighting style <select id="tourStyle"><option value="kick">Kickboxing</option><option value="box">Boxing</option><option value="wres">Wrestling</option><option value="tkd">Taekwondo</option></select></label><div class="tourSectionLabel">Fighting style</div><div id="tourStyleCards" role="group" aria-label="Fighting style"></div><p id="tourChallenge"></p><p>Win every fight to reach the final opponent. Full recovery between fights. A draw repeats the fight; a loss ends the run.</p><p>Regular fights: 30% chance of a custom rule, 5% chance of a mutator. Bosses use standard rules with tier-specific health. Health advantages do not apply in Smashed Bros.</p><button class="arc primary" id="tourStart">Begin tournament</button><button id="tourResume" hidden>Resume saved tournament</button><button id="tourPracticeStart" hidden>Secret practice · Test opponents</button></div><div id="tourPreview" hidden><div id="tourSteps" class="tourSteps"></div><div class="tourLegend" aria-label="Fight difficulty legend"><span data-fight-level="easy">Easy</span><span data-fight-level="normal">Normal</span><span data-fight-level="hard">Hard</span><span data-fight-level="expert">Expert</span><span data-fight-level="boss">Boss</span></div><div id="tourOpponentTag"></div><h2 id="tourOpponentName"></h2><p id="tourOpponentInfo"></p><span id="tourFightDifficulty" hidden></span><p id="tourDialogue" style="font-style:italic;color:#d9ac59"></p><p id="tourAbility"></p><div id="tourRulesNote"></div><div id="tourAssistBox" hidden><h3 id="tourAssistTitle">Assist items</h3><p id="tourAssistNote"></p><div id="tourAssistChoices"></div><div id="tourInventory"></div></div><p id="tourCheckpoint"></p><button class="arc primary" id="tourFightNow">Fight</button><button id="tourAbandon">Abandon tournament</button><details id="tourDevTools" hidden><summary>Practice encounter selector</summary><label>Force opponent <select id="tourDevChoice"><option value="chudley">Chudley (boss test)</option><option value="kelly">Kelly (boss test)</option><option value="bigliam">Big Liam (boss test)</option><option value="thinliam">Thin Liam (boss test)</option><option value="maier">Maier (boss test)</option><option value="kershaw">Kershaw (boss test)</option><option value="goldenliam">Golden Liam (boss test)</option><option value="">Random special</option><option value="ao">Ao</option><option value="indece">Indece Xposure</option><option value="gentleman">The Teal Gentleman</option><option value="sunburn">Sunburn</option><option value="goblin">The Goblin</option><option value="specter">The Specter</option><option value="salmon">Sargent Salmon</option><option value="greenglasses">Green Guy With Glasses</option><option value="noarmsandy">No Arms Andy</option><option value="guzzler">The Guzzler</option><option value="mirror">Player clone</option><option value="greengiant">Green Giant</option></select></label><button id="tourDevForce">Set encounter</button><p id="tourDevResult" role="status"></p></details></div><div id="tourResult" hidden><div id="tourResultMedal" aria-hidden="true"></div><h2 id="tourResultTitle"></h2><p id="tourResultNote" role="status"></p><div id="tourResultProgress" class="tourSteps"></div><p id="tourFinalOpponent"></p><button id="tourViewRun" aria-expanded="false">View run</button><div id="tourResultList" hidden></div><button class="arc primary" id="tourAgain">New tournament</button><button id="tourResultProfile">View profile</button></div><div id="tourConfirm" hidden style="padding:12px;border:1px solid #d9ac59;background:#182331"><p id="tourConfirmText"></p><button id="tourConfirmYes" class="arc primary">Confirm</button><button id="tourConfirmNo">Cancel</button></div><button id="tourBack">Back</button></div><div id="tourBossIntro" hidden role="dialog" aria-modal="true" aria-label="Final opponent reveal"><div class="bossIntroTop"><small>INFERNO CAGE</small><strong>FINAL OPPONENT</strong></div><div class="bossIntroBottom"><span>BOSS BATTLE</span><h2 id="tourBossIntroName"></h2><button id="tourBossIntroSkip" type="button">Continue ›</button></div></div></section>
 <section class="screen" id="settings" hidden aria-label="Settings"><div class="wardrobePanel settingsPanel"><h1>Settings</h1><p>Preferences · saved automatically</p>
 <label>Master volume <input id="setMaster" type="range" min="0" max="100"></label>
 <label>Sound effects <input id="setSfx" type="range" min="0" max="100"></label>
@@ -649,7 +650,7 @@ h1,h2,h3{margin:0}
  <p>Hits carry over. A solid body shot leaves them reeling into the next turn, and a kick to the leg can drop them to one knee.</p>
  <p>Block a hit almost completely and your opponent is left open: next turn you can counter. When someone is down, the one standing gets finishing moves and the one on the floor can roll, cover, kick back or get up.</p>
  <p>Headbutts and knees are short range and hit hard. A headbutt costs you a little health too. Your head can also lean back or slip aside.</p>
- <p>When grabbing you can throw straight away. Holding on? Next turn, throw them any direction (drag them to aim), slam them, or pull them into a kick. Two hands throw harder, and while you hold someone you are harder to hurt or shake off.</p>
+ <p>Grab to establish a grip. Tech Throw grabs and throws in the same turn (12 stamina; available every 8 turns). Holding on? Next turn, throw them any direction (drag them to aim), slam them, or pull them into a kick without using the Tech Throw cooldown. Two hands throw harder, and while you hold someone you are harder to hurt or shake off.</p>
  <p>Every body part you use costs stamina (the green bar), strikes the most. Countering is free, and each hit you block wins some back. You get 10 back every turn, or 25 for a turn using no body part. Run low and you can still act, but your attacks are weaker.</p>
  <p>New to it? Choose Training on the title screen. Nobody can be knocked out there.</p>
  <p>A single hit of 20 or more breaks bone and sends them flying. Each fighter can do this once every 2 turns. Look for counters, two-handed slams, and punches to the head as they come in.</p>
@@ -952,7 +953,7 @@ function runTech(g,i){
     if (joint!=null) { run.landed=true; techHit(g,i,{dmg:HAM_DMG[joint]??13, joint, blockSoak:.35}); }
   }
   else if (m==='grapple') {
-    if (me.down>0 || me.ko || unstoppable(g,1-i) || opp.down>0 || opp.ko) { if (s===52 && !mine.length) whiff(g,i); return; }
+    if (me.down>0 || me.ko || opp.goldenliam || unstoppable(g,1-i) || opp.down>0 || opp.ko) { if (s===52 && !mine.length) whiff(g,i); return; }
     if (s>=22 && s<=52) for (const n of ['lh','rh']) {
       if (gripOf(g,i,n)) continue;
       const h=me.p[LIMBS[n].end];
@@ -1225,7 +1226,21 @@ function configureSpecial(g,id){
 }
 function giantKneel(g,i){const f=g.fighters[i];if(!f.greenGiant||f.ko||f.fell||f.hp<=0)return false;const was=kneeling(f);f.down=0;f.flung=0;f.thrownFall=false;f.grounded=false;f.bal=Math.max(f.bal,45);f.kneel=Math.max(f.kneel,1.25);f.kneeCd=Math.max(f.kneeCd,2.6);f.kneeSide=f.kneeSide||1;if(!was)g.events.push({victim:i,dmg:0,kind:'kneel',at:f.p[2].slice(),step:g.step});return true;}
 function giantMaintain(g,i){const f=g.fighters[i];if(f.greenGiant&&!f.ko&&!f.fell&&f.hp>0){if(f.down>0)giantKneel(g,i);f.flung=0;f.thrownFall=false;f.bal=Math.max(f.bal,1);}}
-function configureBoss(f,id){f.bossId=id||null;f.kelly=id==='kelly';f.kellyPhase=1;f.kellyExploded=false;f.chudley=id==='chudley';f.bigliam=id==='bigliam';f.thinliam=id==='thinliam';f.maier=id==='maier';f.hpMax=f.bigliam?135:100;if(f.chudley||f.thinliam||f.maier){f.p=STYLES[f.style].stand.map(l=>toWorld(f,bossLocal(f,l)));f.v=STAND.map(()=>[0,0,0]);}}
+const GOLDEN_POSE=[[0,.96,.07],[0,.68,0],[0,.20,0],[-.21,.76,0],[-.28,.45,.16],[-.20,.42,.42],[.21,.76,0],[.28,.45,.16],[.20,.42,.42],[-.12,.20,0],[-.18,.40,.39],[-.21,.08,.73],[.12,.20,0],[.18,.40,.39],[.21,.08,.73]];
+function goldenSeat(f){f.p=GOLDEN_POSE.map(l=>toWorld(f,l));f.v=STAND.map(()=>[0,0,0]);}
+function goldenStill(g){const f=g.fighters[1];if(!f.goldenliam)return;const a=f.goldenAnchor;if(a){[f.x,f.z,f.fx,f.fz]=a;}Object.assign(f,{down:0,ko:false,grounded:false,flung:0,thrownFall:false,bal:100,kneel:0,daze:0,air:0,slide:[0,0],lean:[0,0],leanGoal:[0,0],snap:[0,0],snapGoal:[0,0],twist:0,counter:null,slam:null});f.hp=f.hpMax;f.weak.fill(0);goldenSeat(f);g.grips=[];g.lock=null;}
+// Choose a safe spawn relative to the player, preferring their forward direction.
+function goldenStatueSpot(g,distance){const a=g.fighters[0],ax=a.p[2][0],az=a.p[2][2],angle=Math.atan2(a.fz,a.fx);let best=null,error=Infinity;
+ for(let k=0;k<24;k++){const off=(k===0?0:Math.ceil(k/2)*(k%2?1:-1))*Math.PI/12,theta=angle+off,[x,z]=clampSpot(g,ax+Math.cos(theta)*distance,az+Math.sin(theta)*distance),err=Math.abs(Math.hypot(x-ax,z-az)-distance);if(err<error-1e-6){best=[x,z];error=err;}if(err<1e-6)break;}return best;
+}
+function goldenMake(g,phase,initial=false){const a=g.fighters[0],state=g.golden,entry=state.plan[state.defeated],statue=phase!=='spectral';let x,z;
+ if(initial){x=2.15;z=0;}else if(statue){[x,z]=goldenStatueSpot(g,phase==='final'?3.5:1.05);}else{const ax=a.p[2][0],az=a.p[2][2],dx=-ax,dz=-az,d=Math.hypot(dx,dz),ux=d>.2?dx/d:1,uz=d>.2?dz/d:0;[x,z]=clampSpot(g,ax+ux*1.35,az+uz*1.35);}
+ const f=makeFighter(x,-1,statue?'kick':entry.style);f.z=z;const dx=a.p[2][0]-x,dz=a.p[2][2]-z,d=Math.hypot(dx,dz)||1;f.fx=dx/d;f.fz=dz/d;f.p=STYLES[f.style].stand.map(l=>toWorld(f,l));f.arms='normal';f.outfit=cleanOutfit(statue?state.outfit:entry.outfit);f.hp=f.hpMax=statue?100:50;g.fighters[1]=f;g.grips=[];g.lock=null;g.crit[1]=null;g.tourSpecial=null;state.phase=phase;
+ if(statue){configureBoss(f,'goldenliam');f.goldenAnchor=[x,z,f.fx,f.fz];goldenStill(g);}else{f.goldenSpectral=true;configureSpecial(g,entry.id);}
+}
+function configureGolden(g,plan,outfit){g.golden={phase:'seated',defeated:0,plan:JSON.parse(JSON.stringify(plan)),outfit:cleanOutfit(outfit)};goldenMake(g,'seated',true);}
+function goldenAdvance(g){const a=g.fighters[0],b=g.fighters[1],q=g.golden;if(a.hp<=0||a.ko||a.fell){g.over={winner:1,reason:'goldenDefeat'};return;}if(q.phase==='spectral'&&(b.hp<=0||b.ko||b.fell)){q.defeated++;goldenMake(g,q.defeated===5?'final':'seated');g.events.push({kind:q.defeated===5?'goldenFinal':'goldenReturn',victim:1,dmg:0,at:g.fighters[1].p[1].slice(),step:g.step});if(q.defeated===5){g.over={winner:0,reason:'goldenComplete'};return;}}else if(q.phase==='seated'){goldenMake(g,'spectral');g.events.push({kind:'goldenSummon',victim:1,dmg:0,at:g.fighters[1].p[1].slice(),step:g.step});}if(g.turn>rulesOf(g).turnLimit)g.over={winner:1,reason:'timer'};}
+function configureBoss(f,id){f.bossId=id||null;f.kelly=id==='kelly';f.kellyPhase=1;f.kellyExploded=false;f.chudley=id==='chudley';f.bigliam=id==='bigliam';f.thinliam=id==='thinliam';f.maier=id==='maier';f.kershaw=id==='kershaw';f.goldenliam=id==='goldenliam';if(f.goldenliam)goldenSeat(f);f.hpMax=f.bigliam?135:100;if(f.chudley||f.thinliam||f.maier){f.p=STYLES[f.style].stand.map(l=>toWorld(f,bossLocal(f,l)));f.v=STAND.map(()=>[0,0,0]);}}
 function chudKneel(g,i,joint){const f=g.fighters[i];if(!f.chudley||f.down>0||f.ko)return;const was=kneeling(f);f.kneel=Math.max(f.kneel,1.8);f.kneeSide=joint<=11?-1:1;f.bal=Math.max(f.bal,45);if(!was)g.events.push({victim:i,dmg:0,kind:'kneel',at:f.p[joint].slice(),step:g.step});}
 function makeFighter(x, fx, style){
   if (!STYLES[style]) style='kick';
@@ -1384,6 +1399,14 @@ const FLOOR_MOVES=['up','kip','rollL','rollR','rollB','cover','upkick','sweepUp'
 const GROUND_MOVES=['stomp','soccer','pound','drop'];
 const COUNTERS=['cBlow','cCatch','cSweep'];
 const tkWait=(g,i)=>Math.max(0,(g.fighters[i].tkNext||0)-g.turn);
+const TECH_THROW_EVERY=8;
+const techThrowWait=(g,i)=>Math.max(0,(g.fighters[i].techThrowNext||0)-g.turn);
+function techThrowReady(g,i,n){const f=g.fighters[i];return !g.over&&!g.lock&&!f.ko&&!f.fell&&f.hp>0&&!onFloor(f)&&!g.fighters[1-i].ko&&!g.fighters[1-i].fell&&LIMBS[n]?.arm&&!armMissing(f,n)&&!gripOf(g,i,n)&&!crateHeld(g,i)&&!techThrowWait(g,i);}
+// Keep the established grab + direction order format, but enforce one shared cooldown on the simulation side.
+function limitTechThrow(g,i,o){let used=false;for(const [n,ord] of Object.entries(o.limbs)){if(!ord.then)continue;const valid=Array.isArray(ord.then)&&ord.then.length===2&&ord.then.every(Number.isFinite)&&Math.hypot(...ord.then)>.001;
+ if(used||ord.type!=='grab'||!valid||!techThrowReady(g,i,n))delete ord.then;else used=true;
+ }return used;}
+
 const TK_SWEEP_DOWN_BAL=25;
 const tkCooling=m=>['axeKick','sweepKick','flyingKick'].includes(m);
 const sideKickOf=(f,n,o)=>f.style==='tkd'&&['lf','rf'].includes(n)&&o?.type==='strike'&&o.kick==='sideKick';
@@ -1561,7 +1584,7 @@ function assistReady(g){const a=g.assist,f=g.fighters[0];return !!(!salmonPushup
 function assistEvent(g,i,label,blast=false){g.events.push({victim:i,dmg:0,kind:'assist',label,blast,at:g.fighters[i].p[1].slice(),step:g.step});}
 function triggerFarewell(g){
  const a=g.assist,player=g.fighters[0],enemy=g.fighters[1];
- if(smashed(g)||a?.id!=='farewell'||a.farewellWon||g.after||g.practice||g.run?.[0]?.assist!=='farewell'||!player.ko)return false;
+ if(g.golden||smashed(g)||a?.id!=='farewell'||a.farewellWon||g.after||g.practice||g.run?.[0]?.assist!=='farewell'||!player.ko)return false;
  a.farewellWon=true;enemy.hp=0;g.lock=null;g.grips=[];
  assistEvent(g,0,'FAREWELL · VICTORY!',true);
  if(!enemy.ko)knockOut(g,1);
@@ -1594,6 +1617,7 @@ function specialEnemyOrder(g,orders){
  if(!o)return orders;const a=orders.slice();a[1]=o;return a;
 }
 function effectiveOrders(g,orders){
+ if(g.fighters[1].goldenliam){orders=orders.slice();orders[1]=defaultOrders();}
  if(salmonPushup(g,0)){orders=orders.slice();orders[0]=defaultOrders();orders[0].special='pushup';}
  orders=specialEnemyOrder(g,orders);
   if(g.tourSpecial && !g.lock && g.fighters[1].down<=0 && !g.fighters[1].ko && !kneeling(g.fighters[1]) && !g.grips.length){
@@ -1645,7 +1669,29 @@ function maierPunish(g){
  else{loss=Math.min(a.hp,MAIER_PENALTY);a.hp-=loss;if(g.assist?.id==='egg')g.assist.eggTaken=(g.assist.eggTaken||0)+loss;const stats=matchStatsOf(g)[1];stats.damage+=loss;stats.biggest=Math.max(stats.biggest,loss);}
  g.events.push({kind:'maierPenalty',victim:0,by:1,dmg:loss,smashAdded:added,limbs:used.slice(),at:a.p[1].slice(),step:g.step});if(a.hp<=0)knockOut(g,0);
 }
+// Kershaw's scripted attacks are deterministic simulation events, not render timers.
+const KERSHAW={damage:35,close:1.25,kickRange:1.65,kickDamage:14,windup:43,kickStep:19};
+function kershawReady(g){const f=g.fighters[1],v=g.fighters[0];return f.kershaw&&!g.over&&!g.after&&!f.ko&&!f.fell&&f.hp>0&&!v.ko&&!v.fell&&v.hp>0&&f.down<=0&&!kneeling(f)&&!g.lock&&!g.grips.some(k=>!k.dead)&&!(g.assist?.id==='spiked'&&g.turn<=2);}
+function kershawGap(g){const [a,b]=g.fighters;return Math.hypot(a.p[2][0]-b.p[2][0],a.p[2][2]-b.p[2][2]);}
+function kershawIntent(g){if(!kershawReady(g))return null;const f=g.fighters[1],v=g.fighters[0],gap=kershawGap(g);if(gap<=KERSHAW.close)return (g.kershawClose||0)>=1&&g.turn>=(g.kershawKickNext||1)?{kind:'kick'}:null;if(g.turn<(g.kershawNext||1)||armMissing(f,'rh'))return null;
+ const from=f.p[8].slice(),dir=norm(sub(v.p[1],from));return {kind:'shot',from,dir,to:add(from,mul(dir,12))};}
+function kershawCooldown(g){let x=((g.kershawSeed??0x4b455253)^Math.imul(g.turn,0x9e3779b9))>>>0;x^=x>>>16;x=Math.imul(x,0x7feb352d);x^=x>>>15;return 3+((x>>>0)%3);}
+function kershawTarget(g,a){const v=g.fighters[0];let best=null;for(const c of COL){if(jointMissing(v,c[0])||jointMissing(v,c[1]))continue;const center=lerp(v.p[c[0]],v.p[c[1]],c[2]),rel=sub(center,a.from),t=dot(rel,a.dir),r=bossRadius(v,c)+.025;if(t<0||t>12)continue;const offset=len(sub(rel,mul(a.dir,t)));if(offset>r)continue;const entry=t-Math.sqrt(Math.max(0,r*r-offset*offset));if(!best||entry<best.entry)best={joint:c[0],entry,at:add(a.from,mul(a.dir,Math.max(0,entry)))};}return best;}
+function kershawTick(g){const a=g.kershawAttack;if(!a||a.turn!==g.turn||a.done)return;const f=g.fighters[1],v=g.fighters[0];if(!kershawReady(g)||g.run[1].priorityVictim||a.kind==='shot'&&armMissing(f,'rh')){a.done=true;a.cancelled=true;return;}
+ if(g.step<(a.kind==='shot'?KERSHAW.windup:KERSHAW.kickStep))return;a.done=true;
+ if(a.kind==='shot'){
+  if(kershawGap(g)<=KERSHAW.close){a.cancelled=true;return;}
+  g.kershawNext=g.turn+kershawCooldown(g);statAction(g,1,'kershaw:shot');const target=kershawTarget(g,a);a.fired=g.step;a.hit=target?.at||a.to;
+  g.events.push({kind:'kershawFire',victim:1,dmg:0,at:a.from.slice(),step:g.step,miss:!target});
+  if(!target)return;hurt(g,0,KERSHAW.damage,'kershawShot',target.at,false,'kershaw:shot',g.turn,false,target.joint);const hit=g.events.at(-1);Object.assign(hit,{by:1,joint:target.joint,dir:a.dir});if(!hit.gearAbsorbed&&!hit.iron&&!unstoppable(g,0)){react(g,0,target.joint,[a.dir[0],a.dir[2]],hit.impactDamage??hit.dmg,false);}
+ }else{
+  g.kershawKickNext=g.turn+3;g.kershawClose=0;statAction(g,1,'kershaw:kick');if(kershawGap(g)>KERSHAW.kickRange){g.events.push({kind:'kershawKickMiss',victim:1,dmg:0,at:f.p[1].slice(),step:g.step});return;}
+  const dir=assistDir(g,1),blocked=!onFloor(v)&&['lh','rh'].some(n=>!armMissing(v,n)&&g.run[0].o.limbs[n].type==='block');hurt(g,0,blocked?7:KERSHAW.kickDamage,blocked?'block':'kick',v.p[1],false,'kershaw:kick',g.turn,blocked,1,'kick');const hit=g.events.at(-1);Object.assign(hit,{by:1,joint:1,dir:[dir[0],0,dir[1]],kershawKick:true});if(!hit.gearAbsorbed&&!hit.iron&&!unstoppable(g,0))forceAssistDown(g,0,1.15,dir,blocked?2.2:5.2);
+ }
+ if(v.hp<=0&&!v.ko)knockOut(g,0);
+}
 function startTurn(g, orders){
+  const kershaw=kershawIntent(g);
   if(!rulesOf(g).stamina)g.fighters.forEach(f=>f.sta=100);
   // practice: nobody stays hurt, and the dummy never tires
   if (g.practice) g.fighters.forEach((f,i)=>{ f.hp=100; if (i===1 || g.practice.freeStamina) f.sta=100; });
@@ -1661,6 +1707,7 @@ function startTurn(g, orders){
   candidates.sort((a,b)=>a.born-b.born||((g.turn%2===0)?a.i-b.i:b.i-a.i));
   const priority=candidates[0]?.i;
   if(priority!=null){orders=orders.slice();orders[1-priority]=defaultOrders();if(priority===1)active=null;}
+  if(g.fighters[1].kershaw){g.kershawClose=kershawGap(g)<=KERSHAW.close?(g.kershawClose||0)+1:0;g.kershawAttack=null;if(kershaw&&priority==null){orders=orders.slice();orders[1]=defaultOrders();g.kershawAttack={...kershaw,turn:g.turn};}}
   const can=[specials(g,0), specials(g,1)];
   g.step = 0; g.events = [];g.specialStart=specialStart;
   g.run = orders.map((o,i) => {
@@ -1715,7 +1762,7 @@ function startTurn(g, orders){
     if(active==='rocket'){r.rush={at:r.o.limbs.rh.part,follow:.48,speed:11,until:.83,left:5};delete r.dest;}
     assistEvent(g,0,ASSISTS[active].name.toUpperCase());
   }
-  g.run.forEach((run,i)=>{for(const n of ['lh','rh'])if(armMissing(g.fighters[i],n)){run.o.limbs[n]={type:'guard'};run.done[n]=true;delete run.aim[n];}spend(g,i,run);});
+  g.run.forEach((run,i)=>{for(const n of ['lh','rh'])if(armMissing(g.fighters[i],n)){run.o.limbs[n]={type:'guard'};run.done[n]=true;delete run.aim[n];}if(limitTechThrow(g,i,run.o))g.fighters[i].techThrowNext=g.turn+TECH_THROW_EVERY;spend(g,i,run);});
   if(g.fighters[1].maier)g.run[0].maierViolation=maierViolations(g,0,g.run[0]);
   g.run.forEach((run,i)=>{
     if(g.fighters[i].ko)return;
@@ -1944,6 +1991,11 @@ function pose(g, i, t){
     }
   }
   if(g.arena==='warehouse'&&(crateHeld(g,i)||run.env==='pickup'&&!run.envDone)&&f.down<=0&&!f.ko){const p=crateHeld(g,i),pickup=!p&&run.env==='pickup',reach=run.env==='throw'&&t<.25?.65:.47;for(const n of ['lh','rh']){const L=LIMBS[n],target=toWorld(f,[L.side*.25,pickup?.72:run.env==='throw'&&run.envPart===0?1.58:1.13,reach]);const a=ik(T[L.root],target,L.a,L.b,add(mul(r,L.side),[0,-.4,0]));T[L.mid]=a.mid;T[L.end]=a.end;power[L.mid]=power[L.end]=.9;}}
+  if(i===1&&f.kershaw&&g.kershawAttack?.turn===g.turn&&!g.kershawAttack.cancelled&&f.down<=0&&!f.ko){
+    const a=g.kershawAttack;
+    if(a.kind==='kick'&&t<.64){const L=LIMBS.rf,w=Math.sin(Math.PI*clamp(t/.64,0,1)),extension=clamp(t/.26,0,1)*clamp((.64-t)/.25,0,1),hip=T[L.root];const target=add(hip,add(mul(fw,.25+.85*extension),[0,-.60+.64*w,0]));const k=ik(hip,lerp(T[L.end],target,w),...limbSize(f,L),add(fw,[0,.3,0]));T[L.mid]=k.mid;T[L.end]=k.end;power[L.mid]=power[L.end]=w;}
+    if(a.kind==='shot'&&!a.done){const L=LIMBS.rh,k=ik(T[L.root],a.from,...limbSize(f,L),add(mul(r,.8),[0,-.5,0]));T[L.mid]=k.mid;T[L.end]=k.end;power[L.mid]=power[L.end]=.8;}
+  }
   return {T, power};
 }
 
@@ -1954,6 +2006,7 @@ function step(g){
   // footwork and automatic facing
   for (let i=0;i<2;i++){
     const f=F[i], o=g.run[i].o, opp=F[1-i];
+    if(f.goldenliam)continue;
     f.x+=f.slide[0]*DT; f.z+=f.slide[1]*DT;
     const fade=(v,tau)=>[v[0]*Math.exp(-DT/tau), v[1]*Math.exp(-DT/tau)];
     f.slide=fade(f.slide,slideDecay(g,f)); f.leanGoal=fade(f.leanGoal,.75); f.snapGoal=fade(f.snapGoal,.45);
@@ -2033,7 +2086,7 @@ function step(g){
   const poses=[pose(g,0,t), pose(g,1,t)];
   const prev = F.map(f=>f.p.map(p=>p.slice()));
   for (let i=0;i<2;i++){
-    const f=F[i], {T,power}=poses[i];giantMaintain(g,i);
+    const f=F[i], {T,power}=poses[i];if(f.goldenliam)continue;giantMaintain(g,i);
     if(f.chudley&&!f.ko&&!f.chudFall){f.down=0;f.flung=0;f.bal=Math.max(f.bal,35);}if(f.chudley&&f.chudFall&&f.down<=0)f.chudFall=false;
     if(goblinBraced(g,i)){f.down=0;f.flung=0;f.kneel=0;f.bal=Math.max(f.bal,35);}
     const held = g.grips.some(k=>k.by!==i), fl=floorPose(g,i,t);
@@ -2084,7 +2137,7 @@ function step(g){
   }
   const vel = F.map(f=>f.v.map(v=>v.slice()));
   for (let it=0;it<4;it++){
-    for (const f of F) for (const [a,b,rest] of (f.chudley?chudBones:f.thinliam?thinBones:f.maier?maierBones:BONES)) {
+    for (const f of F) if(!f.goldenliam) for (const [a,b,rest] of (f.chudley?chudBones:f.thinliam?thinBones:f.maier?maierBones:BONES)) {
       if(jointMissing(f,a)||jointMissing(f,b))continue;const d=sub(f.p[b],f.p[a]), l=len(d)||1e-6, diff=(l-rest*fighterScale(f))/l, wa=1/MASS[a], wb=1/MASS[b], w=wa+wb;
       f.p[a]=add(f.p[a], mul(d, diff*wa/w)); f.p[b]=sub(f.p[b], mul(d, diff*wb/w));
     }
@@ -2096,10 +2149,12 @@ function step(g){
     }
   }
   for(const f of F)for(const j of [4,5,7,8])if(jointMissing(f,j)){f.p[j]=f.p[j<=5?3:6].slice();f.v[j]=f.v[j<=5?3:6].slice();}
+  if(F[1].goldenliam)goldenStill(g);
   collide(g, vel);
   if (g.step===Math.floor(TURN_STEPS*.72)) for (let i=0;i<2;i++) overswing(g,i);
   for (let i=0;i<2;i++){
     const f=F[i];
+    if(f.goldenliam)continue;
     if(goblinBraced(g,i)){f.down=0;f.flung=0;f.kneel=0;f.bal=Math.max(f.bal,35);}
     for (let j=0;j<15;j++) {
       const nv = mul(sub(f.p[j],prev[i][j]), 1/DT);
@@ -2153,6 +2208,7 @@ function step(g){
   const dx=F[1].x-F[0].x, dz=F[1].z-F[0].z, d=Math.hypot(dx,dz);
   const gap=.55*(fighterScale(F[0])+fighterScale(F[1]))/2;if (d<gap && F[0].down<=0 && F[1].down<=0) { const ux=d>1e-4?dx/d:1, uz=d>1e-4?dz/d:0, push=(gap-d)*.1; F[0].x-=ux*push; F[0].z-=uz*push; F[1].x+=ux*push; F[1].z+=uz*push; }
   for (let i=0;i<2;i++) if (F[i].hp<=0 && !F[i].ko) knockOut(g,i);
+  if(F[1].goldenliam)goldenStill(g);
   g.step++;
 }
 
@@ -2416,6 +2472,7 @@ function hurt(g,i,dmg,kind,at,fromFinale,statKey,statTurn,statBlocked,joint,atta
   const gear=kind!=='crate'&&statKey!=='env:throw'&&i===0&&g.assist?.id==='headgear'&&!g.assist.used&&Number.isInteger(joint)&&joint>=0&&joint<15&&kind!=='block'&&!statBlocked&&!g.run?.[i]?.unstoppable&&dmg>=critThreshold(g)&&canCrit(g,1-i);
   if(gear){dmg=0;g.assist.used=true;g.crit[1-i]=g.turn;detachHat(g,i,0,assistDir(g,1));assistEvent(g,i,'HEADGEAR BROKEN');}
   if(g.fighters[i].specialHelmet&&(joint===0||kind==='recoil')&&dmg>0)dmg=Math.max(1,Math.round(dmg*.25));
+  if(g.fighters[i].goldenliam){const a=g.fighters[0],f=g.fighters[i],amount=attack&&!g.after&&!a.ko&&!a.fell&&a.hp>0?Math.min(a.hpMax-a.hp,Math.max(0,Math.round(dmg))):0;if(amount>0)a.hp+=amount;if(attack){const key=statKey||'impact';statContact(g,0,key,!!statBlocked,0,0,statTurn??g.turn);}g.events.push({victim:i,dmg:0,kind:'goldenHeal',at:at.slice(),step:g.step,heal:amount,visualImpact:attack&&!g.after?Math.max(0,Math.round(dmg)):0,impactDamage:0,gearAbsorbed:true});return;}
   const impactDamage=dmg;
   let smashAdded=0;
   if(smashed(g)){const victim=g.fighters[i],before=smashDamage(victim);if(!g.after&&!victim.ko&&!victim.fell&&kind!=='missed'){victim.smashDamage=Math.min(SMASH_MAX,before+Math.max(0,impactDamage));smashAdded=victim.smashDamage-before;}dmg=0;heal=0;}
@@ -2438,10 +2495,10 @@ function hurt(g,i,dmg,kind,at,fromFinale,statKey,statTurn,statBlocked,joint,atta
     statContact(g,1-i,key,statBlocked??kind==='block',dmg,Math.max(0,oldHp-f.hp),statTurn??g.turn);
   }
   if (kind==='block'&&f.sta<100) f.sta=Math.min(100,f.sta+BLOCK_REGEN);
-  g.events.push({victim:i, dmg, kind, at:at.slice(), step:g.step,impactDamage:impactDamage!==dmg?impactDamage:undefined,smashAdded:smashAdded||undefined,heal:heal||undefined,gearAbsorbed:gear||undefined,iron:protectedByIron||undefined,...(kind==='ringout'?{fatalRingOut:g.arena==='dojo'&&!g.practice&&oldHp>0&&f.hp<=0}:{})});
+  g.events.push({victim:i, dmg, kind, at:at.slice(), step:g.step,spectral:f.goldenSpectral||undefined,impactDamage:impactDamage!==dmg?impactDamage:undefined,smashAdded:smashAdded||undefined,heal:heal||undefined,gearAbsorbed:gear||undefined,iron:protectedByIron||undefined,...(kind==='ringout'?{fatalRingOut:g.arena==='dojo'&&!g.practice&&oldHp>0&&f.hp<=0}:{})});
 }
 function knockDown(g,i,secs){
-  const f=g.fighters[i]; if(giantKneel(g,i))return; if(g.run?.[i]?.tk==='kipKick'&&!g.run[i].tkRecovered&&!g.run[i].done.rf&&!unstoppable(g,i))g.run[i].tkInterrupted=true; if (f.down>0 || goblinBraced(g,i) || (f.chudley&&!f.chudFall&&!f.ko)) return;
+  const f=g.fighters[i]; if(f.goldenliam||giantKneel(g,i))return; if(g.run?.[i]?.tk==='kipKick'&&!g.run[i].tkRecovered&&!g.run[i].done.rf&&!unstoppable(g,i))g.run[i].tkInterrupted=true; if (f.down>0 || goblinBraced(g,i) || (f.chudley&&!f.chudFall&&!f.ko)) return;
   if (g.run?.[i]?.unstoppable && !f.ko && !g.lock) return;
   f.down=secs; f.bal=100; f.grounded=false; f.thrownFall=false;
   g.events.push({victim:i, dmg:0, kind:'down', at:f.p[1].slice(), step:g.step});
@@ -2461,7 +2518,7 @@ function collide(g, vel){
       if (run.done[n] || gripOf(g,i,n) || (me.down>0 && !kicking) || opp.ko) continue;
       if (run.special==='pound' && n==='rh' && g.step<TURN_STEPS*.5) continue;
       if (ord.type==='grab' && L.arm) {
-        if (unstoppable(g,1-i)) continue;
+        if (opp.goldenliam||unstoppable(g,1-i)) continue;
         let best=null, bd=run.counter==='cCatch'?.55:.30;
         for (let j=0;j<15;j++) { if(jointMissing(opp,j))continue;const d=len(sub(me.p[L.end],opp.p[j])) - (ord.part===j?.08:0); if (d<bd) {bd=d; best=j;} }
         if (best!=null) {
@@ -2658,7 +2715,7 @@ function blowAway(g,i,joint,dir){
 // Out of health: every muscle lets go and the last blow carries the body.
 function knockOut(g,i){
   if(i===0&&reviveAssist(g))return;
-  const f=g.fighters[i];
+  const f=g.fighters[i];if(f.goldenliam){goldenStill(g);return;}
   const last=[...g.events].reverse().find(e=>e.victim===i && e.dmg>0);
   detachMedal(g,i);f.ko=true; f.down=1e9; f.kneel=0; f.flung=.35; f.lean=[0,0]; f.leanGoal=[0,0]; f.slide=[0,0];
   g.grips=[];
@@ -2704,7 +2761,7 @@ function aftermath(g){
 
 function resetRingPositions(g){
  const fresh=newGame(g.arena,g.fighters.map(f=>f.style),g.rules).fighters;
- fresh.forEach((f,i)=>{const old=g.fighters[i];if(old.bossId)configureBoss(f,old.bossId);for(const k of ['hp','sta','meter','unTurn','outfit','hatLost','hpMax','assistHeadgear','medalLost','tkNext','kellyPhase','kellyExploded','smashDamage'])if(old[k]!==undefined)f[k]=old[k];});
+ fresh.forEach((f,i)=>{const old=g.fighters[i];if(old.bossId)configureBoss(f,old.bossId);for(const k of ['hp','sta','meter','unTurn','outfit','hatLost','hpMax','assistHeadgear','medalLost','tkNext','techThrowNext','kellyPhase','kellyExploded','smashDamage'])if(old[k]!==undefined)f[k]=old[k];});
  g.fighters=fresh;configureSpecial(g,g.tourSpecial);g.grips=[];g.lock=null;
 }
 function settleRingOut(g,out){
@@ -2734,8 +2791,8 @@ function endTurn(g){
   }
   // practice: whoever went off the roof is put back
   if (g.practice && g.fighters.some(f=>f.fell)) {
-    const keep=g.fighters.map(f=>[f.hp,f.sta,f.meter,f.unTurn,f.outfit,f.hatLost,f.hpMax,f.assistHeadgear,f.medalLost,f.tkNext,f.smashDamage]), fresh=newGame(g.arena, g.fighters.map(f=>f.style),g.rules).fighters;
-    fresh.forEach((f,i)=>[f.hp,f.sta,f.meter,f.unTurn,f.outfit,f.hatLost,f.hpMax,f.assistHeadgear,f.medalLost,f.tkNext,f.smashDamage]=keep[i]); fresh.forEach((f,i)=>{if(g.fighters[i].bossId){const hpMax=f.hpMax;configureBoss(f,g.fighters[i].bossId);if(f.bigliam||f.thinliam)f.hpMax=hpMax;}}); g.fighters=fresh; g.grips=[]; g.lock=null;
+    const keep=g.fighters.map(f=>[f.hp,f.sta,f.meter,f.unTurn,f.outfit,f.hatLost,f.hpMax,f.assistHeadgear,f.medalLost,f.tkNext,f.techThrowNext,f.smashDamage]), fresh=newGame(g.arena, g.fighters.map(f=>f.style),g.rules).fighters;
+    fresh.forEach((f,i)=>[f.hp,f.sta,f.meter,f.unTurn,f.outfit,f.hatLost,f.hpMax,f.assistHeadgear,f.medalLost,f.tkNext,f.techThrowNext,f.smashDamage]=keep[i]); fresh.forEach((f,i)=>{if(g.fighters[i].bossId){const hpMax=f.hpMax;configureBoss(f,g.fighters[i].bossId);if(f.bigliam||f.thinliam)f.hpMax=hpMax;}}); g.fighters=fresh; g.grips=[]; g.lock=null;
   }
   const assist=g.assist,player=g.fighters[0];
   if(assist?.id==='egg'){
@@ -2748,6 +2805,7 @@ function endTurn(g){
   if(assist?.id==='ragebait'){assist.rageTurn=assist.ragePending===g.turn+1?g.turn+1:0;delete assist.ragePending;}
   g.run=null; g.turn++;
   const [a,b]=g.fighters;
+  if(g.golden){goldenAdvance(g);return;}
   if(smashed(g)&&!g.practice){if(a.fell||b.fell||g.turn>rulesOf(g).turnLimit)g.over={winner:a.fell===b.fell?-1:a.fell?1:0,reason:a.fell||b.fell?'ringout':'timer'};return;}
   if (!g.practice && (a.hp<=0||b.hp<=0||g.turn>rulesOf(g).turnLimit)) g.over = g.assist?.farewellWon ? {winner:0,reason:'farewell'} : a.hp===b.hp ? {winner:-1} : {winner:a.hp>b.hp?0:1};
 }
@@ -2789,7 +2847,7 @@ function tick(g){
     const o=g.run[i].o, me=g.fighters[i];
     if (me.down>0) continue;
     const mine=gripsBy(g,i);
-    // grab-and-throw in one turn: a bit weaker than throwing from a settled grip
+    // Tech Throw: same immediate throw strength as the original grab-and-throw.
     const quick=mine.find(k=>k.age===0 && k.then && g.step-k.born>=10);
     if (quick) { throwOpponent(g,i,quick.then, gripsBy(g,i).length>1?1:.8); continue; }
     if (g.step!==Math.floor(TURN_STEPS*.3)) continue;
@@ -2808,7 +2866,7 @@ function tick(g){
       v.slam={dmg:Math.round(18*power),statKey:"throw",statTurn:g.turn,age:0};
     }
   }
-  step(g);for(let i=0;i<2;i++)giantMaintain(g,i);kellyCheck(g);if(!rulesOf(g).stamina)g.fighters.forEach(f=>f.sta=100);
+  kershawTick(g);step(g);for(let i=0;i<2;i++)giantMaintain(g,i);kellyCheck(g);if(!rulesOf(g).stamina)g.fighters.forEach(f=>f.sta=100);
   if (g.step>=TURN_STEPS||g.nonfatalOut) { endTurn(g); return false; }
   return true;
 }
@@ -2818,7 +2876,7 @@ function victoryPose(g,i,t){const f=g.fighters[i];if(f.ko||f.fell||f.down>0||kne
  const runs=g.fighters.map(()=>({o:defaultOrders(),done:{},aim:{}}));runs[i].taunt=cleanOutfit(f.outfit).taunt1;
  const view={...g,over:null,grips:[],lock:null,run:runs};return pose(view,i,t).T;
 }
-return {maierBans,maierSpecialLimbs,maierViolations,FOUNDRY,foundryVent,foundryZone,showdownRadius,showdownInterval,SHOWDOWN_RADII,glassesCounterOrder,crateActions,crateHeld,crateNear,warehousePush,TK_KICKS,tkWait,tkCooling,effectiveOrders,applyAssist,assistReady,newMatchStats,victoryPose,configureSpecial,configureBoss,pose3,pileKeys,pressKeys,finaleWorld,canTaunt,TECH,UN_EVERY,FINALE_FULL,unReady,unWait,finaleReady,canKickFree,FOOTWORK,FOOT_COST,BOX_STEP,canFoot,STYLES,PUNCHES,HIGH_GUARD,ARENAS,clampSpot,CRIT_DMG,CRIT_EVERY,canCrit,dropNow,BLOCK_REGEN,TURN_REGEN,REST_REGEN,specials,onFloor,FLOOR_MOVES,GROUND_MOVES,COUNTERS,aftermath,kneeling,leaping,BREAK_AGE,J,STAND,LIMBS,TURN_STEPS,DT,RING,MAX_TURNS,newGame,defaultOrders,startTurn,tick,runTurn,gripsBy,gripOf,inReach,toLocal,toWorld,basis};
+return {configureGolden,goldenSeat,KERSHAW,kershawIntent,kershawCooldown,techThrowWait,techThrowReady,limitTechThrow,TECH_THROW_EVERY,maierBans,maierSpecialLimbs,maierViolations,FOUNDRY,foundryVent,foundryZone,showdownRadius,showdownInterval,SHOWDOWN_RADII,glassesCounterOrder,crateActions,crateHeld,crateNear,warehousePush,TK_KICKS,tkWait,tkCooling,effectiveOrders,applyAssist,assistReady,newMatchStats,victoryPose,configureSpecial,configureBoss,pose3,pileKeys,pressKeys,finaleWorld,canTaunt,TECH,UN_EVERY,FINALE_FULL,unReady,unWait,finaleReady,canKickFree,FOOTWORK,FOOT_COST,BOX_STEP,canFoot,STYLES,PUNCHES,HIGH_GUARD,ARENAS,clampSpot,CRIT_DMG,CRIT_EVERY,canCrit,dropNow,BLOCK_REGEN,TURN_REGEN,REST_REGEN,specials,onFloor,FLOOR_MOVES,GROUND_MOVES,COUNTERS,aftermath,kneeling,leaping,BREAK_AGE,J,STAND,LIMBS,TURN_STEPS,DT,RING,MAX_TURNS,newGame,defaultOrders,startTurn,tick,runTurn,gripsBy,gripOf,inReach,toLocal,toWorld,basis};
 })();
 if (typeof module!=='undefined') module.exports = Sim;
 
@@ -2871,7 +2929,7 @@ function edgeward(g,i){
 }
 
 // the everyday fighter: sensible habits plus a lot of chance
-function availableOrder(g,i,o){const f=g.fighters[i];if(!f.arms||f.arms==='normal')return o;const left=o.limbs.lh,right=o.limbs.rh;if(f.arms==='one'&&left.type!=='guard'&&right.type==='guard')o.limbs.rh={...left};if(f.arms==='none'&&!o.special){const active=[left,right].find(l=>l.type==='strike'||l.type==='grab');if(active&&!['lf','rf','lk','rk','hd'].some(n=>o.limbs[n].type==='strike')){const n=boxer(g,i)?'hd':'rf';o.limbs[n]={type:'strike',part:active.part??1};if(gap(g)>.7&&!(o.step?.[0]||o.step?.[1])&&!o.foot)o.step=[0,Math.min(.75,Math.max(0,gap(g)-.58))];}}for(const n of ['lh','rh'])if(armMissing(f,n))o.limbs[n]={type:'guard'};return o;}
+function availableOrder(g,i,o){const f=g.fighters[i];if(!f.arms||f.arms==='normal'){S.limitTechThrow(g,i,o);return o;}const left=o.limbs.lh,right=o.limbs.rh;if(f.arms==='one'&&left.type!=='guard'&&right.type==='guard')o.limbs.rh={...left};if(f.arms==='none'&&!o.special){const active=[left,right].find(l=>l.type==='strike'||l.type==='grab');if(active&&!['lf','rf','lk','rk','hd'].some(n=>o.limbs[n].type==='strike')){const n=boxer(g,i)?'hd':'rf';o.limbs[n]={type:'strike',part:active.part??1};if(gap(g)>.7&&!(o.step?.[0]||o.step?.[1])&&!o.foot)o.step=[0,Math.min(.75,Math.max(0,gap(g)-.58))];}}for(const n of ['lh','rh'])if(armMissing(f,n))o.limbs[n]={type:'guard'};S.limitTechThrow(g,i,o);return o;}
 function habit(g,i,rand){return availableOrder(g,i,habitRaw(g,i,rand));}
 function habitRaw(g,i,rand){
   const can=S.specials(g,i), pick=a=>a[rand()*a.length|0];
@@ -2916,7 +2974,7 @@ function habitRaw(g,i,rand){
     if(S.canFoot(g,i)){const y=rand(), foot=d>1.6?(y<.6?'in':null):y<.1?'back':y<.2?pick(['left','right']):null; if(foot){o.foot=foot;o.step=[0,0]}}
     if(['kick','tkd'].includes(you.style)&&d<1.5&&rand()<.14){o.limbs.lh={type:'low'};o.limbs.rh=rand()<.5?{type:'low'}:{type:'strike',part:0};return o}
     if(x<.18){o.limbs.lh={type:'block'};o.limbs.rh={type:'block'}}
-    else if(x<.27){o.limbs.lh={type:'grab',part:1};o.limbs.rh={type:'grab',part:pick([1,3,6])}}
+    else if(x<.27){o.limbs.lh={type:'grab',part:1};o.limbs.rh={type:'grab',part:pick([1,3,6])};if(S.techThrowReady(g,i,'lh')&&rand()<.35)o.limbs.lh.then=pick(DIRS)}
     // straight shots keep one hand home; the big swing is saved for fresh legs
     else{const pu=pick([undefined,undefined,'hook','hook','upper','upper',me.sta>45?'hay':undefined]);o.limbs[pick(['lh','rh'])]={type:'strike',part:pick([0,0,1,2]),punch:pu}}
     return o;
@@ -2924,7 +2982,7 @@ function habitRaw(g,i,rand){
   if(me.style!=='tkd'&&d<1.15&&rand()<.25){o.limbs[pick(['hd','lk','rk'])]={type:'strike',part:pick([0,1,1,2])};return o}
   if(rand()<.08)o.limbs.hd={type:'move',local:pick(SLIPS)};
   if(x<.15){o.limbs.lh={type:'block'};o.limbs.rh={type:'block'}}
-  else if(x<.3){o.limbs.lh={type:'grab',part:1};o.limbs.rh={type:'grab',part:pick([1,3,6])};if(rand()<.35)o.limbs.lh.then=pick(DIRS)}
+  else if(x<.3){o.limbs.lh={type:'grab',part:1};o.limbs.rh={type:'grab',part:pick([1,3,6])};if(rand()<.35&&S.techThrowReady(g,i,'lh'))o.limbs.lh.then=pick(DIRS)}
   else if(x<.55){o.limbs[pick(['lf','rf'])]={type:'strike',part:pick([0,1,2,10,13])};o.limbs.lh={type:'block'}}
   else{o.limbs[pick(['lh','rh'])]={type:'strike',part:pick([0,0,1,2])}}
   return o;
@@ -2973,6 +3031,7 @@ function ideas(g,i,rand){
     make({lh:{type:'block'},rh:{type:'block'}});
     make({lh:{type:'grab',part:1},rh:{type:'grab',part:1}},near);
   }
+  for(const n of arm)if(S.techThrowReady(g,i,n)){const other=arm.find(k=>k!==n),dir=fatalEnabled(g.arena,rulesOf(g))?edgeward(g,i):[0,1];make({[n]:{type:'grab',part:1,then:dir},...(other?{[other]:{type:'grab',part:1}}:{})},near);}
   if(box){
     make({lh:{type:'low'},rh:{type:'low'}});
     if(S.canFoot(g,i)){
@@ -2997,7 +3056,8 @@ function ideas(g,i,rand){
 // how good the position is for side i after trying a turn
 function score(before,after,i){
   const a=before.fighters, b=after.fighters, me=i, you=1-i;
-  const lost=k=>a[k].hp-b[k].hp;
+  const spectralDefeated=before.golden?.phase==='spectral'&&after.golden?.defeated>before.golden.defeated;
+  const lost=k=>k===1&&spectralDefeated?a[k].hp:k===1&&before.golden?.phase==='seated'?0:a[k].hp-b[k].hp;
   let v=lost(you)*1.15-lost(me);if(smashed(after))v+=.35*((smashDamage(b[you])-smashDamage(a[you]))-(smashDamage(b[me])-smashDamage(a[me])));
   v+=((a[you].bal-b[you].bal)-(a[me].bal-b[me].bal))*.05;
   if(b[you].down>0&&a[you].down<=0)v+=9;
@@ -3011,6 +3071,7 @@ function score(before,after,i){
   const d=gap(after); v-=Math.max(0,d-1.5)*3;
   if(b[you].ko||b[you].fell)v+=500;
   if(b[me].ko||b[me].fell)v-=600;
+  if(spectralDefeated)v+=i===0?500:-600;
   if(smashed(after)&&fatalEnabled(after.arena,rulesOf(after))){const edge=f=>after.arena==='subway'?Math.abs(f.p[2][2])/2.25:after.arena==='showdown'?Math.hypot(f.p[2][0],f.p[2][2])/S.showdownRadius(after):Math.max(Math.abs(f.p[2][0]),Math.abs(f.p[2][2]))/S.ARENAS.roof.half;v+=18*((edge(b[you])-edge(a[you]))-(edge(b[me])-edge(a[me])));}
   if(after.arena==='subway')v-=Math.max(0,Math.abs(b[me].z)-1.25)*4;
   if(after.arena==='showdown')v-=Math.max(0,Math.hypot(b[me].x,b[me].z)-S.showdownRadius(after)+.85)*6;
@@ -3050,10 +3111,42 @@ function* tactical(g,i,rand){
   return ranked.length>1 && ranked[0].v-ranked[1].v<8 && rand()<.25 ? ranked[1].o : ranked[0].o;
 }
 
+// Kershaw prefers spacing over chasing. Use the same simulator as the normal
+// tactical AI, and only choose an ordinary attack if it beats a safe retreat.
+function* kershawSpace(g,i,level,rand){
+  const me=g.fighters[i],you=g.fighters[1-i],can=S.specials(g,i),d=gap(g);
+  if(lockable(can)||can.floor.length||g.grips.some(k=>!k.dead)||S.kneeling(me)||me.ko||me.fell)return null;
+  const defensive=[],offensive=[];
+  const add=(list,step,limbs={},extra={})=>{const o=blank(g,i);o.step=step;Object.assign(o.limbs,limbs);Object.assign(o,extra);list.push(availableOrder(g,i,o));};
+  const guard=Object.fromEntries(['lh','rh'].filter(n=>!armMissing(me,n)).map(n=>[n,{type:'block'}]));
+  for(const step of [[0,-.75],[-.53,-.53],[.53,-.53],[-.75,0],[.75,0],[0,0]])add(defensive,step);
+  if(d<2.35&&me.sta>=12){add(defensive,[0,0],guard);add(defensive,[0,-.48],guard);}
+  // No speculative long-range lunges; attack from current spacing, including
+  // exposed grounded targets and earned counters. Never read actual player orders.
+  if(d<=1.95){
+    for(const n of ['lf','rf'])if(me.sta>=S.TK_KICKS.sideKick.cost)add(offensive,[0,0],{[n]:{type:'strike',part:1,kick:'sideKick'}});
+    if(d<=1.1)for(const n of ['lh','rh'])if(!armMissing(me,n))add(offensive,[0,0],{[n]:{type:'strike',part:1}});
+    for(const m of [...can.counter,...can.ground,...can.tech])if(['cBlow','cCatch','puntKick','groundAxeKick','axeKick','sweepKick','flyingKick'].includes(m)&&(!S.TK_KICKS[m]||me.sta>=S.TK_KICKS[m].cost)&& (m!=='flyingKick'||S.onFloor(you)||d>=1.55))add(offensive,[0,0],{},{special:m,part:1});
+  }
+  const replies=[blank(g,1-i),habit(g,1-i,rand)];
+  if(level==='expert')replies.push(habit(g,1-i,rand));
+  const rate=(c)=>{const a=c.fighters[i],b=c.fighters[1-i],dist=gap(c),dealt=you.hp-b.hp,taken=me.hp-a.hp;
+    const safe= Math.min(dist,2.65)*9-Math.max(0,1.4-dist)*8;
+    const half=S.ARENAS[c.arena]?.half||3,edge=Math.max(Math.abs(a.x),Math.abs(a.z));
+    const wall=['inferno','ring','alley','warehouse','foundry','roof'].includes(c.arena)?Math.max(0,edge-half+.65)*12:0;
+    return {v:dealt*1.05-taken*1.4+safe-wall+(a.sta-me.sta)*.10+(S.onFloor(b)&&!S.onFloor(you)?6:0)-(S.onFloor(a)?16:0)+(b.ko||b.fell?500:0)-(a.ko||a.fell?600:0),dealt,taken};};
+  let best=null,attack=null;
+  for(const [isAttack,list] of [[false,defensive],[true,offensive]])for(const o of list){let v=0,dealt=0,taken=0;for(const reply of replies){const c=copy(g),both=[];both[i]=copy(o);both[1-i]=copy(reply);S.runTurn(c,both);const r=rate(c);v+=r.v;dealt+=r.dealt;taken+=r.taken;yield;}v/=replies.length;dealt/=replies.length;taken/=replies.length;
+    if(isAttack){if(dealt>=7&&dealt>=taken+3&&(!attack||v>attack.v))attack={o,v};}else if(!best||v>best.v)best={o,v};
+  }
+  return attack&&attack.v>best.v+3?attack.o:best.o;
+}
+
 // returns a generator whose final value is the orders
 function* think(g,i,level,rand=Math.random){
   if(i===0&&S.specials(g,i).floor.includes('pushup')){const o=blank(g,i);o.special='pushup';return o;}
-  if(i===1){const counter=S.glassesCounterOrder(g);if(counter)return counter;}
+  if(i===1){if(g.fighters[1].goldenliam)return blank(g,i);if(S.kershawIntent(g))return blank(g,i);const counter=S.glassesCounterOrder(g);if(counter)return counter;}
+  if(i===1&&g.fighters[i].kershaw){const o=yield* kershawSpace(g,i,level,rand);if(o)return o;}
   if(i===1&&g.tourSpecial==='noarmsandy'){return S.effectiveOrders(g,[blank(g,0),blank(g,1)])[1];}
   if(g.arena==='warehouse'){const a=S.crateActions(g,i),held=S.crateHeld(g,i);if(held&&a.includes('throw')){const o=blank(g,i);o.env=gap(g)<=4.35?'throw':'drop';if(o.env==='throw')o.envPart=rand()<.35?0:1;return o;}if(a.includes('pickup')&&gap(g)>1.0&&gap(g)<4.2&&g.fighters[i].sta>=30&&rand()<.40){const o=blank(g,i);o.env='pickup';return o;}}
   const thin=!!g.fighters[i].thinliam,enhanced=thin&&level==='expert';if(thin)level=thinLiamLevel(level);
@@ -3445,14 +3538,14 @@ function tourSelectionUI(){const selected=$('tourDifficulty').value,style=$('tou
 function tourModifierPanels(o){const host=$('tourRulesNote');host.replaceChildren();const summary=tourRuleSummary(o);for(const part of summary==='Standard rules'?[]:summary.split(' | ')){const idx=part.indexOf(': '),box=document.createElement('div'),label=document.createElement('strong'),value=document.createElement('span');box.className='tourModifier '+(part.startsWith('Custom rule')?'rule':'mutator');label.textContent=part.slice(0,idx);value.textContent=part.slice(idx+2);box.append(label,value);host.append(box);}if(o.special==='goblin'&&tourRules(o).arms==='none'){const el=document.createElement('small');el.textContent='Leap-grab unavailable without arms.';host.append(el);}}
 
 function tourMenu(){tourCancelConfirm();tournament=null;$('tournament').dataset.kind='setup';const saved=tourLoad();$('tourResult').hidden=true;tourChallenge();$('tourSetup').hidden=false;$('tourPreview').hidden=true;$('tourResume').hidden=!saved;$('tourResume').textContent=saved?'Resume '+saved.difficulty+' · Fight '+(saved.index+1)+'/'+saved.roster.length:'Resume saved tournament';$('tourSummary').textContent='Choose your challenge.';$('tourPracticeStart').hidden=!tourPracticeUnlocked;$('tourDevTools').hidden=true;show('tournament');}
-function tourAssistInit(t){t.inventory=Array.isArray(t.inventory)?t.inventory.filter(id=>Object.hasOwn(ASSISTS,id)):[];t.assistRewards=Array.isArray(t.assistRewards)?t.assistRewards.filter(Number.isInteger):[];if(!t.assistReward||t.assistReward.index!==t.index||!Array.isArray(t.assistReward.choices)||!t.assistReward.choices.every(id=>Object.hasOwn(ASSISTS,id)))t.assistReward=null;if(!t.inventory.includes(t.assistSelected))t.assistSelected=null;return t;}
+function tourAssistInit(t){t.inventory=Array.isArray(t.inventory)?t.inventory.filter(id=>Object.hasOwn(ASSISTS,id)):[];t.assistRewards=Array.isArray(t.assistRewards)?t.assistRewards.filter(Number.isInteger):[];if(!t.assistReward||t.assistReward.index!==t.index||!Array.isArray(t.assistReward.choices)||!t.assistReward.choices.every(id=>Object.hasOwn(ASSISTS,id)))t.assistReward=null;if(!t.inventory.includes(t.assistSelected)||t.roster?.[t.index]?.bossId==='goldenliam'&&t.assistSelected==='farewell')t.assistSelected=null;return t;}
 function tourOfferAssist(t,starter=false){tourAssistInit(t);if((t.index===0&&!starter)||t.index%2||t.index>=t.roster.length||t.assistRewards.includes(t.index)||t.assistReward)return;const pool=Object.keys(ASSISTS).filter(k=>!ASSISTS[k].active),choices=[];for(let i=0;i<3;i++)choices.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);if(Math.random()<.2)choices[2]=tourPick(Object.keys(ASSISTS).filter(k=>ASSISTS[k].active));t.assistReward={index:t.index,choices};}
 function tourAssistCard(id,chosen,click){const a=ASSISTS[id],b=document.createElement('button');b.type='button';b.className='assistCard'+(a?.active?' activeItem':'');b.setAttribute('aria-pressed',String(chosen));const icon=document.createElement('i'),name=document.createElement('b'),desc=document.createElement('small');icon.textContent=a?.icon||'—';name.textContent=a?a.name+(a.active?' · ACTIVE':''):'No item';desc.textContent=a?.desc||'Save your items for another fight.';b.append(icon,name,desc);b.onclick=click;return b;}
 function tourAssistRender(){const t=tournament;if(!t)return;tourAssistInit(t);const box=$('tourAssistBox'),choices=$('tourAssistChoices'),inv=$('tourInventory'),reward=t.assistReward;box.hidden=false;choices.replaceChildren();inv.replaceChildren();$('tourFightNow').disabled=!!reward;$('tourAssistTitle').textContent=reward?(t.index===0?'Choose your starting item':'Choose a reward'):'Assist inventory · '+t.inventory.length;$('tourAssistNote').textContent=reward?'Choose one item to keep. You can save it for a later fight.':'Choose up to one item for this battle. It is consumed when you enter.';
  if(reward){for(const id of reward.choices)choices.append(tourAssistCard(id,false,()=>{if(t!==tournament||t.assistReward!==reward)return;t.inventory.push(id);t.assistRewards.push(t.index);t.assistReward=null;tourSave();tourAssistRender();}));return;}
  if(!t.inventory.length){$('tourAssistNote').textContent='No items saved. Earn a choice after every second victory.';return;}
- inv.append(tourAssistCard(null,!t.assistSelected,()=>{t.assistSelected=null;tourSave();tourAssistRender();}));for(const id of [...new Set(t.inventory)]){const card=tourAssistCard(id,t.assistSelected===id,()=>{t.assistSelected=t.assistSelected===id?null:id;tourSave();tourAssistRender();});const count=t.inventory.filter(x=>x===id).length;if(count>1)card.querySelector('b').textContent+=' ×'+count;inv.append(card);}}
-function tourPreview(){tourCancelConfirm();if(!tournament)return;const t=tournament,o=tourMirror(t,t.roster[t.index]);$('tourResult').hidden=true;$('tourSetup').hidden=true;$('tourPreview').hidden=false;$('tourSummary').textContent=tourCaption();$('tourOpponentName').textContent=o.name;$('tourOpponentInfo').textContent=TOUR_STYLE[o.style]+' · '+TOUR_ARENA[o.arena]+(o.boss||o.bossId?' · '+(o.bossId==='thinliam'?thinLiamLevelLabel(o.level)+' (boosted)':o.level):'')+(tourRules(o).smashed?'':' · HP '+tourHealth(t.difficulty,o).player+' vs '+tourHealth(t.difficulty,o).enemy);const badge=$('tourFightDifficulty');badge.hidden=!!(o.boss||o.bossId);badge.textContent=tourDifficultyMark(badge,o.level,!!(o.boss||o.bossId));$('tourDialogue').textContent=o.dialogue?'“'+o.dialogue+'”':'';$('tourAbility').textContent=(o.special||o.bossId)?'Ability: '+o.ability:'';$('tournament').dataset.kind=o.bossId||o.boss?'boss':o.special?'special':'regular';$('tournament').style.setProperty('--tourAccent',o.bossId||o.boss?'#ef976b':TOUR_TIERS[t.difficulty].color);$('tourOpponentTag').textContent=o.bossId||o.boss?'Final opponent':o.special?'Special fighter':o.rare?'Rare encounter':'Random fighter';tourModifierPanels(o);tourAssistRender();if(t.sandboxPractice)$('tourAssistBox').hidden=true;$('tourDevTools').hidden=!t.sandboxPractice;if(t.sandboxPractice)$('tourDevTools').open=true;$('tourAbandon').textContent=t.sandboxPractice?'Exit practice':'Abandon tournament';$('tourCheckpoint').textContent=t.sandboxPractice?'Secret practice · no rewards · saved tournament untouched':(t.practiceRun?'Practice run · no profile rewards · ':'')+'Full recovery · '+(tourSave()?'checkpoint saved on this device':'checkpoint could not be saved');$('tourSteps').replaceChildren(...t.roster.map((f,i)=>{const el=document.createElement('span');el.className=(i<t.index?'done':i===t.index?'current':'')+(f.boss?' boss':f.special&&i<=t.index?' special':'');el.textContent=i<t.index?'✓':f.boss?'Boss':i+1;const label=tourDifficultyMark(el,f.level,!!(f.boss||f.bossId));el.title=(i<t.index?'Defeated: ':i===t.index?'Next: ':'Upcoming: ')+(i<=t.index?f.name:f.boss?'Final boss':'Fight '+(i+1))+' · '+label;el.setAttribute('aria-label',el.title);return el;}));show('tournament');}
+ inv.append(tourAssistCard(null,!t.assistSelected,()=>{t.assistSelected=null;tourSave();tourAssistRender();}));for(const id of [...new Set(t.inventory)]){const card=tourAssistCard(id,t.assistSelected===id,()=>{t.assistSelected=t.assistSelected===id?null:id;tourSave();tourAssistRender();});if(t.roster[t.index].bossId==='goldenliam'&&id==='farewell'){card.disabled=true;card.querySelector('small').textContent='Unavailable for this encounter.';}const count=t.inventory.filter(x=>x===id).length;if(count>1)card.querySelector('b').textContent+=' ×'+count;inv.append(card);}}
+function tourPreview(){tourCancelConfirm();if(!tournament)return;const t=tournament,o=tourMirror(t,t.roster[t.index]);$('tourResult').hidden=true;$('tourSetup').hidden=true;$('tourPreview').hidden=false;$('tourSummary').textContent=tourCaption();$('tourOpponentName').textContent=o.name;$('tourOpponentInfo').textContent=o.bossId==='goldenliam'?'??? · '+TOUR_ARENA[o.arena]:TOUR_STYLE[o.style]+' · '+TOUR_ARENA[o.arena]+(o.boss||o.bossId?' · '+(o.bossId==='thinliam'?thinLiamLevelLabel(o.level)+' (boosted)':o.level):'')+(tourRules(o).smashed?'':' · HP '+tourHealth(t.difficulty,o).player+' vs '+tourHealth(t.difficulty,o).enemy);const badge=$('tourFightDifficulty');badge.hidden=!!(o.boss||o.bossId);badge.textContent=tourDifficultyMark(badge,o.level,!!(o.boss||o.bossId));$('tourDialogue').textContent=o.dialogue?'“'+o.dialogue+'”':'';$('tourAbility').textContent=o.ability&&(o.special||o.bossId)?'Ability: '+o.ability:'';$('tournament').dataset.kind=o.bossId||o.boss?'boss':o.special?'special':'regular';$('tournament').style.setProperty('--tourAccent',o.bossId||o.boss?'#ef976b':TOUR_TIERS[t.difficulty].color);$('tourOpponentTag').textContent=o.bossId||o.boss?'Final opponent':o.special?'Special fighter':o.rare?'Rare encounter':'Random fighter';tourModifierPanels(o);tourAssistRender();if(t.sandboxPractice)$('tourAssistBox').hidden=true;$('tourDevTools').hidden=!t.sandboxPractice;if(t.sandboxPractice)$('tourDevTools').open=true;$('tourAbandon').textContent=t.sandboxPractice?'Exit practice':'Abandon tournament';$('tourCheckpoint').textContent=t.sandboxPractice?'Secret practice · no rewards · saved tournament untouched':(t.practiceRun?'Practice run · no profile rewards · ':'')+'Full recovery · '+(tourSave()?'checkpoint saved on this device':'checkpoint could not be saved');$('tourSteps').replaceChildren(...t.roster.map((f,i)=>{const el=document.createElement('span');el.className=(i<t.index?'done':i===t.index?'current':'')+(f.boss?' boss':f.special&&i<=t.index?' special':'');el.textContent=i<t.index?'✓':f.boss?'Boss':i+1;const label=tourDifficultyMark(el,f.level,!!(f.boss||f.bossId));el.title=(i<t.index?'Defeated: ':i===t.index?'Next: ':'Upcoming: ')+(i<=t.index?f.name:f.boss?'Final boss':'Fight '+(i+1))+' · '+label;el.setAttribute('aria-label',el.title);return el;}));show('tournament');}
 
 const tourPick=a=>a[Math.floor(Math.random()*a.length)];
 const TOUR_RULE_TIERS={turnLimit:[30,100],health:[75,150],damage:[.5,1.5],attackForce:[.5,1.5],knockbackForce:[.5,1.5]};
@@ -3506,7 +3599,7 @@ function tourRare(index,levels,used){const pool=TOUR_RARES.filter(x=>!used.inclu
 
 function tourDevSpecial(id){
  if(screen!=='tournament'||!tournament||$('tourPreview').hidden||tournament.owner!==tourOwner()||tournament.status!=='active')return 'Open the next-opponent preview first.';
- const t=tournament,i=t.index;if(['chudley','kelly','bigliam','thinliam','maier'].includes(id)){const make=id==='kelly'?kellyOpponent:id==='bigliam'?bigLiamOpponent:id==='thinliam'?thinLiamOpponent:id==='maier'?maierOpponent:chudOpponent;t.roster[i]=make(t.sandboxPractice&&['thinliam','maier'].includes(id)?TOUR_LEVELS[t.difficulty].at(-1):TOUR_LEVELS[t.difficulty][i]);t.roster[i].boss=i===t.roster.length-1;t.roster[i].devBoss=true;t.practiceRun=true;tourSave();tourPreview();return 'Next opponent: '+t.roster[i].name;}if(t.roster[i].boss&&!t.sandboxPractice)return 'The final boss cannot be replaced.';
+ const t=tournament,i=t.index;if(['chudley','kelly','bigliam','thinliam','maier','kershaw','goldenliam'].includes(id)){const make=id==='kelly'?kellyOpponent:id==='bigliam'?bigLiamOpponent:id==='thinliam'?thinLiamOpponent:id==='maier'?maierOpponent:id==='kershaw'?kershawOpponent:id==='goldenliam'?goldenLiamOpponent:chudOpponent;t.roster[i]=make(t.sandboxPractice&&['thinliam','maier','kershaw','goldenliam'].includes(id)?TOUR_LEVELS[t.difficulty].at(-1):TOUR_LEVELS[t.difficulty][i]);t.roster[i].boss=i===t.roster.length-1;t.roster[i].devBoss=true;t.practiceRun=true;tourSave();tourPreview();return 'Next opponent: '+t.roster[i].name;}if(t.roster[i].boss&&!t.sandboxPractice)return 'The final boss cannot be replaced.';
  const used=t.sandboxPractice?[]:t.roster.filter((_,j)=>j!==i).map(o=>o.baseName);
  const pool=(id?[...TOUR_SPECIALS,...TOUR_RARES]:TOUR_SPECIALS).filter(x=>!used.includes(x.name)&&(!id||x.id===id));
  if(!pool.length)return 'No eligible Special Fighter. Choose an unused ID: '+TOUR_SPECIALS.map(x=>x.id).join(', ');
@@ -3516,10 +3609,13 @@ function tourDevSpecial(id){
 function chudOpponent(level){return {name:'Chudley',baseName:'Chudley',boss:true,bossId:'chudley',dialogue:'',ability:'Towering reach. Break his legs’ balance to bring him to his knees; only a fracture while kneeling floors him. Escape his grabs before the next turn.',style:'kick',arena:'inferno',level,outfit:cleanOutfit({skin:'#f6c9a8',head:'bucket',shirt:'long',legs:'jeans',hands:'none',headColor:'#e8a5ec',shirtColor:'#e8a5ec',legsColor:'#6440ef',accentColor:'#ffffff'})};}
 function kellyOpponent(level){return {name:'Kelly',baseName:'Kelly',boss:true,bossId:'kelly',dialogue:'',ability:'A seemingly ordinary kickboxer. Something changes at half health.',style:'kick',arena:'inferno',level,outfit:cleanOutfit({skin:'#f5d8c5',head:'cap',shirt:'hoodie',legs:'cargo',hands:'none',headColor:'#c89b62',shirtColor:'#c89b62',legsColor:'#243b32',accentColor:'#ffffff'})};}
 function bigLiamOpponent(level){return {name:'Big Liam',baseName:'Big Liam',boss:true,bossId:'bigliam',dialogue:'',ability:'A colossal wrestler with 135 base health. Sweeps force him to one knee instead of flooring him; ordinary leg strikes cannot buckle him. Fractures push him back without flooring him. He resists knockback and travels less than ordinary fighters when thrown.',style:'wres',arena:'inferno',level,outfit:cleanOutfit({skin:'#edc8e9',head:'bandana',shirt:'tee',legs:'track',hands:'fingerless',headColor:'#ff1010',shirtColor:'#101010',legsColor:'#101010',handsColor:'#c72828',accentColor:'#ff1010'})};}
+function goldenLiamOpponent(level){return {name:'Golden Liam',baseName:'Golden Liam',boss:true,bossId:'goldenliam',dialogue:'',ability:'',style:'kick',arena:'inferno',level,outfit:cleanOutfit({skin:'#e9b742',head:'bandana',shirt:'tee',legs:'track',hands:'fingerless',headColor:'#b98920',shirtColor:'#d2a12f',legsColor:'#bd8d26',handsColor:'#f3c65a',accentColor:'#f4d16d'})};}
+function goldenPlan(g){const pool=TOUR_SPECIALS.slice(),out=[];while(out.length<5){const x=pool.splice(Math.floor(Math.random()*pool.length),1)[0];out.push({id:x.id,name:x.id==='mirror'?NAME[0]:x.name,style:x.id==='mirror'?g.fighters[0].style:tourPick(x.styles||Object.keys(TOUR_STYLE)),outfit:cleanOutfit(x.id==='mirror'?g.fighters[0].outfit:x.outfit)});}return out;}
+function kershawOpponent(level){return {name:'Kershaw',baseName:'Kershaw',boss:true,bossId:'kershaw',dialogue:'',ability:'Keep your wits about you. Watch for unusual openings and do not let him dictate the distance.',style:'tkd',arena:'inferno',level,outfit:cleanOutfit({skin:'#e1bda0',head:'cowboy',face:'none',shirt:'long',legs:'jeans',hands:'none',medal:'none',headColor:'#3d260b',shirtColor:'#858585',legsColor:'#171c46',handsColor:'#eeeeee',accentColor:'#c93b28'})};}
 function maierOpponent(level){return {name:'Maier',baseName:'Maier',boss:true,bossId:'maier',dialogue:'',ability:'Each turn, two random available limbs are banned. Using either red-highlighted limb costs 20 HP once that turn. Passive guarding and ordinary movement are safe.',style:'box',arena:'inferno',level,outfit:cleanOutfit({skin:'#e1bda0',head:'beanie',face:'none',shirt:'long',legs:'track',hands:'wraps',medal:'none',headColor:'#050608',shirtColor:'#080b16',legsColor:'#050608',handsColor:'#050608',accentColor:'#08090c'})};}
 function thinLiamOpponent(level){return {name:'Thin Liam',baseName:'Thin Liam',boss:true,bossId:'thinliam',dialogue:'',ability:'An extremely skinny Taekwondo fighter. Loses 3 HP at the end of every turn from malnutrition. AI is boosted one difficulty tier; Expert uses enhanced tactical search.',style:'tkd',arena:'inferno',level,outfit:cleanOutfit({skin:'#edc8e9',head:'bandana',shirt:'tee',legs:'track',hands:'fingerless',headColor:'#ff1010',shirtColor:'#101010',legsColor:'#101010',handsColor:'#c72828',accentColor:'#ff1010'})};}
 function tourOpponent(index,total,levels,used){
- if(index===total-1)return tourPick([chudOpponent,kellyOpponent,bigLiamOpponent,thinLiamOpponent,maierOpponent])(levels[index]);
+ if(index===total-1)return tourPick([chudOpponent,kellyOpponent,bigLiamOpponent,thinLiamOpponent,maierOpponent,kershawOpponent,goldenLiamOpponent])(levels[index]);
  if(index<total-1&&Math.random()<.2){const special=tourSpecial(index,levels,used);if(special)return special;}
  if(Math.random()<TOUR_RARE_CHANCE){const rare=tourRare(index,levels,used);if(rare)return rare;}
  const boss=index===total-1, name=tourPick(TOUR_NAMES.filter(n=>!used.includes(n)));
@@ -3556,7 +3652,7 @@ let tutorial=null, tutorialSaved=null;
 const DAILY_VERSION='v1',DAILY_LIMIT=10,DAILY_ARENAS=['dojo','ring','roof','alley','subway','warehouse','showdown'],DAILY_STYLES=['kick','box','wres','tkd'];
 const DAILY_BOSS_ARENAS=[...DAILY_ARENAS,'inferno'];
 // Keep already-published challenges identical across versions.
-const DAILY_EXPANDED_ROSTER_FROM='2026-12-11';
+const DAILY_EXPANDED_ROSTER_FROM='2026-12-11',DAILY_FINAL_BOSSES_FROM='2026-12-12';
 const DAILY_RULES={turnLimit:[30,100],health:[50,75,150,200],damage:[.5,1.5,2],attackForce:[.5,1.5,2],knockbackForce:[.5,1.5,2],stamina:[false],fractures:[false]};
 const DAILY_ITEMS=['headgear','energy','spiked','supplements','laststand','mouthguard','manual','stuffed','egg','turtle','farewell','never','steroids','gloves','iron','rocket','c4','banana'];
 const DAILY_NEW_ITEMS=['spikedshoes','faketeeth','superglue','ragebait'],DAILY_NEW_ITEMS_FROM='2026-12-08';
@@ -3569,17 +3665,18 @@ function dailyGenerate(date){
  const rand=()=>{state=(state+0x6D2B79F5)>>>0;let z=state;z=Math.imul(z^(z>>>15),z|1);z^=z+Math.imul(z^(z>>>7),z|61);return ((z^(z>>>14))>>>0)/4294967296;};
  const pick=a=>a[Math.floor(rand()*a.length)],take=a=>a.splice(Math.floor(rand()*a.length),1)[0];
  const arenas=date>='2026-12-10'?[...DAILY_ARENAS,'foundry']:DAILY_ARENAS,bossArenas=date>='2026-12-10'?[...arenas,'inferno']:DAILY_BOSS_ARENAS;
- const expanded=date>=DAILY_EXPANDED_ROSTER_FROM;
+ const expanded=date>=DAILY_EXPANDED_ROSTER_FROM,finalBosses=date>=DAILY_FINAL_BOSSES_FROM;
  const category=pick(['Standard','Special','Boss']),style=pick(DAILY_STYLES),arena=pick(arenas),roll=rand();
  const level=category==='Boss'?(roll<.3?'normal':'hard'):roll<.08?'easy':roll<.53?'normal':'hard';
  let opponent;
- if(category==='Boss'){opponent=pick(expanded?[chudOpponent,kellyOpponent,bigLiamOpponent,thinLiamOpponent,maierOpponent]:[chudOpponent,kellyOpponent,bigLiamOpponent])(level);opponent.arena=pick(bossArenas);}
+ if(category==='Boss'){opponent=pick(finalBosses?[chudOpponent,kellyOpponent,bigLiamOpponent,thinLiamOpponent,maierOpponent,kershawOpponent,goldenLiamOpponent]:expanded?[chudOpponent,kellyOpponent,bigLiamOpponent,thinLiamOpponent,maierOpponent]:[chudOpponent,kellyOpponent,bigLiamOpponent])(level);const bossArena=pick(bossArenas);opponent.arena=opponent.bossId==='goldenliam'?'inferno':bossArena;}
  else if(category==='Special'&&rand()<.65){const x=pick(expanded?TOUR_SPECIALS:TOUR_DAILY_SPECIALS);opponent={name:x.name,style:pick(x.styles||DAILY_STYLES),arena,level,special:x.id,ability:x.ability,dialogue:x.dialogue,outfit:cleanOutfit(x.outfit)};if(x.id==='mirror')opponent.style=style;}
  else {const palette=pick([['#35465b','#a7b7c4','#d6aa55'],['#632e40','#302b39','#c59a79'],['#41634f','#263934','#b6c8a4'],['#b06933','#34343d','#e0c187'],['#534367','#292b3b','#ac9ccf']]);opponent={name:pick(date>='2026-12-08'?TOUR_NAMES:TOUR_BASE_NAMES),style:pick(DAILY_STYLES),arena,level,outfit:cleanOutfit({skin:pick(['#f6dfcf','#e9bca1','#d6a078','#a76d49','#754734','#482c22']),head:pick(['bald','bandana','cap','backcap','top','beanie','headband','bucket','cowboy']),face:pick(['none','none','none','blindfold','eyepatch','glasses']),shirt:pick(['none','vest','tee','suit','long','hoodie','jersey']),legs:pick(['boxers','shorts','jeans','fancy','track','cargo','camo']),hands:pick(['none','wraps','gloves','fingerless']),headColor:palette[1],shirtColor:palette[0],legsColor:palette[1],handsColor:palette[2],accentColor:palette[2]})};}
  const nextMutators=date>='2026-12-09',dailyTiers={...DAILY_RULES,...(nextMutators&&fatalArena(opponent.arena)?{fatalRingOuts:[false]}:{})};const rules=cleanRules(),keys=Object.keys(dailyTiers),count=category==='Special'?1+Math.floor(rand()*3):1+Math.floor(rand()*2);
  for(let i=0;i<count;i++){const key=take(keys);rules[key]=pick(dailyTiers[key]);}
- if(category==='Special'||category==='Boss'&&rand()<.30){const pool=[{head:'big'},{head:'small'},{arms:'one'}];if(category!=='Boss'&&style!=='box'&&opponent.style!=='box'&&opponent.style!=='wres'&&style!=='wres'&&(!expanded||!['guzzler','greenglasses'].includes(opponent.special)))pool.push({arms:'none'});if(rules.fractures)pool.push({glass:true});if(nextMutators)pool.push(...NEW_MUTATORS.filter(m=>!m.smashed||fatalEnabled(opponent.arena,rules)&&(!expanded||!['salmon','guzzler'].includes(opponent.special)&&opponent.bossId!=='thinliam')));Object.assign(rules,pick(pool));}
- const items=[],pool=[...DAILY_ITEMS,...(date>=DAILY_NEW_ITEMS_FROM?DAILY_NEW_ITEMS:[])].filter(x=>x!=='headgear'||rules.fractures);if(category==='Boss')for(let i=0;i<3;i++)items.push(take(pool));
+ if(category==='Special'||category==='Boss'&&rand()<.30){const pool=[{head:'big'},{head:'small'},{arms:'one'}];if(category!=='Boss'&&style!=='box'&&opponent.style!=='box'&&opponent.style!=='wres'&&style!=='wres'&&(!expanded||!['guzzler','greenglasses'].includes(opponent.special)))pool.push({arms:'none'});if(rules.fractures)pool.push({glass:true});if(nextMutators)pool.push(...NEW_MUTATORS.filter(m=>!m.smashed||fatalEnabled(opponent.arena,rules)&&(!expanded||!['salmon','guzzler'].includes(opponent.special)&&!['thinliam','kershaw','goldenliam'].includes(opponent.bossId))));Object.assign(rules,pick(opponent.bossId==='goldenliam'?pool.filter(m=>m.glass||m.wetFloor):pool));}
+ if(opponent.bossId==='goldenliam')rules.turnLimit=Math.max(50,rules.turnLimit);
+ const items=[],pool=[...DAILY_ITEMS,...(date>=DAILY_NEW_ITEMS_FROM?DAILY_NEW_ITEMS:[])].filter(x=>(x!=='headgear'||rules.fractures)&&(opponent.bossId!=='goldenliam'||x!=='farewell'));if(category==='Boss')for(let i=0;i<3;i++)items.push(take(pool));
  return {date,category,style,opponent,rules,items};
 }
 function dailyScore(g,turns){const s=g.matchStats?.[0]||Sim.newMatchStats()[0],f=g.fighters[0],hp=Math.max(0,Math.round(f.hp)),max=Math.max(1,f.hpMax),accuracy=s.attempts?100*s.hits/s.attempts:0,won=g.over?.winner===0;
@@ -3594,7 +3691,10 @@ function dailyRecords(owner=tourOwner()){const local=dailyLocal(owner);return ow
 function dailyRecord(date,owner=tourOwner()){return dailyRecords(owner)[date]||null;}
 function dailyProfileRender(){const records=Object.values(dailyRecords()),wins=records.filter(r=>r.won).length,high=records.reduce((m,r)=>Math.max(m,r.score||0),0);const host=$(profile.uid?'accountDailyStats':'guestDailyStats');host.replaceChildren(...[['Daily Fights attempted',records.length],['Daily Fight Wins',wins],['Daily Fight Win Rate',records.length?Math.round(wins/records.length*100)+'%':'—'],['Highest Daily Fight Score',high]].map(([label,value])=>{const d=document.createElement('div'),b=document.createElement('strong'),s=document.createElement('small');b.textContent=value;s.textContent=label;d.append(b,s);return d;}));}
 function dailyFinish(){if(!daily||daily.result||phase!=='over')return;const result=dailyScore(G,history.length);daily.result=result;const owner=daily.owner,date=daily.challenge.date;if(!dailyRecord(date,owner)){dailySave(owner,date,result);if(owner===profile.uid){profileQueueResult('daily_'+DAILY_VERSION+'_'+date,{mode:'daily',date,record:result});{const key=owner+':'+date,pending=dailyAutoSubmit(date,owner);dailyPendingSubmissions.set(key,pending);pending.finally(()=>{if(dailyPendingSubmissions.get(key)===pending)dailyPendingSubmissions.delete(key);});}}}dailyProfileRender();}
-function dailyMaierSeed(date){let h=2166136261;for(const c of 'maier:'+date)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h;}
+function dailyBossSeed(date,id){let h=2166136261;for(const c of id+':'+date)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h;}
+function dailyMaierSeed(date){return dailyBossSeed(date,'maier');}
+function dailyGoldenPlan(g,date,playerName){let state=dailyBossSeed(date,'goldenliam');const rand=()=>{state=(state+0x6D2B79F5)>>>0;let z=state;z=Math.imul(z^(z>>>15),z|1);z^=z+Math.imul(z^(z>>>7),z|61);return ((z^(z>>>14))>>>0)/4294967296;};const pick=a=>a[Math.floor(rand()*a.length)],pool=TOUR_SPECIALS.slice(),out=[];while(out.length<5){const x=pool.splice(Math.floor(rand()*pool.length),1)[0];out.push({id:x.id,name:x.id==='mirror'?playerName:x.name,style:x.id==='mirror'?g.fighters[0].style:pick(x.styles||DAILY_STYLES),outfit:cleanOutfit(x.id==='mirror'?g.fighters[0].outfit:x.outfit)});}return out;}
+function dailyConfigureEncounter(g,d,playerName){const o=d.opponent;g.fighters[1].outfit=o.special==='mirror'?cleanOutfit(g.fighters[0].outfit):tourOutfit(o);Sim.configureSpecial(g,o.special);g.dailyVersion=DAILY_VERSION;if(o.bossId)dailyApplyBoss(g,o.bossId);if(o.bossId==='maier')g.maierSeed=dailyMaierSeed(d.date);if(o.bossId==='kershaw')g.kershawSeed=dailyBossSeed(d.date,'kershaw');if(o.bossId==='goldenliam')Sim.configureGolden(g,dailyGoldenPlan(g,d.date,playerName),o.outfit);}
 function dailyResolveOpponent(d){return d.opponent.special==='mirror'?tourMirror({style:d.style,outfit}, {...d.opponent}):d.opponent;}
 function dailyApplyBoss(g,id){const f=g.fighters[1];Sim.configureBoss(f,id);f.hp=f.hpMax=rulesOf(g).health+(id==='bigliam'?35:0);}
 function dailyStart(){if(profile.busy||dailyBusy||!dailyPreview)return;const d=dailyPreview;if(d.date!==dailyDate()){dailyMenu();$('dailyStatus').textContent='A new daily fight is available.';return;}const style=d.category==='Boss'?$('dailyStyle').value:d.style;daily={challenge:d,owner:tourOwner(),style,assist:d.category==='Boss'?dailyChoice:null,result:null};tournament=null;$('foe').value='cpu';$('style').value='both';$('fs0').value=style;$('fs1').value=d.opponent.style;$('lv1').value=d.opponent.level;$('arena').value=d.opponent.arena;NAME[0]=profile.username||'AKA';NAME[1]=d.opponent.name;newFight();show(null);}
@@ -3602,7 +3702,7 @@ function dailyRetry(){if(!daily)return;daily.result=null;newFight();show(null);}
 function dailyRuleLabels(r){return ruleFields.filter(([k])=>r[k]!==RULE_DEFAULTS[k]).map(([k,label])=>k==='fighterSize'?(r[k]==='big'?'Big Fighters':'Tiny Fighters'):label+': '+({true:'On',false:'Off',big:'Big',tiny:'Tiny',small:'Small',one:'One arm',none:'No arms'}[String(r[k])]||r[k])+(['damage','attackForce','knockbackForce'].includes(k)?'×':''));}
 function dailyMenu(fromResults=false){
  const date=fromResults&&daily?daily.challenge.date:dailyDate(),d=dailyGenerate(date);d.opponent=fromResults&&daily?.challenge.date===date?daily.challenge.opponent:dailyResolveOpponent(d);dailyPreview=d;dailyChoice=daily?.challenge.date===date&&daily.assist?daily.assist:d.items[0]||null;
- $('dailyDate').textContent=date+' · Resets 00:00 UTC';$('dailyCategory').textContent=d.category.toUpperCase();$('dailyOpponent').textContent=d.opponent.name;$('dailyInfo').textContent=TOUR_ARENA[d.opponent.arena]+' · '+TOUR_STYLE[d.opponent.style]+' opponent · '+(d.opponent.bossId==='thinliam'?thinLiamLevelLabel(d.opponent.level)+' (boosted)':TOUR_LEVEL_LABEL[d.opponent.level]);$('dailyAbility').textContent=[d.opponent.dialogue?'“'+d.opponent.dialogue+'”':'',d.opponent.ability||''].filter(Boolean).join(' · ');$('daily').dataset.fightLevel=d.opponent.level;$('dailyRules').replaceChildren(...dailyRuleLabels(d.rules).map(x=>{const el=document.createElement('span');el.textContent=x;return el;}));$('dailyAssigned').textContent='Your style: '+(d.category==='Boss'?'Choose below':TOUR_STYLE[d.style]);$('dailyBoss').hidden=d.category!=='Boss';$('dailyStyle').value=daily?.challenge.date===date?daily.style:d.style;
+ $('dailyDate').textContent=date+' · Resets 00:00 UTC';$('dailyCategory').textContent=d.category.toUpperCase();$('dailyOpponent').textContent=d.opponent.name;$('dailyInfo').textContent=TOUR_ARENA[d.opponent.arena]+' · '+(d.opponent.bossId==='goldenliam'?'???':TOUR_STYLE[d.opponent.style]+' opponent · '+(d.opponent.bossId==='thinliam'?thinLiamLevelLabel(d.opponent.level)+' (boosted)':TOUR_LEVEL_LABEL[d.opponent.level]));$('dailyAbility').textContent=[d.opponent.dialogue?'“'+d.opponent.dialogue+'”':'',d.opponent.ability||''].filter(Boolean).join(' · ');$('daily').dataset.fightLevel=d.opponent.level;$('dailyRules').replaceChildren(...dailyRuleLabels(d.rules).map(x=>d.opponent.bossId==='goldenliam'&&x.startsWith('Starting health:')?x.replace('Starting health:','Your starting health:'):x).map(x=>{const el=document.createElement('span');el.textContent=x;return el;}));$('dailyAssigned').textContent='Your style: '+(d.category==='Boss'?'Choose below':TOUR_STYLE[d.style]);$('dailyBoss').hidden=d.category!=='Boss';$('dailyStyle').value=daily?.challenge.date===date?daily.style:d.style;
  dailyChoices();$('dailyBoardRows').replaceChildren();$('dailyBoardNote').textContent='Open the leaderboard to load up to 10 first-attempt scores.';$('dailyBackResult').hidden=!(fromResults&&daily&&phase==='over');$('dailyPlay').textContent=dailyRecord(date)?'Retry for fun':'Start daily fight';$('dailyStatus').textContent=dailyPublishStatus.get(tourOwner()+':'+date)||'';dailyResultUI();show('daily');
  const owner=tourOwner(),visit=++dailyMenuVisit;
  if(dailyRecord(date,owner)&&dailyFirstScoreView(owner,date)){
@@ -3628,7 +3728,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 const styles=()=>[$('fs0').value,$('fs1').value];
 const boxer=i=>!Sim.STYLES[G.fighters[i].style].legs;
 const myLimbs=()=>Object.keys(LIMBNAME).filter(k=>(!boxer(planner)||Sim.LIMBS[k].arm||Sim.LIMBS[k].head)&&!(Sim.LIMBS[k].arm&&armMissing(G.fighters[planner],k)));
-function pickLimb(k){if(!myLimbs().includes(k))return;limb=k;const o=mine().limbs[k];tool=o.type==='grab'?'grab':o.kick==='sideKick'?'sideKick':'strike';punch=o.punch}
+function pickLimb(k){if(!myLimbs().includes(k))return;limb=k;const o=mine().limbs[k];tool=o.type==='grab'?(o.then?'techThrow':'grab'):o.kick==='sideKick'?'sideKick':'strike';punch=o.punch}
 function blank(i){const o=Sim.defaultOrders();for(const k of Sim.gripsBy(G,i))o.limbs[k.limb]={type:'hold'};return o}
 const mine=()=>orders[planner];
 
@@ -3647,7 +3747,7 @@ function beginPlanning(p){
  document.documentElement.style.setProperty('--me',p?'var(--ao)':'var(--aka)');
  refresh();
 }
-function newFight(){profileOfflineMatch=!daily&&!tournament&&profile.uid&&$('foe').value==='cpu'?{uid:profile.uid,key:'offline_'+profileRandomId()}:null;gen++;thinking=null;wait=0;held=false;settle=false;live=null;drag=null;for(const el of document.querySelectorAll('.pop'))el.remove();cam.touched=false;cam.pitch=.2;resetFx();clearBlood();clearWounds();G=Sim.newGame($('arena').value,styles(),daily?daily.challenge.rules:tournament?tourRules(tournament.roster[tournament.index]):['cpu','human'].includes($('foe').value)?offlineRules:undefined);G.fighters[0].outfit=resolveWardMedal(tournament?tournament.outfit:outfit);if(tournament){const o=tournament.roster[tournament.index];G.fighters[1].outfit=o.special==='mirror'?cleanOutfit(G.fighters[0].outfit):tourOutfit(o);Sim.configureSpecial(G,o.special);if(o.bossId){Sim.configureBoss(G.fighters[1],o.bossId);G.fighters[1].hp=G.fighters[1].hpMax||G.fighters[1].hp;}tourApplyHealth(G,tournament.difficulty,o);if(o.bossId==='maier')G.maierSeed=(Math.random()*0x100000000)>>>0;if(tournament.fightAssist)Sim.applyAssist(G,tournament.fightAssist);}if(daily){const o=daily.challenge.opponent;G.fighters[1].outfit=o.special==='mirror'?cleanOutfit(G.fighters[0].outfit):tourOutfit(o);Sim.configureSpecial(G,o.special);G.dailyVersion=DAILY_VERSION;if(o.bossId)dailyApplyBoss(G,o.bossId);if(o.bossId==='maier')G.maierSeed=dailyMaierSeed(daily.challenge.date);if(daily.assist)Sim.applyAssist(G,daily.assist);}if($('foe').value==='human'){try{const slot=wardP2;if(['0','1','2','3'].includes(slot))G.fighters[1].outfit=resolveWardMedal(slots[+slot]);}catch(e){}}if(practice())G.practice={freeStamina:endless};history=[];orders=[null,null];message='';live=null;limb='rh';tool='strike';cam.yaw=0;beginPlanning(0)}
+function newFight(){profileOfflineMatch=!daily&&!tournament&&profile.uid&&$('foe').value==='cpu'?{uid:profile.uid,key:'offline_'+profileRandomId()}:null;gen++;thinking=null;wait=0;held=false;settle=false;live=null;drag=null;for(const el of document.querySelectorAll('.pop'))el.remove();cam.touched=false;cam.pitch=.2;resetFx();clearBlood();clearWounds();G=Sim.newGame($('arena').value,styles(),daily?daily.challenge.rules:tournament?tourRules(tournament.roster[tournament.index]):['cpu','human'].includes($('foe').value)?offlineRules:undefined);G.fighters[0].outfit=resolveWardMedal(tournament?tournament.outfit:outfit);if(tournament){const o=tournament.roster[tournament.index];G.fighters[1].outfit=o.special==='mirror'?cleanOutfit(G.fighters[0].outfit):tourOutfit(o);Sim.configureSpecial(G,o.special);if(o.bossId){Sim.configureBoss(G.fighters[1],o.bossId);G.fighters[1].hp=G.fighters[1].hpMax||G.fighters[1].hp;}tourApplyHealth(G,tournament.difficulty,o);if(o.bossId==='maier')G.maierSeed=(Math.random()*0x100000000)>>>0;if(o.bossId==='kershaw')G.kershawSeed=(Math.random()*0x100000000)>>>0;if(o.bossId==='goldenliam')Sim.configureGolden(G,goldenPlan(G),o.outfit);if(tournament.fightAssist)Sim.applyAssist(G,tournament.fightAssist);}if(daily){dailyConfigureEncounter(G,daily.challenge,NAME[0]);if(daily.assist)Sim.applyAssist(G,daily.assist);}if($('foe').value==='human'){try{const slot=wardP2;if(['0','1','2','3'].includes(slot))G.fighters[1].outfit=resolveWardMedal(slots[+slot]);}catch(e){}}if(practice())G.practice={freeStamina:endless};history=[];orders=[null,null];message='';live=null;limb='rh';tool='strike';cam.yaw=0;beginPlanning(0)}
 
 // ---- practice ----
 let endless=false;
@@ -3692,7 +3792,7 @@ const TUTORIAL_LESSONS=[
  {id:'block',title:'Blocking',desc:'Stop an incoming punch.',text:'The dummy will punch your head this turn. Select both fists one at a time and choose Block for each, then press Fight. A strong block can open a counter.',mode:'punch'},
  {id:'duck',title:'Crouching',desc:'Evade a head strike.',text:'The dummy will punch your head again. Select Crouch beside the movement stick, leave your limbs on Guard and press Fight to duck underneath.',mode:'punch'},
  {id:'counter',title:'Counterattacks',desc:'Use a counter opening.',text:'You have an opening from a successful block. Choose Counter punch in the Counter! row, then press Fight.',mode:'still'},
- {id:'grab',title:'Grabbing & throwing',desc:'Grab, then throw on the next turn.',text:'Select a fist, Grab, then Chest. Move the stick up a little towards the dummy if needed. Leave Just hold selected and press Fight.',mode:'still'},
+ {id:'grab',title:'Grabbing & throwing',desc:'Grab, then throw on the next turn.',text:'Select a fist, Grab, then Chest. Move the stick up a little towards the dummy if needed. Use Grab (not Tech Throw) and press Fight.',mode:'still'},
  {id:'rest',title:'Stamina & resting',desc:'Recover stamina by resting.',text:'Your stamina is low. Leave all limbs on Guard, stay put and press Fight. Resting restores more stamina than attacking; check the stamina preview and cost text.',mode:'still'},
  {id:'recover',title:'Getting up',desc:'Recover from a knockdown.',text:'You are on the floor. Select Get up in the Floor row, then press Fight. Grounded fighters have their own recovery and attack options.',mode:'still'}
 ];
@@ -3822,11 +3922,12 @@ function replayRestoreVisual(v){
  restoreBlood(blood);drops=clone(v.drops);splats=clone(v.splats);restoreWounds(v.wounds);
 }
 function replayInitial(original){
- const g=Sim.newGame(original.arena,original.fighters.map(f=>f.style),original.rules);
- g.fighters.forEach((f,i)=>{f.outfit=cleanOutfit(original.fighters[i]?.outfit);});Sim.configureSpecial(g,original.tourSpecial);
- if(original.fighters[1].bossId){if(original.dailyVersion)dailyApplyBoss(g,original.fighters[1].bossId);else{const f=g.fighters[1];Sim.configureBoss(f,original.fighters[1].bossId);f.hp=f.hpMax||100;}}if(original.dailyVersion)g.dailyVersion=original.dailyVersion;if(original.maierSeed!==undefined)g.maierSeed=original.maierSeed;
+ const g=Sim.newGame(original.arena,original.fighters.map((f,i)=>i===1&&original.golden?'kick':f.style),original.rules);
+ g.fighters.forEach((f,i)=>{f.outfit=cleanOutfit(original.fighters[i]?.outfit);});if(!original.golden)Sim.configureSpecial(g,original.tourSpecial);
+ if(original.fighters[1].bossId){if(original.dailyVersion)dailyApplyBoss(g,original.fighters[1].bossId);else{const f=g.fighters[1];Sim.configureBoss(f,original.fighters[1].bossId);f.hp=f.hpMax||100;}}if(original.dailyVersion)g.dailyVersion=original.dailyVersion;if(original.maierSeed!==undefined)g.maierSeed=original.maierSeed;if(original.kershawSeed!==undefined)g.kershawSeed=original.kershawSeed;
  // Restore tournament health before applying the item, including Energy Bar's extra HP.
  if(original.tourStartingHealth){g.tourStartingHealth=original.tourStartingHealth.slice();g.fighters.forEach((f,i)=>{f.hp=f.hpMax=g.tourStartingHealth[i];});if(original.tourKellyScaled)g.tourKellyScaled=true;}
+ if(original.golden)Sim.configureGolden(g,original.golden.plan,original.golden.outfit);
  if(original.assist?.id)Sim.applyAssist(g,original.assist.id);
  return g;
 }
@@ -3876,7 +3977,7 @@ function replaySeekSlice(){
  do{
   if(!q.started){Sim.startTurn(G,r.turns[q.index]);q.started=true;q.seen=0;}
   const more=Sim.tick(G);
-  for(;q.seen<G.events.length;q.seen++){const e=G.events[q.seen];bleed(e);wound(e);}
+  for(;q.seen<G.events.length;q.seen++){const e=G.events[q.seen];if(['goldenSummon','goldenReturn','goldenFinal'].includes(e.kind)){wounds[1]=[];headHurt[1]=0;}else{bleed(e);wound(e);}}
   if(drops.length)stepBlood(Sim.DT);
   if(!more){
    q.index++;q.started=false;settleBlood();settleWarehouseDebris(G);replayRemember(q.index);
@@ -3908,6 +4009,7 @@ function assign(name,ord){
  if(mine()?.assist||mine()?.env||Sim.crateHeld(G,planner)&&Sim.LIMBS[name].arm||!myLimbs().includes(name)||G.fighters[planner].style==='tkd'&&['hd','lk','rk'].includes(name)&&ord.type==='strike')return;if(jointMissing(G.fighters[1-planner],ord.part))ord={...ord,part:1};
  delete mine().special;delete mine().taunt;
  if(ord.punch&&![0,1,2].includes(ord.part))delete ord.punch;
+ if(ord.type==='grab'&&ord.then){if(!Sim.techThrowReady(G,planner,name))return;for(const [n,o] of Object.entries(mine().limbs))if(n!==name&&o.type==='grab'&&o.then)mine().limbs[n]={type:'grab',part:o.part};}
  mine().limbs[name]=ord;
  const L=Sim.LIMBS[name];
  if(ord.type!=='guard'){
@@ -3925,17 +4027,18 @@ function aimAt(part){
  if(legOut()||Sim.onFloor(G.fighters[planner])||G.fighters[planner].style==='tkd'&&(Sim.LIMBS[limb].head||Sim.LIMBS[limb].knee))return;
  if(phase==='plan'&&mine().special==='hammer'&&[0,1,2].includes(part)){mine().part=part;return refresh()}
  const grip=Sim.gripOf(G,planner,limb); if(grip)return;
- const type=(tool==='grab'&&Sim.LIMBS[limb].arm)?'grab':'strike';
- setOrder(limb,{type,part,then:type==='grab'?mine().limbs[limb].then:undefined,punch:type==='strike'&&Sim.LIMBS[limb].arm?punch:undefined,kick:type==='strike'&&['lf','rf'].includes(limb)&&G.fighters[planner].style==='tkd'&&(tool==='sideKick'||mine().limbs[limb].kick==='sideKick')?'sideKick':undefined});
+ const type=(['grab','techThrow'].includes(tool)&&Sim.LIMBS[limb].arm)?'grab':'strike';
+ setOrder(limb,{type,part,then:tool==='techThrow'&&type==='grab'?(mine().limbs[limb].then||throwDir):undefined,punch:type==='strike'&&Sim.LIMBS[limb].arm?punch:undefined,kick:type==='strike'&&['lf','rf'].includes(limb)&&G.fighters[planner].style==='tkd'&&(tool==='sideKick'||mine().limbs[limb].kick==='sideKick')?'sideKick':undefined});
 }
 function chooseTool(t){
- if(legOut())return;
+ if(legOut()||t==='techThrow'&&!Sim.techThrowReady(G,planner,limb))return;
  tool=t; const cur=mine().limbs[limb];
  const L=Sim.LIMBS[limb];
  if(t==='sideKick'&&G.fighters[planner].style==='tkd'&&['lf','rf'].includes(limb)){punch=undefined;return setOrder(limb,{type:'strike',part:cur.part??1,kick:'sideKick'});}
  if(Sim.PUNCHES[t]){ tool='strike'; punch=t; return setOrder(limb,{type:'strike',part:[0,1,2].includes(cur.part)?cur.part:0,punch:t}) }
  if(t==='strike')punch=undefined;
- if(t==='strike'||t==='grab')setOrder(limb,{type:t,part:cur.part??(t==='grab'?1:L.arm||L.head?0:1),then:t==='grab'?cur.then:undefined});
+ if(t==='techThrow')return setOrder(limb,{type:'grab',part:cur.part??1,then:cur.then||throwDir});
+ if(t==='strike'||t==='grab')setOrder(limb,{type:t,part:cur.part??(t==='grab'?1:L.arm||L.head?0:1)});
  else setOrder(limb,{type:t});
 }
 function describe(i,name,o){
@@ -3943,7 +4046,7 @@ function describe(i,name,o){
  if(o.type==='move'&&o.preset)return o.preset;
  const words={guard:'Guard',block:'Block',low:'Low block',hold:'Holding',pull:'Pull in',throw:'Throw '+dirName(o.dir),slam:'Slam down',release:'Let go',move:'Placed by hand'};
  if(k)return words[o.type]+' · '+PARTNAME[k.joint];
- if(o.type==='grab'&&o.then)return'Grab and throw '+dirName(o.then);
+ if(o.type==='grab'&&o.then)return'Tech Throw '+PARTNAME[o.part]+' · '+dirName(o.then);
  const L=Sim.LIMBS[name];
  if(o.type==='strike'&&o.kick==='sideKick')return 'Side Kick '+PARTNAME[o.part];
  if(o.type==='strike'&&o.punch)return Sim.PUNCHES[o.punch].name+' '+PARTNAME[o.part];
@@ -4041,7 +4144,7 @@ function simulatePreview(){
   Sim.tick(c); n++;
   const f=c.fighters[planner];
   if(n%3===0&&n<=36)for(const k in trails)trails[k].push(f.p[Sim.LIMBS[k].end].slice());
-  const e=c.events.find(e=>e.victim!==planner&&e.dmg>0&&!['missed','recoil'].includes(e.kind)||e.victim!==planner&&['grab','caught'].includes(e.kind));
+  const e=c.events.find(e=>e.victim!==planner&&e.dmg>0&&!['missed','recoil'].includes(e.kind)||e.victim!==planner&&['grab','caught','goldenHeal'].includes(e.kind));
   if(e&&!land){land=e;snap=clone(f.p)}
   if(n===30&&!snap)snap=clone(f.p);
  }
@@ -4108,7 +4211,7 @@ const KNEEACTS=[['strike','Knee strike'],['block','Raise knee'],['Kneel','Kneel'
 const GRIPACTS=[['hold','Hold'],['pull','Pull in'],['throw','Throw'],['slam','Slam down'],['release','Let go']];
 const TARGETS=[[0,'Head'],[1,'Chest'],[2,'Hips'],[6,'Shoulder'],[10,'Front leg']];
 const MOVES=[['hold','Stay'],['in','Step in'],['out','Step back'],['left','Circle left'],['right','Circle right'],['duck','Duck'],['break','Break free']];
-function buttons(el,list,on){el.replaceChildren(...list.map(([v,label,pressed,disabled])=>{const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',!!pressed);b.disabled=!!disabled;b.onclick=()=>on(v);return b}))}
+function buttons(el,list,on){el.replaceChildren(...list.map(([v,label,pressed,disabled])=>{const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',!!pressed);b.disabled=!!disabled;if(v==='techThrow'){b.classList.add('techThrowAction');b.title=disabled?'Tech Throw unavailable — check cooldown and grip status':'Grab and throw immediately · 12 stamina · 8-turn cooldown';}b.onclick=()=>on(v);return b}))}
 function renderManual(){const el=$('manualPreview'),o=phase==='plan'&&planner===0?manualOrder():null;el.hidden=!o;if(!o){el.textContent='';return;}
  const a=[];
  if(o.env)a.push((({pickup:'Pick up crate',throw:'Throw crate',drop:'Drop crate'})[o.env]||o.env)+(o.env==='throw'?' · '+(o.envPart===0?'Head':'Body'):''));
@@ -4128,9 +4231,10 @@ function refresh(){
   b.innerHTML=`<b>${SHORT[k]}${banned?" !":""}</b><em>${banned?"BANNED · ":""}${d}</em>`;b.onclick=()=>{pickLimb(k);refresh()};return b}));
  const grip=Sim.gripOf(G,planner,limb), cur=o.limbs[limb], arm=Sim.LIMBS[limb].arm, knelt=planning&&Sim.kneeling(G.fighters[planner]), noLeg=knelt&&!arm;
  const L=Sim.LIMBS[limb], baseList=grip?GRIPACTS:L.head?HEADACTS:L.knee?KNEEACTS:arm&&boxer(planner)?BOXACTS:ACTS.filter(a=>arm||a[0]!=='grab');
- const list=G.fighters[planner].style==='tkd'&&(L.head||L.knee)?baseList.filter(a=>a[0]!=='strike'):G.fighters[planner].style==='tkd'&&['lf','rf'].includes(limb)?[...baseList.slice(0,1),['sideKick','Side Kick'],...baseList.slice(1)]:baseList;
- $('acts').classList.toggle('boxing',list===BOXACTS);
- buttons($('acts'),list.map(([v,l])=>[v,l,planning&&(cur.preset?cur.preset===v:cur.punch?cur.punch===v:cur.kick?cur.kick===v:cur.type===v),!planning||noLeg]),v=>{
+ let list=G.fighters[planner].style==='tkd'&&(L.head||L.knee)?baseList.filter(a=>a[0]!=='strike'):G.fighters[planner].style==='tkd'&&['lf','rf'].includes(limb)?[...baseList.slice(0,1),['sideKick','Side Kick'],...baseList.slice(1)]:baseList;
+ const techWait=Sim.techThrowWait(G,planner);if(arm&&!grip)list=list.flatMap(a=>a[0]==='grab'?[a,['techThrow','Tech Throw'+(techWait?' ('+techWait+')':'')]]:[a]);
+ $('acts').classList.toggle('boxing',baseList===BOXACTS);
+ buttons($('acts'),list.map(([v,l])=>[v,l,planning&&(cur.type==='grab'&&cur.then?v==='techThrow':cur.preset?cur.preset===v:cur.punch?cur.punch===v:cur.kick?cur.kick===v:cur.type===v),!planning||noLeg||v==='techThrow'&&!Sim.techThrowReady(G,planner,limb)]),v=>{
   if(SLIPS[v])return setOrder(limb,{type:'move',local:SLIPS[v],preset:v});
   if(v==='Kneel')return setOrder(limb,{type:'move',local:[L.side*.16,.09,.12],preset:v});
   if(!grip)return chooseTool(v);
@@ -4140,11 +4244,11 @@ function refresh(){
   setOrder(limb,{type:v})});
  // targets only matter once the limb is striking or grabbing
  $('trow').hidden=!!grip||!planning||noLeg||!(cur.type==='strike'||cur.type==='grab');
- const quick=planning&&!grip&&arm&&cur.type==='grab', aiming=planning&&grip&&cur.type==='throw';
+ const quick=planning&&!grip&&arm&&cur.type==='grab'&&!!cur.then, aiming=planning&&grip&&cur.type==='throw';
  $('drow').hidden=!(quick||aiming);
- buttons($('dirs'),(quick?[[null,'Just hold']]:[]).concat(DIRS).map(([d,l])=>[d,l,quick?(d?same(d,cur.then):!cur.then):same(d,cur.dir),false]),d=>{
+ buttons($('dirs'),DIRS.map(([d,l])=>[d,l,quick?same(d,cur.then):same(d,cur.dir),false]),d=>{
   if(aiming)return setThrow(d);
-  setOrder(limb,{type:'grab',part:cur.part,then:d||undefined})});
+  throwDir=d;setOrder(limb,{type:'grab',part:cur.part,then:d})});
  buttons($('targets'),(cur.punch?TARGETS.slice(0,3):TARGETS).map(([v,l])=>[v,l,planning&&cur.part===v,!planning||noLeg]),aimAt);
  const held=Sim.gripsBy(G,1-planner).length>0;
  const canBreak=Sim.gripsBy(G,1-planner).some(k=>k.age>=Sim.BREAK_AGE||(G.fighters[k.by].chudley&&k.age>=1));
@@ -4172,7 +4276,7 @@ function refresh(){
  $('go').disabled=phase==='replay'||(!planning&&!G.over); $('go').classList.toggle('long',$('go').textContent.length>6);
  $('trainbtn').hidden=!practice(); $('replay').hidden=practice();
  $('replay').disabled=practice()||!history.length||phase==='play'||phase==='replay'||phase==='think';
- $('n1').textContent=daily?daily.challenge.opponent.name:(net.active||tournament)?NAME[1]:practice()?'DUMMY':cpu()?'AO (CPU)':'AO';
+ $('n1').textContent=G.golden?(G.golden.phase==='spectral'?G.golden.plan[G.golden.defeated].name:'Golden Liam'):daily?daily.challenge.opponent.name:(net.active||tournament)?NAME[1]:practice()?'DUMMY':cpu()?'AO (CPU)':'AO';
  $('n0').textContent=(net.active||tournament)?NAME[0]:watching()?'AKA (CPU)':'AKA';
  G.fighters.forEach((f,i)=>$('y'+i).textContent=Sim.STYLES[f.style].name+(watching()||cpu()&&!practice()&&i===1?' · '+(f.thinliam?thinLiamLevelLabel(level(i)):AI.LEVELS[level(i)]):''));
  $('app').classList.toggle('watching',watching());
@@ -4214,7 +4318,8 @@ function refresh(){
   else if(!(ghost&&ghost.land)&&o.foot)hint={in:'Burst into punching range.',back:'Jump out of reach of kicks and knees.',left:'Swing round them so their shots go wide.',right:'Swing round them so their shots go wide.'}[o.foot];
   else if(can.hold&&can.hold.length&&!Object.values(o.limbs).some(l=>['throw','slam','pull'].includes(l.type)))hint='Choose a grab move, or pick a gripping hand to throw, slam or pull.';
   else if(Sim.gripsBy(G,planner).length)hint=Object.values(o.limbs).some(l=>l.type==='throw')?'Pick a direction, or drag your opponent toward where you want them to go.':'Pick a gripping hand, then Throw or Slam. Or Pull in and add a kick.';
-  else if(ghost&&ghost.land)hint=['grab','caught'].includes(ghost.land.kind)?'If they stay put, your grab takes hold':`If they stay put, this does about ${ghost.total} damage`;
+  else if(Object.values(o.limbs).some(l=>l.type==='grab'&&l.then))hint='Tech Throw · 12 stamina · 8-turn cooldown. Choose a target and throw direction. Cooldown starts even if the grab misses.';
+  else if(ghost&&ghost.land)hint=ghost.land.kind==='goldenHeal'?'Your hit restores health.':['grab','caught'].includes(ghost.land.kind)?'If they stay put, your grab takes hold':`If they stay put, this does about ${ghost.total} damage`;
   else{const miss=Object.entries(o.limbs).find(([n,l])=>(l.type==='strike'||l.type==='grab')&&!Sim.gripOf(G,planner,n));
    hint=miss?'This will miss as things stand. Step in or pick a closer target.':'Tap your opponent to attack, or the mat to move. Drag to look around.'}
  }
@@ -4237,6 +4342,7 @@ function costLine(){
 let hudCacheGame=null,hudCacheHP=[null,null],hudCacheMax=[null,null],hudDeferredGame=null;
 const STATUS_ICONS={heat:'<path d="M12 2c3 4 5 7 5 10 2-1 3-3 3-5 2 4 2 7 0 10-2 4-5 5-8 5-5 0-9-4-9-9 0-3 2-6 4-8 0 3 1 5 3 6 0-4 1-6 2-9z"/>',cooldown:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',grabbed:'<path d="M7 8l3-3a4 4 0 016 6l-3 3M9 16l-3 3a4 4 0 01-6-6l3-3" transform="translate(3 -1)"/><path d="M8 15l8-8"/>',down:'<circle cx="5" cy="13" r="2"/><path d="M9 14h9l4 3M3 20h19M12 14l3-5"/>',balance:'<path d="M12 3L2 21h20zM12 9v5M12 17v1"/>',counter:'<path d="M13 2L4 13h7l-1 9 10-13h-8z"/>'};
 function hud(){
+ if(G.golden)$('n1').textContent=G.golden.phase==='spectral'?G.golden.plan[G.golden.defeated].name:'Golden Liam';
  const reset=hudCacheGame!==G;if(reset){hudCacheGame=G;hudCacheHP=[null,null];hudCacheMax=[null,null];hudDeferredGame=null;}
  // A physics step can emit several events before the fracture event is processed.
  // Keep the displayed pre-impact health until the entire close-up has finished.
@@ -4247,21 +4353,23 @@ function hud(){
  const w=f.style==='wres';$('w'+i).hidden=!w;if(w){const full=Sim.finaleReady(f),wait=Sim.unWait(G,i);$('m'+i).style.width=Math.min(100,f.meter/Sim.FINALE_FULL*100)+'%';$('w'+i).classList.toggle('ready',full);$('u'+i).textContent=(full?'FINISHER READY':'FINALE')+(wait?' · MOVES IN '+wait:'')}
  const smashMode=smashed(G),hpMax=smashMode?SMASH_MAX:Math.max(1,f.hpMax||100),hp=smashMode?smashDamage(f):Math.max(0,f.hp),pct=Math.min(100,hp/hpMax*100),h=$('h'+i),trail=$('ht'+i);
  if(!deferHP){
- $('hp'+i).textContent=smashMode?Math.round(hp)+'% · '+smashMultiplier(G,i).toFixed(2)+'×':Math.ceil(hp)+'/'+hpMax;h.parentElement.title=smashMode?'Accumulated damage · '+smashMultiplier(G,i).toFixed(2)+'× incoming impact and knockback':'Health';
+ $('hp'+i).textContent=f.goldenliam?'—':smashMode?Math.round(hp)+'% · '+smashMultiplier(G,i).toFixed(2)+'×':Math.ceil(hp)+'/'+hpMax;h.parentElement.title=smashMode?'Accumulated damage · '+smashMultiplier(G,i).toFixed(2)+'× incoming impact and knockback':'Health';
  if(hudCacheHP[i]!==hp||hudCacheMax[i]!==hpMax){const instant=reset||hudCacheHP[i]===null||(!smashMode&&hp>=hudCacheHP[i])||hudCacheMax[i]!==hpMax;if(instant){h.style.transition=trail.style.transition='none';h.style.width=trail.style.width=pct+'%';void trail.offsetWidth;h.style.transition=trail.style.transition='';}else{h.style.width=pct+'%';trail.style.width=pct+'%';}hudCacheHP[i]=hp;hudCacheMax[i]=hpMax;}
  }
  $('b'+i).style.width=Math.max(0,Math.min(100,f.bal))+'%';
  const st=Math.max(0,Math.round(f.sta)),enabled=rulesOf(G).stamina,pre=enabled&&phase==='plan'&&planner===i&&!watching()&&!(practice()&&endless)?ghost?.previewCost:null,cost=pre?Math.max(0,pre.cost||0):0,left=Math.max(0,st-cost),spend=st-left;
  const barMax=Math.max(100,st);$('t'+i).style.width=((pre?left:st)/barMax*100)+'%';const overlay=$('ts'+i);overlay.style.width=(spend/barMax*100)+'%';overlay.style[i?'right':'left']=(left/barMax*100)+'%';
  $('s'+i).textContent=!enabled?'STA OFF':cost?'STA '+st+' → '+left:'STAMINA '+st;$('s'+i).className=cost?'preview':st>100?'overcharge':st<25?'low':'';overlay.parentElement.title=cost?'Planned cost: '+cost+' stamina, before recovery'+(cost>st?' (reduced attack strength)':''):'Stamina';
- const status=[];if(!G.over&&!f.ko){if(f.style==='tkd'&&phase==='plan'&&Sim.tkWait(G,i))status.push(['cooldown','Kicks in '+Sim.tkWait(G,i),'Standing special kicks share a two-turn cooldown']);if((G.grips||[]).some(k=>k&&!k.dead&&k.by===1-i)||G.lock?.by===1-i)status.push(['grabbed','Grabbed','Opponent is holding you']);if(phase==='plan'&&(G.grips||[]).some(k=>k.by===i&&!k.dead&&k.caughtTurn===G.turn-1))status.push(['counter','Priority throw','Throw a held opponent before their action this turn']);if(Sim.onFloor(f))status.push(['down','Downed','Fighter is downed']);if(f.bal<=30&&!Sim.onFloor(f))status.push(['balance','Low balance','Balance at or below 30']);if(phase==='plan'&&Sim.specials(G,1-i).counter.length)status.push(['counter','Counter risk','Opponent can counter this turn']);}
+ const status=[];if(!G.over&&!f.ko){if(phase==='plan'&&Sim.techThrowWait(G,i))status.push(['cooldown','Tech Throw in '+Sim.techThrowWait(G,i),'Tech Throw is reusable every eight turns']);if(f.style==='tkd'&&phase==='plan'&&Sim.tkWait(G,i))status.push(['cooldown','Kicks in '+Sim.tkWait(G,i),'Standing special kicks share a two-turn cooldown']);if((G.grips||[]).some(k=>k&&!k.dead&&k.by===1-i)||G.lock?.by===1-i)status.push(['grabbed','Grabbed','Opponent is holding you']);if(phase==='plan'&&(G.grips||[]).some(k=>k.by===i&&!k.dead&&k.caughtTurn===G.turn-1))status.push(['counter','Priority throw','Throw a held opponent before their action this turn']);if(Sim.onFloor(f))status.push(['down','Downed','Fighter is downed']);if(f.bal<=30&&!Sim.onFloor(f))status.push(['balance','Low balance','Balance at or below 30']);if(phase==='plan'&&Sim.specials(G,1-i).counter.length)status.push(['counter','Counter risk','Opponent can counter this turn']);}
  if(i===0&&phase==='plan'&&Sim.maierBans(G,i).length)status.push(['counter','Banned limbs','Maier punishes use of a banned limb for 20 HP']);
+ if(i===0&&phase==='plan'&&!G.over&&Sim.kershawIntent(G)){const a=Sim.kershawIntent(G);status.push(['counter',a.kind==='shot'?'DANGER · MOVE OFF THE LINE':'KEEP YOUR DISTANCE',a.kind==='shot'?'Avoid the marked path before the attack resolves.':'A close-range attack is coming.']);}
  if(f.thinliam&&!smashed(G)&&!G.over&&!f.ko)status.push(['balance','−'+THIN_LIAM_LOSS+' HP / turn','Malnutrition: loses health at the end of each turn']);
  if(G.arena==='foundry'&&!G.over&&!f.ko){if(f.foundryBurn>0)status.push(['heat','BURNING · '+f.foundryBurn,'Burn damage at the start of each of the next turns']);if(Sim.foundryZone(f)&&['plan','waiting','think'].includes(phase)){const erupt=G.turn%Sim.FOUNDRY.interval===0,base=Math.max(1,Math.round(Sim.FOUNDRY.heat*rulesOf(G).damage));status.push(['heat',erupt?'ERUPTION THIS TURN':f.down>0?'ON A VENT':smashed(G)?'HOT VENT · +'+base+'%':'HOT VENT · −'+base+' HP','Heat hits standing fighters before movement; eruptions hit everyone on vents. Amount before assist effects.']);}}
  const root=$('fsHud'+i),key=status.map(a=>a[0]+a[1]).join(',');if(root.dataset.status!==key){root.dataset.status=key;root.innerHTML=status.map(([k,label,tip])=>`<span class="${k==='grabbed'?'grabbed':k==='heat'?'heat':k==='balance'?'':'danger'}" title="${tip}"><svg viewBox="0 0 24 24" aria-hidden="true">${STATUS_ICONS[k]}</svg>${label}</span>`).join('');}
  });
  const a=G.assist,ah=$('assistHud');ah.hidden=!a; if(a)ah.textContent=ASSISTS[a.id].name.toUpperCase()+' · '+(a.id==='farewell'&&a.farewellWon?'Victory secured':a.id==='farewell'&&G.run?.[0]?.assist==='farewell'?'Armed this turn':a.id==='steroids'&&a.steroidOn?'+50% damage · −4 HP/turn':a.used?'Spent':(a.id==='banana'||a.id==='iron')&&G.turn<a.next?'Ready in '+(a.next-G.turn):a.id==='supplements'?'Unstoppable '+(G.turn%3===0?'this turn':'in '+(3-G.turn%3)+' turns'):a.id==='spiked'?(G.turn>2?'Spent':(3-G.turn)+' turn'+(G.turn===1?'s':'')+' skipped'):a.id==='energy'?'Bonus HP / stamina':a.id==='gloves'?'Heal on block (max 5)':a.id==='mouthguard'?'Max 15 damage per hit':a.id==='manual'?(G.turn%3===0?'Opponent revealed':'Reveal in '+(3-G.turn%3)+' turns'):a.id==='stuffed'?'+40% punch damage':a.id==='spikedshoes'?'+40% kick damage':a.id==='faketeeth'?'Heal 30% of damage dealt':a.id==='superglue'?'Grips resist damaging impacts':a.id==='ragebait'?(a.rageTurn===G.turn?'ACTIVE · 2× damage / +25% received':a.ragePending===G.turn+1?'Charged for next turn':'Taunt to empower next turn'):a.id==='egg'?(a.eggPending?'Heal '+Math.round(a.eggPending*.6)+' if unharmed':'Delayed healing'):a.id==='never'?'Enemy counters disabled':a.id==='turtle'?(G.fighters[0].down>0||Sim.kneeling(G.fighters[0])?'Shell active · 50% damage':'50% damage while downed / kneeling'):'Ready');
  $('turn').innerHTML=practice()?'∞<small>TRAINING</small>':`${Math.min(G.turn,rulesOf(G).turnLimit)}<small>OF ${rulesOf(G).turnLimit}${mutated(G.rules)?' · MUTATORS':''}</small>`;
+ if(G.golden&&!G.over)$('turn').innerHTML+=`<small style="color:#e4c36a">${G.golden.defeated} / 5 SPECTRES</small>`;
  if(G.arena==='foundry'&&!G.over){const left=Sim.FOUNDRY.interval-G.turn%Sim.FOUNDRY.interval;const now=left===Sim.FOUNDRY.interval;$('turn').innerHTML+=`<small style="color:${now?'#ff7340':'#ffc42e'}">${now?'VENTS ERUPT NOW':'ERUPTION IN '+left}</small><small class="foundryHeatRule">${smashed(G)?'HOT VENTS BUILD DAMAGE':'ON VENTS AT START · −'+Math.max(1,Math.round(Sim.FOUNDRY.heat*rulesOf(G).damage))+' HP'}${smashed(G)?'':' / TURN'}</small>`}
  if(G.arena==='showdown'&&!G.over){const stage=G.showdownStage||0,next=(stage+1)*Sim.showdownInterval(G),left=Math.max(0,next-G.turn+1);$('turn').innerHTML+=`<small style="color:${left<=2&&stage<4?'#ff9c69':'#ffc42e'}">${stage===4?'FINAL CIRCLE':left===1?'RING LOWERS THIS TURN':'RING IN '+left}</small>`;}
 }
@@ -4278,7 +4386,7 @@ function saveSettings(){try{localStorage.setItem('turnfight.settings',JSON.strin
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let fx={ropes:[],fall:null,ko:null,after:0,hold:0,slow:0,shake:0,punch:0,parts:[],jolts:[],trails:{},landed:{},swung:{}};
 function resetTurnFx(){fx.trails={};fx.landed={};fx.swung={};fx.scene=null;if(fx.fin)endFinale()}
-function resetFx(){resetTurnFx();fx.ko=null;fx.after=0;$('ko').hidden=true;fx.hold=fx.slow=fx.shake=fx.punch=0;fx.parts=[];fx.foundryAge=null;fx.foundryHits=[];fx.jolts=[];fx.ropes=[];fx.fall=null;fx.fracture=null;fx.scene=null;$('brk').hidden=true;$('stage').classList.remove('breaking')}
+function resetFx(){resetTurnFx();fx.golden=null;$('goldenBlack').style.opacity='0';fx.ko=null;fx.after=0;$('ko').hidden=true;fx.hold=fx.slow=fx.shake=fx.punch=0;fx.parts=[];fx.foundryAge=null;fx.foundryHits=[];fx.jolts=[];fx.ropes=[];fx.fall=null;fx.fracture=null;fx.scene=null;$('brk').hidden=true;$('stage').classList.remove('breaking')}
 
 function noise(t,len,freq,q,gain,endFreq){
  const s=audio.createBufferSource(), f=audio.createBiquadFilter(), g=audio.createGain();
@@ -4306,7 +4414,7 @@ function thud(dmg,blocked){
 
 // Wind-up and follow-through are drawn on top of the real pose.
 function shown(i){
- const f=G.fighters[i], p=f.p.map(q=>q.slice()), live=(phase==='play'||phase==='replay')&&G.run;
+ const f=G.fighters[i], p=f.p.map(q=>q.slice());if(f.goldenliam)return p;const live=(phase==='play'||phase==='replay')&&G.run;
  const move=(j,v)=>{p[j]=add(p[j],v); if(p[j][1]<.07)p[j][1]=.07};
  if(live&&f.down<=0){
   const fw=[f.fx,0,f.fz], r=[-f.fz,0,f.fx], s=G.step+Math.min(1,acc);
@@ -4442,12 +4550,19 @@ function foundryCallout(e,text,eruption=false){const el=document.createElement('
 function popups(){
  for(;seen<G.events.length;seen++){
   const e=G.events[seen];
+  if(e.kind==='goldenHeal'){if(e.heal>0)callout({...e,at:G.fighters[0].p[0]},'+'+e.heal+' HP');const power=e.visualImpact||0;if(power>0){const k=Math.min(1,power/18),dir=e.dir||[0,1,0];burst(e.at,dir,power,false);thud(power,false);fx.hold=Math.max(fx.hold,.06+k*.09);if(!calm){if(preferences.shake)fx.shake=Math.max(fx.shake,.02+k*.045);fx.punch=Math.max(fx.punch,k*.05);} }else bell(520);hud();continue;}
+  if(['goldenSummon','goldenReturn','goldenFinal'].includes(e.kind)){wounds[1]=[];headHurt[1]=0;fx.jolts=fx.jolts.filter(j=>j.i!==1);fx.ko=null;$('ko').hidden=true;fx.golden={kind:e.kind,t:0,yaw:cam.yaw,at:cam.at.slice(),pitch:cam.pitch,zoom:cam.zoom};$('goldenBlack').style.opacity=preferences.flash?'1':'0';hud();continue;}
+  if(G.golden&&e.victim===1&&['ko','bodyfall'].includes(e.kind)){hud();continue;}
   if(['ko','bodyfall','ropes','fall'].includes(e.kind)){impact(e);hud();continue}
   if(e.kind==='foundryEruption'){fx.foundryAge=0;foundryCallout(e,'VENT ERUPTION!',true);boom();if(audio)noise(audio.currentTime+.16,1.1,620,.3,.18,1800);if(!calm&&preferences.shake)fx.shake=Math.max(fx.shake,.12);continue;}
   if(['foundryHeat','foundryBlast','foundryBurn'].includes(e.kind)){const amount=smashed(G)?(e.smashAdded?' +'+Math.round(e.smashAdded)+'%':' · NO DAMAGE'):e.dmg?' −'+e.dmg+' HP':' · PROTECTED';foundryCallout(e,({foundryHeat:'HOT VENT',foundryBlast:'ERUPTION',foundryBurn:'BURNING'}[e.kind])+amount);(fx.foundryHits??=[]).push({at:e.at.slice(),t:0,kind:e.kind});if(e.kind==='foundryBlast'){dust(e.at,16);thud(14,false);}else if(e.dmg||e.smashAdded){if(audio)noise(audio.currentTime,.15,1200,.24,.14,3200);}hud();continue;}
   if(e.kind==='showdownShrink'){showdownAnimate(G);callout(e,'RING LOWERING!');bell(440);continue;}
   if(e.crateShield){callout(e,'CRATE BLOCK!');hud();continue;}
   if(e.kind==='woodbreak'){dust(e.at,18);thud(10,false);if(audio)noise(audio.currentTime,.22,1250,.6,.25,300);continue;}
+  if(e.kind==='kershawFire'){boom();if(preferences.shake&&!calm)fx.shake=Math.max(fx.shake,.12);if(e.miss)callout(e,'MISSED!');continue;}
+  if(e.kind==='kershawShot'){callout(e,'−'+e.dmg+' HP');impact(e);hud();continue;}
+  if(e.kind==='kershawKickMiss'){callout(e,'MISSED!');continue;}
+  if(e.kershawKick){callout(e,'BACK OFF! · '+e.dmg);impact(e);hud();continue;}
   if(e.kind==='maierPenalty'){callout(e,'BANNED LIMB · '+(smashed(G)?'+'+e.smashAdded+'%':'−'+e.dmg+' HP'));thud(20,false);hud();continue;}
  if(e.kind==='pushup'||e.kind==='guzzle'||e.kind==='malnutrition'){callout(e,(e.kind==='pushup'?'PUSH UP':e.kind==='malnutrition'?'MALNUTRITION':'LIFE DRAIN')+' · −'+e.dmg+' HP');hud();continue;}
   if(e.kind==='assist'){callout(e,e.label);if(e.blast){boom();burst(e.at,[0,1,0],24,false);dust(e.at,28);if(!calm&&preferences.shake)fx.shake=Math.max(fx.shake,.25);}else bell(720);hud();continue;}
@@ -4499,7 +4614,7 @@ function splat(d){
  if(hs>.9)for(let k=1,n=Math.random()<.5?2:1;k<=n;k++)blot(s,d.at[0]+dx*R*(1.8+k*1.5),d.at[2]+dz*R*(1.8+k*1.5),R*.32/k,dx,dz,1.4);
 }
 function bleed(e){
- if(!(e.dmg>5)||e.kind==='ringout'||e.kind==='throw')return;
+ if(e.spectral||!(e.dmg>5)||e.kind==='ringout'||e.kind==='throw')return;
  const j=e.joint, hard=Math.min(1,(e.dmg-5)/17), fromFloor=e.kind==='floor';
  // where it landed decides how much comes out and which way it goes
  const part = fromFloor ? {amount:.8, lift:1.1, spread:1.5, carry:0}
@@ -4598,7 +4713,7 @@ function addMark(i,j,theta,u,size,kind){
  if(wounds[i].length>160)wounds[i].shift();
 }
 function wound(e){
- if(!(e.dmg>=3)||e.joint==null||['block','recoil','ringout','throw'].includes(e.kind))return;
+ if(e.spectral||!(e.dmg>=3)||e.joint==null||['block','recoil','ringout','throw'].includes(e.kind))return;
  const i=e.victim, j=e.joint, p=G.fighters[i].p, F=bodyFrame(i,p,j), hard=Math.min(1,e.dmg/20);
  // put the mark on the side that was struck
  const from=j===0?p[0]:mix(p[F.a],p[F.b],SKINSEG[j][2]);
@@ -5770,7 +5885,7 @@ function drawWrestlerAura(p,i){
 function fighter(p,i,alpha,active){const scale=fighterScale(G.fighters[i]);if(scale===1)return fighterMesh(p,i,alpha,active);const origin=[p[2][0],.07,p[2][2]];fighterRenderTransform={scale,origin};try{return fighterMesh(p.map(q=>add(origin,mul(sub(q,origin),1/scale))),i,alpha,active);}finally{fighterRenderTransform=null;}}
 function fighterMesh(p,i,alpha,active){
  if(G.fighters[i].kellyExploded&&!(fx.scene?.kind==='kellyExplosion'&&fx.scene.t<.95))return;
- const f=G.fighters[i], o=cleanOutfit(f.outfit), skin=[1,3,5].map(k=>parseInt(o.skin.slice(k,k+2),16)/255), g=GI[G.tourSpecial==='mirror'&&i===1?0:i], dark=g.map(v=>v*.68), shirt=o.shirt==='none'?skin:wardRGB(o.shirtColor,o.shirt==='suit'?[.10,.12,.16]:g), pants=wardRGB(o.legsColor,o.legs==='jeans'?[.17,.29,.43]:o.legs==='fancy'?[.13,.14,.18]:o.legs==='camo'?[.31,.38,.22]:dark), headCol=wardRGB(o.headColor,o.head==='top'?[.065,.075,.095]:g), handCol=wardRGB(o.handsColor,o.hands==='wraps'?WHITE:g), accent=wardRGB(o.accentColor,g), un=alpha>=1&&wrestlerVisualState(G,i).un, c=(col)=>alpha<1?mix(g,WHITE,.65):un?mix(col,[1,.64,.16],calm?.25:.24+.06*Math.sin(performance.now()*.009)):col;
+ const f=G.fighters[i], o=cleanOutfit(f.outfit), skin=[1,3,5].map(k=>parseInt(o.skin.slice(k,k+2),16)/255), g=GI[G.tourSpecial==='mirror'&&i===1?0:i], dark=g.map(v=>v*.68), shirt=o.shirt==='none'?skin:wardRGB(o.shirtColor,o.shirt==='suit'?[.10,.12,.16]:g), pants=wardRGB(o.legsColor,o.legs==='jeans'?[.17,.29,.43]:o.legs==='fancy'?[.13,.14,.18]:o.legs==='camo'?[.31,.38,.22]:dark), headCol=wardRGB(o.headColor,o.head==='top'?[.065,.075,.095]:g), handCol=wardRGB(o.handsColor,o.hands==='wraps'?WHITE:g), accent=wardRGB(o.accentColor,g), un=alpha>=1&&wrestlerVisualState(G,i).un, c=(col)=>f.goldenliam?mix(col,[.82,.58,.13],.48):f.goldenSpectral?mix(col,[.64,.85,.95],.78):alpha<1?mix(g,WHITE,.65):un?mix(col,[1,.64,.16],calm?.25:.24+.06*Math.sin(performance.now()*.009)):col;
  const skinny=thinBulk(f),torsoBulk=f.bigliam?1.62:skinny, armBulk=f.bigliam?1.28:skinny, legBulk=f.bigliam?1.42:skinny, headSize=(f.bigliam?.145:.13)*headScale(f), gloveBulk=f.bigliam?1.22:skinny;
  const seg=(a,b,r,col,scale=1)=>capsule(p[a],p[b],r*scale,c(col),alpha,alpha>=1);
  const chest=p[1], pelvis=p[2], waist=mix(pelvis,chest,.2);
@@ -5833,7 +5948,7 @@ function fighterMesh(p,i,alpha,active){
    const n=eyeDir(face,s);
    // the skin around the eye itself darkens: one eye first, both after a real beating
    if(hurt>=(s<0?6:24))patch(add(head,mul(n,.128*headScale(f))),n,face.e2,.034*headScale(f),.028*headScale(f),[.30,.10,.28]);
-   if(f.kelly||!(o.face==='blindfold'||(o.face==='eyepatch'&&s===-1)))ball(add(head,mul(n,(f.bigliam?.144:.129)*headScale(f))),.018*headScale(f),f.kelly&&f.kellyPhase===2?WHITE:BELT,1,1);
+   if(f.kelly||!(o.face==='blindfold'||(o.face==='eyepatch'&&s===-1)))ball(add(head,mul(n,(f.bigliam?.144:.129)*headScale(f))),.018*headScale(f),f.goldenliam?[.015,.012,.009]:f.goldenSpectral?[.83,.98,1]:f.kelly&&f.kellyPhase===2?WHITE:BELT,1,1);
   }
  }
 }
@@ -5845,6 +5960,14 @@ function floor(){
 }
 let k_zoom=1;
 const specterHidden=()=>G.tourSpecial==='specter'&&phase==='plan'&&G.turn%3===0;
+function drawKershawAttack(){
+ if(!G.fighters[1]?.kershaw||G.over||G.after)return;const a=G.run?G.kershawAttack:Sim.kershawIntent(G);if(!a||a.kind!=='shot'||a.cancelled||a.turn!=null&&a.turn!==G.turn)return;
+ const flash=a.fired!=null&&G.step-a.fired<6;if(a.done&&!flash)return;
+ const from=a.from,dir=a.dir,to=flash?(a.hit||a.to):a.to;
+ // A small stylised prop and high-contrast attack telegraph; no tracking after commitment.
+ capsule(from,add(from,mul(dir,.24)),.045,[.13,.15,.18],1,false);capsule(from,add(from,[0,-.11,0]),.038,[.22,.16,.10],1,false);
+ gl.disable(gl.DEPTH_TEST);capsule(from,to,flash?.027:.012,flash?[1,.85,.35]:[1,.12,.08],1,false);if(flash)ball(add(from,mul(dir,.25)),.13,[1,.72,.20],1,1);gl.enable(gl.DEPTH_TEST);
+}
 function render(){
  const [a,b]=G.fighters;
  const on=[a,b].filter(f=>!f.fell), [m,n]=on.length===2?on:on.length?[on[0],on[0]]:[{p:[,,[0,0,0]]},{p:[,,[0,0,0]]}];
@@ -5878,7 +6001,7 @@ function render(){
  else if(fx.fin){const c=finaleCamera(fx.fin);cam.yaw=c.yaw;cam.pitch=c.pitch;cam.at=c.at;cam.zoom=c.zoom}
  const at0=cam.at, zoom0=cam.zoom, s=preferences.shake?fx.shake:0;
  cam.at=add(at0,[rand(-s,s),rand(-s,s),rand(-s,s)]); cam.zoom=(k_zoom<.99?Math.max(Math.min(.7,zoom0),zoom0*k_zoom):zoom0*k_zoom)*(1-fx.punch);
- setCamera();
+ if(fx.golden?.kind==='goldenFinal'&&!calm){const v=fx.golden,f=b,u=Math.min(1,v.t/2.65),w=u*u*(3-2*u),front=Math.atan2(f.fx,f.fz),delta=Math.atan2(Math.sin(front-v.yaw),Math.cos(front-v.yaw)),yaw=v.yaw+delta*w,target=mix(v.at,[f.x,.57,f.z],w),distance=3.5+(1-w)*2.0;setCamera(add(target,[Math.sin(yaw)*distance,.7+(1-w)*.55,Math.cos(yaw)*distance]),target);}else setCamera();
  cam.at=at0; cam.zoom=zoom0;
  if(fx.fin||fx.scene){cam.yaw=keepYaw;cam.pitch=keepPitch;cam.at=keepAt;cam.zoom=keepZoom}
  gl.clearColor(...sky(),1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -5886,18 +6009,20 @@ function render(){
  scene();
  drawStains();
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
- G.fighters.forEach((f,i)=>{if(!f.fell&&!f.kellyExploded&&!(i===1&&specterHidden())){const q=fx.scene?scenePose(i):f.p;for(const [j,r] of [[0,.14],[2,.28],[11,.13],[14,.13],[5,.07],[8,.07]])draw(SPH,[r,0,0],[0,.001,0],[0,0,r],[q[j][0],.012,q[j][2]],[0,0,0],.2,1)}});
+ G.fighters.forEach((f,i)=>{if(!f.fell&&!f.kellyExploded&&!(i===1&&specterHidden())&&!(f.goldenliam&&G.golden?.phase==='final'&&!fx.golden)){const q=fx.scene?scenePose(i):f.p;for(const [j,r] of [[0,.14],[2,.28],[11,.13],[14,.13],[5,.07],[8,.07]])draw(SPH,[r,0,0],[0,.001,0],[0,0,r],[q[j][0],.012,q[j][2]],[0,0,0],.2,1)}});
  gl.depthMask(true);gl.disable(gl.BLEND);
  G.fighters.forEach((f,i)=>{
-  if(f.fell||i===1&&specterHidden())return;
+  if(f.fell||i===1&&specterHidden()||f.goldenliam&&G.golden?.phase==='final'&&!fx.golden)return;
   const o=phase==='plan'&&i===planner?mine():G.run&&G.run[i].o, active={};
   for(const n in Sim.LIMBS)active[n]=!G.after&&phase!=='over'&&!!Sim.gripOf(G,i,n)||(phase!=='over'&&!G.after&&o&&['strike','grab'].includes(o.limbs[n].type));
   let pose=fx.scene?scenePose(i):shown(i);
   if(phase==='over'&&victoryView?.game===G&&G.over?.winner===i&&!calm&&!screen){const t=(performance.now()-victoryView.at-260)/1450;if(t>0&&t<1){const target=Sim.victoryPose(G,i,t);if(target){const w=Math.min(1,t*7,(1-t)*7);pose=pose.map((q,j)=>mix(q,target[j],w));}}}
-  fighter(pose,i,1,fx.scene?null:active);
-  if(!f.kellyExploded){drawWounds(i,pose);foundryFighterFire(f,pose);}
+  const fade=f.goldenliam&&fx.golden?.kind==='goldenFinal'?Math.max(0,Math.min(1,(5-fx.golden.t)/2.35)):1;
+  if(fade<1){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);if(fade>0)fighter(pose,i,fade,null);gl.depthMask(true);gl.disable(gl.BLEND);}else fighter(pose,i,1,f.goldenliam?null:fx.scene?null:active);
+  if(!f.kellyExploded&&!f.goldenliam){drawWounds(i,pose);foundryFighterFire(f,pose);}
  });
  G.fighters.forEach((f,i)=>{if(!f.fell&&!f.kellyExploded&&!(i===1&&specterHidden()))drawWrestlerAura(fx.scene?scenePose(i):shown(i),i);});
+ drawKershawAttack();
  if(G.arena==='ring')ringFront();
  if(fx.scene?.kind==='kellyExplosion'){const t=fx.scene.t;if(t>.85){const u=(t-.85)/.8;for(let k=0;k<32;k++){const a=k*2.399,b=k/32*2-1,r=Math.sqrt(1-b*b),d=.12+u*1.8;ball(add(fx.scene.at,[Math.cos(a)*r*d,b*d,Math.sin(a)*r*d]),.14*(1-u)+.025,k%2?[1,.36,.03]:[1,.83,.22],1,1);}}}
  drawDrops();
@@ -6075,7 +6200,7 @@ function tourSceneRender(dt){
  if(hub.tourSceneShown!==sceneKey){hub.tourSceneShown=sceneKey;const shade=$('tourSceneFade');shade.classList.remove('reveal');void shade.offsetWidth;shade.classList.add('reveal');}
  const v=hub.tourScene,old=G,saved={fx,pools,headHurt};G=v.game;fx={ropes:[],parts:[],trails:{},jolts:[],shake:0,punch:0};pools=[];headHurt=[0,0];
  try{
-  const f=G.fighters[slot];if(!preview&&!results)f.outfit=resolveWardMedal(outfit);v.clock+=dt;const bob=calm?0:Math.sin(v.clock*2.6)*.012;f.p=v.base.map((p,j)=>[p[0],p[1]+bob*(j<9?1:j===10||j===13?.4:0),p[2]]);for(const [n,L] of Object.entries(Sim.LIMBS))if(L.arm&&armMissing(f,n)){f.p[L.mid]=f.p[L.root].slice();f.p[L.end]=f.p[L.root].slice();}
+  const f=G.fighters[slot];if(!preview&&!results)f.outfit=resolveWardMedal(outfit);v.clock+=dt;const bob=calm||f.goldenliam?0:Math.sin(v.clock*2.6)*.012;f.p=v.base.map((p,j)=>[p[0],p[1]+bob*(j<9?1:j===10||j===13?.4:0),p[2]]);for(const [n,L] of Object.entries(Sim.LIMBS))if(L.arm&&armMissing(f,n)){f.p[L.mid]=f.p[L.root].slice();f.p[L.end]=f.p[L.root].slice();}
   const panel=(isDaily?$('daily').querySelector('.dailyPanel'):$('tournament').querySelector('.wardrobePanel')).getBoundingClientRect(),width=cv.clientWidth,height=cv.clientHeight,mobile=width<=700,head=f.p[0][1]+(isDaily?Math.max(0,headScale(f)-1)*.22:0),center=(head+.15)*.5;
   const intro=!isDaily&&!$('tourBossIntro').hidden;const available=intro?.72:mobile?Math.max(.34,panel.top/Math.max(1,height)):.84;
   const distance=Math.max(3.15,(head+.24)/(2*Math.tan(.35)*available)*1.12, mobile?(head+.24)/(2*Math.tan(.35)*Math.max(.4,width/height))*.85:0);
@@ -6128,6 +6253,7 @@ function frame(now){
  if(r?.seek){replaySeekSlice();render();requestAnimationFrame(frame);return;}
  if(r&&(r.paused||r.ended)){render();requestAnimationFrame(frame);return;}
  watchStep(dt); thinkSlice();
+ if(fx.golden){const v=fx.golden;v.t+=dt;const final=v.kind==='goldenFinal',duration=final?5:.65;const opacity=preferences.flash?(final?Math.max(0,1-v.t/.42):Math.max(0,1-v.t/.45)):0;$('goldenBlack').style.opacity=String(opacity);if(v.t>=duration){fx.golden=null;$('goldenBlack').style.opacity='0';}}
  stepFx(dt); stepBreak(dt); stepFall(dt); stepScene(dt);
  // Reveal the HUD before releasing the held health update, even on a KO or replay.
  // If a fracture chains into a fall or finale, wait for that close-up as well.
@@ -6135,7 +6261,7 @@ function frame(now){
  stepWeather(dt,fx.fracture?.08:fx.fall?(fx.fall.t<FALL_LEN*.38?.2:.7):fx.hold>0?.15:fx.slow>0?.4:1);
  const particleDt=dt*(fx.fracture?.06:fx.hold>0?.2:fx.slow>0?.45:1);
  stepBlood(particleDt);stepWarehouseDebris(G,particleDt);stepShowdown(G,dt);
- if(r&&r.wait!==null&&!fx.fracture&&!fx.fall&&!fx.scene){r.wait-=dt;if(r.wait<=0){r.wait=null;settle=false;$('ko').hidden=true;afterTurn();render();requestAnimationFrame(frame);return;}}
+ if(r&&r.wait!==null&&!fx.fracture&&!fx.fall&&!fx.scene&&!fx.golden){r.wait-=dt;if(r.wait<=0){r.wait=null;settle=false;$('ko').hidden=true;afterTurn();render();requestAnimationFrame(frame);return;}}
  if((phase==='play'||phase==='replay')&&!fx.fracture&&!fx.fall&&!fx.scene){
   if(fx.hold>0)fx.hold-=dt;
   else if(!settle){
@@ -6165,7 +6291,7 @@ let settle=false;
 function later(ms,fn){
  const mine=gen, go=()=>{
   if(mine!==gen)return;
-  if(paused()||fx.fracture||fx.fall||fx.scene){setTimeout(go,150);return}
+  if(paused()||fx.fracture||fx.fall||fx.scene||fx.golden){setTimeout(go,150);return}
   settle=false;fn()};
  setTimeout(go,ms);
 }
@@ -6189,7 +6315,7 @@ cv.addEventListener('pointermove',e=>{
  if(!drag)return; const [x,y]=at(e);
  if(drag.kind==='limb'&&phase==='plan'&&!legOut()&&!Sim.onFloor(G.fighters[planner])&&!Sim.gripOf(G,planner,limb)&&Math.hypot(x-drag.sx,y-drag.sy)>6){
   const over=specterHidden()?null:nearest(G.fighters[1-planner].p,x,y,[...Array(15).keys()].filter(j=>!jointMissing(G.fighters[1-planner],j)),26);
-  if(over){const type=tool==='grab'&&Sim.LIMBS[limb].arm?'grab':'strike';assign(limb,{type,part:over.j,punch:type==='strike'&&Sim.LIMBS[limb].arm?punch:undefined,kick:type==='strike'&&['lf','rf'].includes(limb)&&G.fighters[planner].style==='tkd'&&(tool==='sideKick'||mine().limbs[limb].kick==='sideKick')?'sideKick':undefined})}
+  if(over){const type=['grab','techThrow'].includes(tool)&&Sim.LIMBS[limb].arm?'grab':'strike';assign(limb,{type,part:over.j,then:tool==='techThrow'&&type==='grab'?(mine().limbs[limb].then||throwDir):undefined,punch:type==='strike'&&Sim.LIMBS[limb].arm?punch:undefined,kick:type==='strike'&&['lf','rf'].includes(limb)&&G.fighters[planner].style==='tkd'&&(tool==='sideKick'||mine().limbs[limb].kick==='sideKick')?'sideKick':undefined})}
   else{const f=G.fighters[planner],L=Sim.LIMBS[limb];const w=unproject(x,y,f.p[L.end]);w[1]=Math.max(.08,Math.min(2.1,w[1]));assign(limb,{type:'move',local:Sim.toLocal(f,w)})}
   refresh();
  }else if(drag.kind==='dest'){
@@ -6243,7 +6369,7 @@ function sound(){try{
 const paused=()=>screen!==null||!$('helpbox').hidden;
 function syncInert(){$('app').inert=paused();$('results').inert=paused()}
 function show(name){
- const previousScreen=screen;screen=name;if(name!=='tournament')tourCloseBossIntro();if((name!=='tournament'&&name!=='daily')||previousScreen!==name){$('tourSceneFade').classList.remove('reveal');hub.tourSceneShown=null;hub.tourScene=null;}if(name==='daily'&&previousScreen!==name)hub.dailyFailed=false; drag=null; sticking=false;$('busLabels').hidden=true;document.body.classList.toggle('busLobby',busOn()); document.body.classList.toggle('alleyHub',hubOn());$('hubLabels').hidden=true;
+ const previousScreen=screen;screen=name;if(name&&name!=='pause'){$('goldenBlack').style.opacity='0';fx.golden=null;}if(name!=='tournament')tourCloseBossIntro();if((name!=='tournament'&&name!=='daily')||previousScreen!==name){$('tourSceneFade').classList.remove('reveal');hub.tourSceneShown=null;hub.tourScene=null;}if(name==='daily'&&previousScreen!==name)hub.dailyFailed=false; drag=null; sticking=false;$('busLabels').hidden=true;document.body.classList.toggle('busLobby',busOn()); document.body.classList.toggle('alleyHub',hubOn());$('hubLabels').hidden=true;
  for(const id of ['title','select','pause','training','online','wardrobe','settings','profile','tournament','changelog','tutorialSelect','daily'])$(id).hidden=id!==name;
  $('app').classList.toggle('menu',name==='title'||name==='select'||name==='online'||name==='wardrobe'||name==='settings'||name==='profile'||name==='tournament'||name==='changelog'||name==='tutorialSelect'||name==='daily');
  syncInert();
@@ -6270,7 +6396,7 @@ function showResults(){
  const on=phase==='over'&&!screen, wasHidden=$('results').hidden;$('dailyResultButton').hidden=!daily||!on;$('dailyResultButton').classList.toggle('primary',!!daily);$('rematch').classList.toggle('primary',!daily);
  if(on){
   if(fx.fin)endFinale();const winner=G.over?.winner??-1,fall=G.fighters.some(f=>f.fell),ko=G.fighters.some(f=>f.ko),ring=fall||G.events.some(e=>e.kind==='ringout'&&G.fighters[e.victim]?.hp<=0);
-  $('rbig').textContent=G.over?.reason==='farewell'?'FAREWELL!':winner<0?'DRAW':ring?'RING OUT!':ko?'K.O.':'TIME!';
+  $('rbig').textContent=G.over?.reason==='goldenComplete'?'VICTORY!':G.over?.reason==='farewell'?'FAREWELL!':winner<0?'DRAW':ring?'RING OUT!':ko?'K.O.':'TIME!';
   $('rmsg').textContent=net.active&&net.rematchPending===net.round?'Rematch requested…':winner<0?'Neither fighter wins':NAME[winner]+' WINS!';
   $('results').style.setProperty('--winColor',winner===0?'#ff8777':winner===1?'#81b2ff':'#e9c16c');
   $('resultMeta').textContent=[TOUR_ARENA[G.arena]||G.arena,'Turn '+Math.min(rulesOf(G).turnLimit,Math.max(1,G.turn-1)),tournament?.sandboxPractice?tourCaption():tournament?(tournament.status==='won'?'Tournament won':tournament.status==='lost'?'Tournament defeated':tournament.outcome==='draw'?'Retry this opponent':'Next opponent awaits')+' · '+tourCaption():''].filter(Boolean).join(' · ');
