@@ -710,8 +710,8 @@ const MEDAL_TIERS=["challenger","combatant","champion","testsubject","grandmaste
 function highestMedal(medals,style){return MEDAL_TIERS.slice().reverse().find(t=>medals?.[t+"_"+style]===true)||"none";}
 function cleanOutfit(v){v=v||{};const o={...DEFAULT_OUTFIT};if(typeof v.skin==='string'&&/^#[0-9a-f]{6}$/i.test(v.skin))o.skin=v.skin;for(const [k,opts] of Object.entries({head:['bald','bandana','cap','backcap','top','beanie','headband','bucket','cowboy','viking','trafficcone','partyhat','hardhat','headphones'],face:['none','blindfold','eyepatch','glasses','sunglasses','mask','moustache','monocle'],shirt:['none','vest','tee','suit','long','hoodie','jersey','overalls','leather','hawaiian'],legs:['boxers','shorts','jeans','fancy','track','cargo','camo'],hands:['none','wraps','gloves','fingerless','sweatbands','elbowpads'],shoes:['none','trainers','boots','sandals']}))if(opts.includes(v[k]))o[k]=v[k];for(const k of WARD_COLORS)if(typeof v[k]==='string'&&/^#[0-9a-f]{6}$/i.test(v[k]))o[k]=v[k];for(const k of ["taunt1","taunt2"])if(Object.hasOwn(TAUNTS,v[k]))o[k]=v[k];if(Object.hasOwn(MEDAL_STYLES,v.medal)){o.medal=v.medal;if(MEDAL_TIERS.includes(v.medalTier))o.medalTier=v.medalTier;}if(o.taunt1===o.taunt2)o.taunt2=Object.keys(TAUNTS).find(k=>k!==o.taunt1);return o;}
 let outfit=cleanOutfit(null);try{outfit=cleanOutfit(JSON.parse(localStorage.getItem('tfdojoOutfit')))}catch(e){}
-const RULE_DEFAULTS=Object.freeze({turnLimit:50,health:100,stamina:true,fractures:true,damage:1,attackForce:1,knockbackForce:1,head:'normal',arms:'normal',glass:false,fatalRingOuts:true,fighterSize:'normal',wetFloor:false,smashed:false,techThrows:false});
-function cleanRules(v){v=v||{};const r={...RULE_DEFAULTS};for(const [k,vals] of Object.entries({turnLimit:[30,50,100],health:[50,75,100,150,200],damage:[.5,1,1.5,2],attackForce:[.5,1,1.5,2],knockbackForce:[.5,1,1.5,2],head:['normal','big','small'],arms:['normal','one','none'],fighterSize:['normal','big','tiny']}))if(vals.includes(v[k]))r[k]=v[k];for(const k of ['stamina','fractures','glass','fatalRingOuts','wetFloor','smashed','techThrows'])if(typeof v[k]==='boolean')r[k]=v[k];return r;}
+const RULE_DEFAULTS=Object.freeze({turnLimit:50,health:100,stamina:true,fractures:true,damage:1,attackForce:1,knockbackForce:1,head:'normal',arms:'normal',glass:false,fatalRingOuts:true,fighterSize:'normal',wetFloor:false,smashed:false,techThrows:false,gravity:'normal',projectiles:'off'});
+function cleanRules(v){v=v||{};const r={...RULE_DEFAULTS};for(const [k,vals] of Object.entries({turnLimit:[30,50,100],health:[50,75,100,150,200],damage:[.5,1,1.5,2],attackForce:[.5,1,1.5,2],knockbackForce:[.5,1,1.5,2],head:['normal','big','small'],arms:['normal','one','none'],fighterSize:['normal','big','tiny'],gravity:['normal','low','high'],projectiles:['off','some','many','tons']}))if(vals.includes(v[k]))r[k]=v[k];for(const k of ['stamina','fractures','glass','fatalRingOuts','wetFloor','smashed','techThrows'])if(typeof v[k]==='boolean')r[k]=v[k];return r;}
 const rulesOf=g=>g?.rules||RULE_DEFAULTS;
 // Keep base rules serializable and valid; the Golden Liam encounter adds its time allowance once.
 const GOLDEN_EXTRA_TURNS=10;
@@ -729,13 +729,14 @@ const MAIER_PENALTY=10;
 const SMASH_MAX=100;
 const smashDamage=f=>Math.min(SMASH_MAX,Math.max(0,Number(f?.smashDamage)||0));
 const smashMultiplier=(g,i)=>smashed(g)?2+smashDamage(g.fighters[i])/SMASH_MAX:1;
-const arenaGravity=g=>g.arena==='moon'?3.25:9.8;
+const arenaGravity=g=>(g.arena==='moon'?3.25:9.8)*({low:.5,high:3}[rulesOf(g).gravity]||1);
+const gravityRatio=g=>arenaGravity(g)/9.8;
 const arenaImpact=g=>g.arena==='paddedcell'?.65:1;
 const attackImpact=(g,i)=>g.fighters[i].dartboard&&!g.fighters[i].ko?0:rulesOf(g).attackForce*arenaImpact(g)*smashMultiplier(g,i)*draftScale(g,i,"resist",.8)*(g.fighters[i].style==='brawl'?.90:1);
 const knockImpact=(g,i)=>g.fighters[i].dartboard&&!g.fighters[i].ko?0:rulesOf(g).knockbackForce*arenaImpact(g)*smashMultiplier(g,i)*draftScale(g,i,"resist",.8)*(g.fighters[i].style==='brawl'?.90:1);
 const slideDecay=(g,f)=>g.arena==='paddedcell'?.24:rulesOf(g).wetFloor?(f.down>0||f.ko?1.85:.55):.4;
 const smashedWarning=(arena,r)=>r?.smashed&&!fatalEnabled(arena,r)?'WARNING — Smashed Bros: Fatal ring-outs are unavailable. Only the turn limit can end this match.': '';
-const mutated=r=>{r=cleanRules(r);return r.head!=='normal'||r.arms!=='normal'||r.glass||r.fighterSize!=='normal'||r.wetFloor||r.smashed;};
+const mutated=r=>{r=cleanRules(r);return r.head!=='normal'||r.arms!=='normal'||r.glass||r.fighterSize!=='normal'||r.wetFloor||r.smashed||r.gravity!=='normal'||r.projectiles!=='off';};
 const armMissing=(f,n)=>f?.arms==='none'||(f?.arms==='one'&&n==='lh');
 const jointMissing=(f,j)=>((j===4||j===5)&&armMissing(f,'lh'))||((j===7||j===8)&&armMissing(f,'rh'));
 const headScale=f=>f?.headScale||1;
@@ -1451,7 +1452,7 @@ function matchStatsOf(g){return g.matchStats||(g.matchStats=newMatchStats());}
 function statAction(g,i,key,turn=g.turn){const a=matchStatsOf(g)[i],id='t'+turn+'_'+key;a.actions=a.actions||{};if(!Object.hasOwn(a.actions,id)){a.actions[id]=0;a.attempts++;}return id;}
 function statContact(g,i,key,blocked,dmg,actual,turn=g.turn){const a=matchStatsOf(g)[i],id=statAction(g,i,key,turn);a.damage+=actual;a.biggest=Math.max(a.biggest,dmg);if(blocked)matchStatsOf(g)[1-i].blocks++;else if(!a.actions[id]){a.actions[id]=1;a.hits++;}}
 function statFracture(g,i){matchStatsOf(g)[i].fractures++;}
-function newGame(arena, styles=[], rules){ const r=cleanRules(rules);const g={rules:r,matchStats:newMatchStats(),props:arena==='alley'?alleyProps():arena==='subway'?subwayProps():arena==='warehouse'?warehouseProps():arena==='bar'?barProps():[],arena:ARENAS[arena]?arena:'dojo', crit:[null,null], turn:1, step:0, fighters:[makeFighter(-.6,1,styles[0]), makeFighter(.6,-1,styles[1])], grips:[], events:[], lock:null, over:null};for(const f of g.fighters){f.hp=f.hpMax=r.health;if(r.smashed)f.smashDamage=0;f.arms=r.arms;if(r.fighterSize!=='normal'){f.fighterScale=r.fighterSize==='big'?1.35:.5;f.x*=f.fighterScale;f.p=STYLES[f.style].stand.map(l=>toWorld(f,l));}f.headScale=r.head==='big'?1.65:r.head==='small'?.60:1;for(const [n,L] of Object.entries(LIMBS))if(L.arm&&armMissing(f,n)){f.p[L.mid]=f.p[L.root].slice();f.p[L.end]=f.p[L.root].slice();}}if(g.arena==='ruins')g.ruins=ruinsState();if(g.arena==='showdown')g.showdownStage=0;if(g.arena==='foundry')g.fighters.forEach((f,i)=>{f.x=i===0?-1.65:1.65;f.p=STYLES[f.style].stand.map(l=>toWorld(f,l));for(const [n,L] of Object.entries(LIMBS))if(L.arm&&armMissing(f,n)){f.p[L.mid]=f.p[L.root].slice();f.p[L.end]=f.p[L.root].slice();}});return g; }
+function newGame(arena, styles=[], rules, projectileSeed=0){ const r=cleanRules(rules);const g={rules:r,matchStats:newMatchStats(),props:arena==='alley'?alleyProps():arena==='subway'?subwayProps():arena==='warehouse'?warehouseProps():arena==='bar'?barProps():[],arena:ARENAS[arena]?arena:'dojo', crit:[null,null], turn:1, step:0, fighters:[makeFighter(-.6,1,styles[0]), makeFighter(.6,-1,styles[1])], grips:[], events:[], lock:null, over:null};for(const f of g.fighters){f.hp=f.hpMax=r.health;if(r.smashed)f.smashDamage=0;f.arms=r.arms;if(r.fighterSize!=='normal'){f.fighterScale=r.fighterSize==='big'?1.35:.5;f.x*=f.fighterScale;f.p=STYLES[f.style].stand.map(l=>toWorld(f,l));}f.headScale=r.head==='big'?1.65:r.head==='small'?.60:1;for(const [n,L] of Object.entries(LIMBS))if(L.arm&&armMissing(f,n)){f.p[L.mid]=f.p[L.root].slice();f.p[L.end]=f.p[L.root].slice();}}if(g.arena==='ruins')g.ruins=ruinsState();if(g.arena==='showdown')g.showdownStage=0;if(g.arena==='foundry')g.fighters.forEach((f,i)=>{f.x=i===0?-1.65:1.65;f.p=STYLES[f.style].stand.map(l=>toWorld(f,l));for(const [n,L] of Object.entries(LIMBS))if(L.arm&&armMissing(f,n)){f.p[L.mid]=f.p[L.root].slice();f.p[L.end]=f.p[L.root].slice();}});if(r.projectiles!=='off'){g.projectileSeed=projectileSeed>>>0;spawnProjectiles(g,g.projectileSeed);}return g; }
 function defaultOrders(){ return {move:'hold', step:[0,0], duck:false, limbs:Object.fromEntries(Object.keys(LIMBS).map(n=>[n,{type:'guard'}]))}; }
 
 function ik(S, T, a, b, pole){
@@ -1917,7 +1918,7 @@ function startTurn(g, orders){
   });
   if(priority!=null){g.run[priority].priorityThrow=true;g.run[1-priority].priorityVictim=true;}
   if(g.arena==='bar'||g.assistProps?.length)g.run.forEach((run,i)=>{if(!run.priorityThrow&&!run.priorityVictim)barPlan(g,i,run);});
-  if(g.arena==='warehouse')g.run.forEach((run,i)=>{if(!run.priorityThrow&&!run.priorityVictim)cratePlan(g,i,run);});
+  if(g.arena==='warehouse'||g.projectileCrates?.length)g.run.forEach((run,i)=>{if(!run.priorityThrow&&!run.priorityVictim)cratePlan(g,i,run);});
   if (g.lock) {
     g.run.forEach((run,i)=>{
       const m=run.o.special;
@@ -2196,7 +2197,7 @@ function pose(g, i, t){
     const target=toWorld(f,[L.side*(chair?.23:.26),y,forward]),k=ik(T[L.root],target,L.a,L.b,add(mul(r,L.side),[0,-.4,0]));T[L.mid]=k.mid;T[L.end]=k.end;power[L.mid]=power[L.end]=.93;
    }
   }
-  if(g.arena==='warehouse'&&(crateHeld(g,i)||run.env==='pickup'&&!run.envDone)&&f.down<=0&&!f.ko){const p=crateHeld(g,i),pickup=!p&&run.env==='pickup',reach=run.env==='throw'&&t<.25?.65:.47;for(const n of ['lh','rh']){const L=LIMBS[n],target=toWorld(f,[L.side*.25,pickup?.72:run.env==='throw'&&run.envPart===0?1.58:1.13,reach]);const a=ik(T[L.root],target,L.a,L.b,add(mul(r,L.side),[0,-.4,0]));T[L.mid]=a.mid;T[L.end]=a.end;power[L.mid]=power[L.end]=.9;}}
+  if((g.arena==='warehouse'||g.projectileCrates?.length)&&(crateHeld(g,i)||run.env==='pickup'&&!run.envDone)&&f.down<=0&&!f.ko){const p=crateHeld(g,i),pickup=!p&&run.env==='pickup',reach=run.env==='throw'&&t<.25?.65:.47;for(const n of ['lh','rh']){const L=LIMBS[n],target=toWorld(f,[L.side*.25,pickup?.72:run.env==='throw'&&run.envPart===0?1.58:1.13,reach]);const a=ik(T[L.root],target,L.a,L.b,add(mul(r,L.side),[0,-.4,0]));T[L.mid]=a.mid;T[L.end]=a.end;power[L.mid]=power[L.end]=.9;}}
   if(run.gun&&!run.gun.cancelled&&!run.gun.done&&f.down<=0&&!f.ko){const L=LIMBS[armMissing(f,'rh')?'lh':'rh'],a=run.gun,k=ik(T[L.root],a.from,...limbSize(f,L),add(mul(r,L.side*.8),[0,-.5,0]));T[L.mid]=k.mid;T[L.end]=k.end;power[L.mid]=power[L.end]=.8;}
   if(i===1&&f.kershaw&&g.kershawAttack?.turn===g.turn&&!g.kershawAttack.cancelled&&f.down<=0&&!f.ko){
     const a=g.kershawAttack;
@@ -2224,7 +2225,7 @@ function step(g){
     f.twist*=Math.exp(-DT/.55);
     f.weak=f.weak.map(w=>Math.max(0,w-DT*.7));
     f.kneel=f.kneeBrace?0:Math.max(0,f.kneel-DT); f.kneeCd=Math.max(0,f.kneeCd-DT);
-    f.airCd=Math.max(0,f.airCd-DT); f.flung=Math.max(0,f.flung-DT*(g.arena==='moon'?.65:1)); f.ropeCd=Math.max(0,f.ropeCd-DT);
+    f.airCd=Math.max(0,f.airCd-DT); f.flung=Math.max(0,f.flung-DT*Math.min(1,Math.sqrt(gravityRatio(g))*1.13)); f.ropeCd=Math.max(0,f.ropeCd-DT);
     const off = f.p[11][1]>.24 && f.p[14][1]>.24;
     if (goblinBraced(g,i) || g.run[i].tk==='flyingKick'&&!g.run[i].tkCancelled || f.down>0 || f.airCd>0) f.air=0;
     else {
@@ -2412,7 +2413,7 @@ function step(g){
   for(let i=0;i<2;i++)giantMaintain(g,i);
   if (g.arena==='alley') alleyStep(g);
   if (g.arena==='subway') subwayStep(g);
-  if (g.arena==='warehouse') warehouseStep(g);
+  if (g.arena==='warehouse'||g.projectileCrates?.length) warehouseStep(g);
   if(g.arena==='bar'||g.assistProps?.length)barStep(g);
   if (g.arena==='ruins') ruinsStep(g);
   if(busStart){busContacts(g,prev,true);F.forEach((f,i)=>busStance(g,f,busStart[i]));}
@@ -2596,6 +2597,41 @@ function barPush(x,z,r,y=0){
  }
  return [clamp(x,-h+r,h-r),clamp(z,-h+r,h-r)];
 }
+// Safe playable bounds for random weapons; the Baseplate is deliberately populated
+// near the fight, rather than scattering equipment thirty metres away.
+function projectileBounds(g){const a=ARENAS[g.arena]||ARENAS.dojo,h=g.arena==='showdown'?showdownRadius(g):a.r||a.half||3;return [h,g.arena==='subway'?2.25:h];}
+function projectilePush(g,x,z,r,y=0){
+ if(g.arena==='warehouse')return warehousePush(x,z,r,y);
+ if(g.arena==='bar')return barPush(x,z,r,y);
+ const [h,d]=projectileBounds(g);
+ if(g.arena==='dojo'||g.arena==='showdown'){const l=Math.hypot(x,z),lim=h-r;if(l>lim)return [x*lim/l,z*lim/l];return [x,z];}
+ x=clamp(x,-h+r,h-r);z=clamp(z,-d+r,d-r);
+ if(g.arena==='subway'){[x,z]=subwayPush(x,z,r,y);return [clamp(x,-h+r,h-r),clamp(z,-d+r,d-r)];}
+ if(['busstop','backrooms','carpark'].includes(g.arena)){const q=busResolve([x,y,z],r,null,true,ARENAS[g.arena].solids);return [clamp(q[0],-h+r,h-r),clamp(q[2],-d+r,d-r)];}
+ return [x,z];
+}
+function crateObjects(g){return g.arena==='warehouse'?(g.props||(g.props=warehouseProps())):(g.projectileCrates||(g.projectileCrates=[]));}
+function spawnProjectiles(g,seed){
+ const density={some:1,many:2,tons:3}[g.rules.projectiles];if(!density)return;
+ let state=seed>>>0;const rand=()=>{state=(state+0x6D2B79F5)>>>0;let z=state;z=Math.imul(z^(z>>>15),z|1);z^=z+Math.imul(z^(z>>>7),z|61);return ((z^(z>>>14))>>>0)/4294967296;};
+ const [h,d]=projectileBounds(g),width=Math.min(h,6.5),depth=Math.min(d,6.5),area=width*depth;
+ const perKind=Math.max(1,Math.min(5,Math.round(Math.sqrt(area)/1.65))),count=perKind*density;
+ const occupied=[...(g.props||[]),...(g.assistProps||[]),...(g.projectileCrates||[])].filter(p=>!p.broken&&(p.y||0)<.4);
+ const kinds=['crate','chair','bottle'];let id=1000;const spawn=[];
+ // First place one of each kind, then repeat the cycle, so crowded maps still get a mix.
+ for(let n=0;n<count*3;n++){
+  const kind=kinds[n%3],r=kind==='crate'?.34:kind==='chair'?.32:.08,hObj=kind==='crate'?.55:kind==='chair'?.94:.30;
+  for(let trial=0;trial<250;trial++){
+   const x=(rand()*2-1)*(width-r-.12),z=(rand()*2-1)*(depth-r-.12);
+   if(g.arena==='dojo'||g.arena==='showdown')if(Math.hypot(x,z)>width-r-.15)continue;
+   if(g.fighters.some(f=>Math.hypot(x-f.x,z-f.z)<r+.56))continue;
+   if(occupied.some(p=>Math.hypot(x-p.x,z-p.z)<r+(p.r||.15)+.13))continue;
+   const q=projectilePush(g,x,z,r,hObj*.5);if(Math.hypot(q[0]-x,q[1]-z)>.01)continue;
+   const p={id:id++,kind,x,z,y:0,r,h:hObj,m:kind==='crate'?1.1:kind==='chair'?.9:.22,yaw:rand()*Math.PI*2,vx:0,vz:0,spin:0,tilt:0,tip:0,broken:false,spawned:true};occupied.push(p);spawn.push(p);break;
+  }
+ }
+ for(const p of spawn)(p.kind==='crate'?crateObjects(g):barObjects(g)).push(p);
+}
 function barObjects(g){return g.arena==='bar'?(g.props||(g.props=[])):(g.assistProps||(g.assistProps=[]));}
 function barHeld(g,i){return (g.arena==='bar'?g.props:g.assistProps)?.find(p=>!p.broken&&p.carrier===i)||null;}
 function barAble(g,i,hand){const f=g.fighters[i];return (g.arena==='bar'||g.assistProps?.length)&&!crateHeld(g,i)&&!g.over&&!f.ko&&!f.fell&&!onFloor(f)&&!kneeling(f)&&!g.lock&&!g.grips.some(k=>!k.dead&&(k.by!==i||!hand||k.limb===hand))&&(hand?!armMissing(f,hand):!armMissing(f,'lh')&&!armMissing(f,'rh'));}
@@ -2613,7 +2649,7 @@ function barActions(g,i){
 function barClearHand(run,n){(run.barBusy||(run.barBusy=[])).push(n);run.o.limbs[n]={type:'move',local:[n==='lh'?-.22:.22,1.15,.38]};run.done[n]=true;delete run.aim[n];}
 function barDrop(g,p,f){
  delete p.carrier;delete p.hand;delete p.flight;p.y=0;p.tilt=0;
- const q=g.arena==='bar'?barPush(f.x+f.fx*.53,f.z+f.fz*.53,p.r):clampSpot(g,f.x+f.fx*.53,f.z+f.fz*.53);
+ const q=projectilePush(g,f.x+f.fx*.53,f.z+f.fz*.53,p.r);
  p.x=q[0];p.z=q[1];p.yaw=Math.atan2(f.fx,f.fz);
 }
 function barPlan(g,i,run){
@@ -2640,7 +2676,7 @@ function barPlan(g,i,run){
   if(!run.bar&&run.o.special&&(maierSpecialLimbs(g,i,run.o.special).includes(hand)||['cBlow','cCatch','hammer','grapple','pound'].includes(run.o.special)))barDrop(g,p,f);
  }
  // The env field is an input only; the independent bar action is stored on run.
- delete run.o.env;
+ if(run.o.env?.startsWith('bar'))delete run.o.env;
 }
 function barBreak(g,p,by){
  p.broken=true;delete p.carrier;delete p.hand;delete p.flight;p.breakY=Math.max(0,p.y);p.debrisAge=0;
@@ -2677,7 +2713,7 @@ function barStep(g){
   else if(a.action==='barThrow'&&phase>=.32){
    a.done=true;if(!p||p.id!==a.id)continue;
    const centre=[p.x,p.y+p.h*.5,p.z],dx=a.aim[0]-centre[0],dz=a.aim[2]-centre[2],d=Math.hypot(dx,dz)||.001,speed=p.kind==='chair'?7.8:10.5,travel=Math.max(.08,d/speed);
-   if(p.kind==='bottle')p.tilt=Math.PI;delete p.carrier;delete p.hand;p.flight={by:i,turn:g.turn,vx:dx/travel,vz:dz/travel,vy:(a.aim[1]-centre[1]+3.5*travel*travel)/travel,left:Math.min(.85,travel+.20)};
+   if(p.kind==='bottle')p.tilt=Math.PI;delete p.carrier;delete p.hand;p.flight={by:i,turn:g.turn,vx:dx/travel,vz:dz/travel,vy:(a.aim[1]-centre[1]+3.5*gravityRatio(g)*travel*travel)/travel,left:Math.min(.85,travel+.20)};
   }else if(a.action==='barOverhead'&&phase>=.49){
    a.done=true;if(!p||p.id!==a.id)continue;
    const v=g.fighters[1-i],at=[p.x,p.y+p.h*.5,p.z],joint=[0,1].sort((x,y)=>len(sub(at,v.p[x]))-len(sub(at,v.p[y])))[0];
@@ -2688,9 +2724,9 @@ function barStep(g){
  }
  for(const p of props){
   if(p.broken){p.debrisAge=Math.min(1,(p.debrisAge||0)+DT);continue;}
-  if(!p.flight)continue;
-  const fl=p.flight,i=fl.by,v=g.fighters[1-i];p.x+=fl.vx*DT;p.z+=fl.vz*DT;p.y+=fl.vy*DT;fl.vy-=7*DT;fl.left-=DT;p.yaw+=DT*6;p.tilt=(p.tilt||0)+DT*7;
-  const at=[p.x,p.y+p.h*.5,p.z],q=g.arena==='bar'?barPush(p.x,p.z,p.r,at[1]):[p.x,p.z];
+  if(!p.flight){if(p.spawned&&p.carrier==null&&g.arena==='showdown'){const q=projectilePush(g,p.x,p.z,p.r,p.h*.5);p.x=q[0];p.z=q[1];}continue;}
+  const fl=p.flight,i=fl.by,v=g.fighters[1-i];p.x+=fl.vx*DT;p.z+=fl.vz*DT;p.y+=fl.vy*DT;fl.vy-=7*gravityRatio(g)*DT;fl.left-=DT;p.yaw+=DT*6;p.tilt=(p.tilt||0)+DT*7;
+  const at=[p.x,p.y+p.h*.5,p.z],q=projectilePush(g,p.x,p.z,p.r,at[1]);
   if(Math.hypot(q[0]-p.x,q[1]-p.z)>.001||p.y<=0||fl.left<=0){barBreak(g,p,i);continue;}
   if(!g.after&&!v.ko&&!v.fell){
    const rad=p.kind==='chair'?.49:.23,hit=[0,1,2,9,10,12,13].filter(j=>!jointMissing(v,j)).sort((a,b)=>len(sub(at,v.p[a]))-len(sub(at,v.p[b])))[0];
@@ -2704,19 +2740,19 @@ function warehouseProps(){return [
  ['barrel',-3.25,0,.29,1.5,.64],['barrel',-3.8,.45,.29,1.5,.64],['barrel',3.25,0,.29,1.5,.64],['barrel',3.8,-.45,.29,1.5,.64],['pallet',-1.35,2.65,.43,.8,.16],['pallet',1.35,-2.65,.43,.8,.16]
  ].map(([kind,x,z,r,m,h],id)=>({id,kind,x,z,r,m,h,yaw:0,vx:0,vz:0,spin:0,tilt:0,tip:0,broken:false}));}
 function warehousePush(x,z,r,y=0){for(const [cx,cz,hx,hz,top] of ARENAS.warehouse.solids){if(y-r>top)continue;const dx=x-cx,dz=z-cz,u=dx-clamp(dx,-hx,hx),v=dz-clamp(dz,-hz,hz),d=Math.hypot(u,v);if(d>=r)continue;if(d>1e-6){x+=u/d*(r-d);z+=v/d*(r-d);}else if(hx-Math.abs(dx)<hz-Math.abs(dz))x=cx+(Math.sign(dx)||1)*(hx+r);else z=cz+(Math.sign(dz)||1)*(hz+r);}return [clamp(x,-4.8+r,4.8-r),clamp(z,-4.8+r,4.8-r)];}
-function crateHeld(g,i){return (g.props||[]).find(p=>p.kind==='crate'&&!p.broken&&p.carrier===i);}
-function crateAble(g,i){const f=g.fighters[i];return g.arena==='warehouse'&&!g.over&&!f.ko&&f.down<=0&&!kneeling(f)&&!g.lock&&!g.grips.length&&!armMissing(f,'lh')&&!armMissing(f,'rh');}
-function crateNear(g,i){if(!crateAble(g,i)||crateHeld(g,i))return null;const f=g.fighters[i];return (g.props||[]).filter(p=>p.kind==='crate'&&!p.broken&&p.carrier==null&&!p.flight&&Math.hypot(p.x-f.x,p.z-f.z)<=1.2).sort((a,b)=>Math.hypot(a.x-f.x,a.z-f.z)-Math.hypot(b.x-f.x,b.z-f.z)||a.id-b.id)[0]||null;}
-function crateActions(g,i){if(g.arena!=='warehouse')return [];const p=crateHeld(g,i);if(p)return crateAble(g,i)?['throw','drop']:['drop'];return crateNear(g,i)?['pickup']:[];}
+function crateHeld(g,i){return (g.arena==='warehouse'?(g.props||[]):g.projectileCrates||[]).find(p=>p.kind==='crate'&&!p.broken&&p.carrier===i);}
+function crateAble(g,i){const f=g.fighters[i];return (g.arena==='warehouse'||g.projectileCrates?.length)&&!barHeld(g,i)&&!g.over&&!f.ko&&f.down<=0&&!kneeling(f)&&!g.lock&&!g.grips.length&&!armMissing(f,'lh')&&!armMissing(f,'rh');}
+function crateNear(g,i){if(!crateAble(g,i)||crateHeld(g,i))return null;const f=g.fighters[i];return crateObjects(g).filter(p=>p.kind==='crate'&&!p.broken&&p.carrier==null&&!p.flight&&Math.hypot(p.x-f.x,p.z-f.z)<=1.2).sort((a,b)=>Math.hypot(a.x-f.x,a.z-f.z)-Math.hypot(b.x-f.x,b.z-f.z)||a.id-b.id)[0]||null;}
+function crateActions(g,i){if(g.arena!=='warehouse'&&!g.projectileCrates?.length)return [];const p=crateHeld(g,i);if(p)return crateAble(g,i)?['throw','drop']:['drop'];return crateNear(g,i)?['pickup']:[];}
 function cratePlan(g,i,run){const held=crateHeld(g,i),action=run.o.env,ok=crateActions(g,i).includes(action);if(ok){run.envPart=run.o.envPart===0?0:1;run.o=defaultOrders();run.env=action;run.envId=(held||crateNear(g,i)).id;
  // Commit the throw target before either fighter starts moving; never track a dodge.
  if(action==='throw'){run.crateAim=g.fighters[1-i].p[run.envPart].slice();if(run.envPart===0)run.crateAim[1]+=.08;}
- run.aim={};run.done={};for(const k of ['dest','orbit','rush','special','ground','tech','counter','foot','taunt','tk'])delete run[k];if(action==='pickup'){const p=g.props.find(p=>p.id===run.envId),f=g.fighters[i],dx=p.x-f.x,dz=p.z-f.z,d=Math.hypot(dx,dz)||1,travel=Math.max(0,d-.58);run.dest=warehousePush(f.x+dx/d*travel,f.z+dz/d*travel,.26);}}
+ run.aim={};run.done={};for(const k of ['dest','orbit','rush','special','ground','tech','counter','foot','taunt','tk'])delete run[k];if(action==='pickup'){const p=crateObjects(g).find(p=>p.id===run.envId),f=g.fighters[i],dx=p.x-f.x,dz=p.z-f.z,d=Math.hypot(dx,dz)||1,travel=Math.max(0,d-.58);run.dest=projectilePush(g,f.x+dx/d*travel,f.z+dz/d*travel,.26);}}
  else if(held){for(const n of ['lh','rh']){run.o.limbs[n]={type:'guard'};run.done[n]=true;delete run.aim[n];}delete run.o.special;delete run.o.taunt;delete run.o.foot;for(const k of ['special','ground','tech','counter','foot','taunt','tk','rush','orbit'])delete run[k];}}
 function warehouseBreak(g,p,by=0){if(p.broken)return;p.broken=true;delete p.carrier;delete p.flight;p.vx=p.vz=p.spin=0;p.debrisAge=0;p.breakY=Math.max(0,p.y||0);g.events.push({victim:by,dmg:0,kind:'woodbreak',propId:p.id,at:[p.x,Math.max(.15,p.y||0),p.z],step:g.step});}
 // A held crate absorbs one torso strike, independently of the fighter's guard.
 function crateShield(g,i,key,turn=g.turn){const p=crateHeld(g,i);if(!p)return null;const f=g.fighters[i];p.x=(f.p[5][0]+f.p[8][0])/2;p.z=(f.p[5][2]+f.p[8][2])/2;p.y=Math.max(0,(f.p[5][1]+f.p[8][1])/2-p.h*.5);p.yaw=Math.atan2(f.fx,f.fz);const at=[p.x,p.y+p.h*.5,p.z];warehouseBreak(g,p,i);statContact(g,1-i,key,true,0,0,turn);const hit={victim:i,by:1-i,dmg:0,kind:'block',label:'CRATE BLOCK',crateShield:true,at,step:g.step};g.events.push(hit);return hit;}
-function crateDrop(g,p,f){delete p.carrier;p.y=0;const q=warehousePush(f.x+f.fx*.65,f.z+f.fz*.65,p.r);p.x=q[0];p.z=q[1];p.vx=f.slide[0]*.5;p.vz=f.slide[1]*.5;}
+function crateDrop(g,p,f){delete p.carrier;p.y=0;const q=projectilePush(g,f.x+f.fx*.65,f.z+f.fz*.65,p.r);p.x=q[0];p.z=q[1];p.vx=f.slide[0]*.5;p.vz=f.slide[1]*.5;}
 // Only actively blocking arms intercept a thrown crate. Ordinary arms are not projectile colliders.
 function crateArmBlocking(g,i,j){const f=g.fighters[i],n=j<=5?'lh':'rh';return f.down<=0&&!armMissing(f,n)&&['block','low'].includes(g.run[i].o.limbs[n].type);}
 function crateContact(g,p){const fl=p.flight,i=1-fl.by,opp=g.fighters[i],centre=[p.x,p.y+p.h*.5,p.z];let guard=-1,guardDist=Infinity,best=-1,bestDist=Infinity,aim=fl.part===0?0:1;for(let j=0;j<15;j++){if(jointMissing(opp,j))continue;const d=len(sub(centre,opp.p[j]));if(d>=(j>=3&&j<=8?.40:.30))continue;if(j>=3&&j<=8){if(crateArmBlocking(g,i,j)&&d<guardDist){guard=j;guardDist=d;}continue;}if(d<bestDist){best=j;bestDist=d;}}if(guard>=0)return guard;if(len(sub(centre,opp.p[aim]))<.30)return aim;return best;}
@@ -2729,17 +2765,17 @@ function crateImpact(g,p,i,joint){const v=1-i,opp=g.fighters[v],q=opp.p[joint],d
  for(let j=0;j<15;j++)if(!jointMissing(opp,j))opp.p[j]=add(opp.p[j],mul(pushDir,imp*DT*.12));
  react(g,v,joint,dir,impact,blocked);if(!blocked&&!unstoppable(g,v)){opp.bal-=impact*2*tkBalance(g,v);opp.daze=Math.max(opp.daze,.18);const push=1.2*knockImpact(g,v)*(opp.bigliam?.28:1)*tkForce(g,v);opp.slide=[opp.slide[0]+dir[0]*push,opp.slide[1]+dir[1]*push];if(opp.bal<=0)knockDown(g,v,1.2);}}warehouseBreak(g,p,i);}
 function warehouseStep(g){
- const props=g.props||(g.props=warehouseProps());
- for(let i=0;i<2;i++){const f=g.fighters[i];if(f.fell)continue;const q=warehousePush(f.x,f.z,.28);f.x=q[0];f.z=q[1];for(let j=0;j<15;j++){if(jointMissing(f,j))continue;const p=f.p[j],v=f.v[j],q=warehousePush(p[0],p[2],j===0?.14*headScale(f):j===1||j===2?.17:.09,p[1]),dx=q[0]-p[0],dz=q[1]-p[2],d=Math.hypot(dx,dz);if(d>1e-6){p[0]=q[0];p[2]=q[1];const inward=(v[0]*dx+v[2]*dz)/d;if(inward<0){v[0]-=inward*dx/d;v[2]-=inward*dz/d;}const inwardSlide=(f.slide[0]*dx+f.slide[1]*dz)/d;if(j<=2&&inwardSlide<0){f.slide[0]-=inwardSlide*dx/d;f.slide[1]-=inwardSlide*dz/d;}}}
-  const run=g.run[i],held=crateHeld(g,i);if(held){if(!crateAble(g,i)||g.events.some(e=>e.victim===i&&e.step===g.step&&(smashed(g)?(e.impactDamage??e.dmg):e.dmg)>=12))crateDrop(g,held,f);else{held.x=(f.p[5][0]+f.p[8][0])/2;held.z=(f.p[5][2]+f.p[8][2])/2;held.y=(f.p[5][1]+f.p[8][1])/2-held.h*.5;held.yaw=Math.atan2(f.fx,f.fz);if(!g.after&&run.env==='drop'&&!run.envDone){crateDrop(g,held,f);run.envDone=true;}else if(!g.after&&run.env==='throw'&&!run.envDone&&actionStep(g,i)>=Math.floor(TURN_STEPS*.35)){const opp=g.fighters[1-i],part=run.envPart===0?0:1,target=run.crateAim||opp.p[part],dx=target[0]-held.x,dz=target[2]-held.z,d=Math.hypot(dx,dz)||1,travel=Math.max(DT,Math.min(4,d)/8),vy=(target[1]-(held.y+held.h*.5))/travel+3*Math.max(0,travel-DT);delete held.carrier;held.flight={by:i,part,dx:dx/d,dz:dz/d,left:4,power:run.power??1,turn:g.turn,vy:clamp(vy,-8,8)};held.vx=held.flight.dx*8;held.vz=held.flight.dz*8;run.envDone=true;}}}
+ const props=crateObjects(g);
+ for(let i=0;i<2;i++){const f=g.fighters[i];if(f.fell)continue;if(g.arena==='warehouse'){const q=warehousePush(f.x,f.z,.28);f.x=q[0];f.z=q[1];for(let j=0;j<15;j++){if(jointMissing(f,j))continue;const p=f.p[j],v=f.v[j],q=warehousePush(p[0],p[2],j===0?.14*headScale(f):j===1||j===2?.17:.09,p[1]),dx=q[0]-p[0],dz=q[1]-p[2],d=Math.hypot(dx,dz);if(d>1e-6){p[0]=q[0];p[2]=q[1];const inward=(v[0]*dx+v[2]*dz)/d;if(inward<0){v[0]-=inward*dx/d;v[2]-=inward*dz/d;}const inwardSlide=(f.slide[0]*dx+f.slide[1]*dz)/d;if(j<=2&&inwardSlide<0){f.slide[0]-=inwardSlide*dx/d;f.slide[1]-=inwardSlide*dz/d;}}}}
+  const run=g.run[i],held=crateHeld(g,i);if(held){if(!crateAble(g,i)||g.events.some(e=>e.victim===i&&e.step===g.step&&(smashed(g)?(e.impactDamage??e.dmg):e.dmg)>=12))crateDrop(g,held,f);else{held.x=(f.p[5][0]+f.p[8][0])/2;held.z=(f.p[5][2]+f.p[8][2])/2;held.y=(f.p[5][1]+f.p[8][1])/2-held.h*.5;held.yaw=Math.atan2(f.fx,f.fz);if(!g.after&&run.env==='drop'&&!run.envDone){crateDrop(g,held,f);run.envDone=true;}else if(!g.after&&run.env==='throw'&&!run.envDone&&actionStep(g,i)>=Math.floor(TURN_STEPS*.35)){const opp=g.fighters[1-i],part=run.envPart===0?0:1,target=run.crateAim||opp.p[part],dx=target[0]-held.x,dz=target[2]-held.z,d=Math.hypot(dx,dz)||1,travel=Math.max(DT,Math.min(4,d)/8),vy=(target[1]-(held.y+held.h*.5))/travel+3*gravityRatio(g)*Math.max(0,travel-DT);delete held.carrier;held.flight={by:i,part,dx:dx/d,dz:dz/d,left:4,power:run.power??1,turn:g.turn,vy:clamp(vy,-8,8)};held.vx=held.flight.dx*8;held.vz=held.flight.dz*8;run.envDone=true;}}}
   else if(!g.after&&run.env==='pickup'&&!run.envDone&&actionStep(g,i)>=Math.floor(TURN_STEPS*.44)){const p=props.find(p=>p.id===run.envId);run.envDone=true;if(p&&!p.broken&&p.carrier==null&&!p.flight&&crateAble(g,i)&&Math.hypot(p.x-f.x,p.z-f.z)<1.05){p.carrier=i;p.vx=p.vz=p.spin=0;p.tilt=0;p.y=.8;g.events.push({victim:i,dmg:0,kind:'assist',label:'CRATE PICKED UP',at:f.p[1].slice(),step:g.step});}}
  }
- for(const p of props){if(p.broken){p.debrisAge=Math.min(1,(p.debrisAge||0)+DT);continue;}if(p.carrier!=null)continue;if(p.flight){const fl=p.flight,i=fl.by,opp=g.fighters[1-i];p.x+=p.vx*DT;p.z+=p.vz*DT;p.y=(p.y||0)+fl.vy*DT;fl.vy-=6*DT;fl.left-=8*DT;p.yaw+=DT*5;const q=warehousePush(p.x,p.z,p.r,p.y+.25);if(Math.hypot(q[0]-p.x,q[1]-p.z)>.001){warehouseBreak(g,p,i);continue;}const joint=crateContact(g,p);if(joint>=0&&!opp.ko&&!g.after){crateImpact(g,p,i,joint);continue;}
+ for(const p of props){if(p.broken){p.debrisAge=Math.min(1,(p.debrisAge||0)+DT);continue;}if(p.carrier!=null)continue;if(p.flight){const fl=p.flight,i=fl.by,opp=g.fighters[1-i];p.x+=p.vx*DT;p.z+=p.vz*DT;p.y=(p.y||0)+fl.vy*DT;fl.vy-=6*gravityRatio(g)*DT;fl.left-=8*DT;p.yaw+=DT*5;const q=projectilePush(g,p.x,p.z,p.r,p.y+.25);if(Math.hypot(q[0]-p.x,q[1]-p.z)>.001){warehouseBreak(g,p,i);continue;}const joint=crateContact(g,p);if(joint>=0&&!opp.ko&&!g.after){crateImpact(g,p,i,joint);continue;}
   for(const other of props){if(other===p||other.broken||other.flight||other.carrier!=null||p.y>other.h+.15)continue;if(Math.hypot(p.x-other.x,p.z-other.z)<p.r+other.r){if(other.kind==='crate'||other.kind==='pallet')warehouseBreak(g,other,i);else{other.vx+=fl.dx*4;other.vz+=fl.dz*4;other.tip=1;}warehouseBreak(g,p,i);break;}}
   if(p.flight&&(fl.left<=0||p.y<=0))warehouseBreak(g,p,i);continue;}
   if(p.kind==='crate'||p.kind==='pallet'){let force=Math.hypot(p.vx,p.vz);for(const f of g.fighters)for(const j of [0,1,2,9,12]){const q=f.p[j];if(q[1]>p.h+.25||Math.hypot(q[0]-p.x,q[2]-p.z)>p.r+.22)continue;force=Math.max(force,Math.hypot(f.v[j][0],f.v[j][2]),Math.hypot(...f.slide));}if(force>=3.2)warehouseBreak(g,p);}
  }
- const loose=props.filter(p=>!p.broken&&p.carrier==null&&!p.flight);g.props=loose;propStep(g,4.8,4.8);g.props=props;for(const p of loose){const q=warehousePush(p.x,p.z,p.r*(1+.25*p.tilt));if(Math.hypot(q[0]-p.x,q[1]-p.z)>.001){if((p.kind==='crate'||p.kind==='pallet')&&Math.hypot(p.vx,p.vz)>2.6)warehouseBreak(g,p);p.x=q[0];p.z=q[1];p.vx*=.25;p.vz*=.25;}if((p.kind==='crate'||p.kind==='pallet')&&Math.hypot(p.vx,p.vz)>3.2)warehouseBreak(g,p);}
+ const loose=props.filter(p=>!p.broken&&p.carrier==null&&!p.flight);const originalProps=g.props;g.props=loose;const [half,depth]=projectileBounds(g);propStep(g,half,depth);g.props=originalProps;for(const p of loose){const q=projectilePush(g,p.x,p.z,p.r*(1+.25*p.tilt));if(Math.hypot(q[0]-p.x,q[1]-p.z)>.001){if((p.kind==='crate'||p.kind==='pallet')&&Math.hypot(p.vx,p.vz)>2.6)warehouseBreak(g,p);p.x=q[0];p.z=q[1];p.vx*=.25;p.vz*=.25;}if((p.kind==='crate'||p.kind==='pallet')&&Math.hypot(p.vx,p.vz)>3.2)warehouseBreak(g,p);}
 }
 
 // Subway: square columns with rounded clearance for joints and stance targets.
@@ -3322,7 +3358,7 @@ function victoryPose(g,i,t){const f=g.fighters[i];if(f.ko||f.fell||f.down>0||kne
  const runs=g.fighters.map(()=>({o:defaultOrders(),done:{},aim:{}}));runs[i].taunt=cleanOutfit(f.outfit).taunt1;
  const view={...g,over:null,grips:[],lock:null,run:runs};return pose(view,i,t).T;
 }
-return {RUINS,ruinsTraps,ruinsPendulum,ruinsSpikeHeight,ruinsDanger,configureGolden,goldenSeat,KERSHAW,kershawIntent,kershawCooldown,techThrowEnabled,techThrowWait,techThrowReady,limitTechThrow,TECH_THROW_EVERY,maierBans,maierSpecialLimbs,maierViolations,FOUNDRY,foundryVent,foundryZone,showdownRadius,showdownInterval,SHOWDOWN_RADII,glassesCounterOrder,barActions,barHeld,barNear,barPush,crateActions,crateHeld,crateNear,warehousePush,TK_KICKS,tkWait,tkCooling,effectiveOrders,applyAssist,applyDraftItems,assistReady,newMatchStats,victoryPose,configureSpecial,configureBoss,pose3,pileKeys,pressKeys,finaleWorld,canTaunt,TECH,UN_EVERY,FINALE_FULL,unReady,unWait,finaleReady,canKickFree,FOOTWORK,FOOT_COST,BOX_STEP,canFoot,STYLES,PUNCHES,groinWait,HIGH_GUARD,ARENAS,clampSpot,CRIT_DMG,CRIT_EVERY,canCrit,dropNow,BLOCK_REGEN,TURN_REGEN,REST_REGEN,specials,onFloor,FLOOR_MOVES,GROUND_MOVES,COUNTERS,aftermath,kneeling,leaping,BREAK_AGE,J,STAND,LIMBS,TURN_STEPS,DT,RING,MAX_TURNS,newGame,defaultOrders,startTurn,tick,runTurn,gripsBy,gripOf,inReach,toLocal,toWorld,basis};
+return {arenaGravity,projectileBounds,projectilePush,spawnProjectiles,crateObjects,RUINS,ruinsTraps,ruinsPendulum,ruinsSpikeHeight,ruinsDanger,configureGolden,goldenSeat,KERSHAW,kershawIntent,kershawCooldown,techThrowEnabled,techThrowWait,techThrowReady,limitTechThrow,TECH_THROW_EVERY,maierBans,maierSpecialLimbs,maierViolations,FOUNDRY,foundryVent,foundryZone,showdownRadius,showdownInterval,SHOWDOWN_RADII,glassesCounterOrder,barActions,barHeld,barNear,barPush,crateActions,crateHeld,crateNear,warehousePush,TK_KICKS,tkWait,tkCooling,effectiveOrders,applyAssist,applyDraftItems,assistReady,newMatchStats,victoryPose,configureSpecial,configureBoss,pose3,pileKeys,pressKeys,finaleWorld,canTaunt,TECH,UN_EVERY,FINALE_FULL,unReady,unWait,finaleReady,canKickFree,FOOTWORK,FOOT_COST,BOX_STEP,canFoot,STYLES,PUNCHES,groinWait,HIGH_GUARD,ARENAS,clampSpot,CRIT_DMG,CRIT_EVERY,canCrit,dropNow,BLOCK_REGEN,TURN_REGEN,REST_REGEN,specials,onFloor,FLOOR_MOVES,GROUND_MOVES,COUNTERS,aftermath,kneeling,leaping,BREAK_AGE,J,STAND,LIMBS,TURN_STEPS,DT,RING,MAX_TURNS,newGame,defaultOrders,startTurn,tick,runTurn,gripsBy,gripOf,inReach,toLocal,toWorld,basis};
 })();
 if (typeof module!=='undefined') module.exports = Sim;
 
@@ -3604,7 +3640,7 @@ function* think(g,i,level,rand=Math.random){
    if(p&&a.includes('barThrow')&&(p.kind==='chair'||rand()<.45)&&d<4.6){const o=blank(g,i);o.env='barThrow';o.envPart=rand()<.35?0:1;return o;}
    if(!p&&a.length&&g.fighters[i].sta>=22&&rand()<.30){const o=blank(g,i);o.env=a[Math.floor(rand()*a.length)];return o;}
   }
-  if(g.arena==='warehouse'){const a=S.crateActions(g,i),held=S.crateHeld(g,i);if(held&&a.includes('throw')){const o=blank(g,i);o.env=gap(g)<=4.35?'throw':'drop';if(o.env==='throw')o.envPart=rand()<.35?0:1;return o;}if(a.includes('pickup')&&gap(g)>1.0&&gap(g)<4.2&&g.fighters[i].sta>=30&&rand()<.40){const o=blank(g,i);o.env='pickup';return o;}}
+  if(g.arena==='warehouse'||g.projectileCrates?.length){const a=S.crateActions(g,i),held=S.crateHeld(g,i);if(held&&a.includes('throw')){const o=blank(g,i);o.env=gap(g)<=4.35?'throw':'drop';if(o.env==='throw')o.envPart=rand()<.35?0:1;return o;}if(a.includes('pickup')&&gap(g)>1.0&&gap(g)<4.2&&g.fighters[i].sta>=30&&rand()<.40){const o=blank(g,i);o.env='pickup';return o;}}
   const thin=!!g.fighters[i].thinliam,enhanced=thin&&level==='expert';if(thin)level=thinLiamLevel(level);
   if(level==='expert') return availableOrder(g,i,yield* ponder(g,i,rand,enhanced));
   if(level==='hard') return availableOrder(g,i,yield* tactical(g,i,rand));
@@ -3677,11 +3713,11 @@ function draftPickGame(room,previous,seed){const config=room.config||{},styles=[
  const pool=id==='investment'?draftLowPool(d,i,styles,rules,true).filter(x=>!['choice','loan','investment','gamble','sabotage'].includes(x)):draftRegularPool(d,i,styles,rules);
  const count=id==='investment'?3:d.lastWinner===i?2:0;for(let j=0;j<count&&pool.length;j++){let p=Math.floor(rand()*pool.length);if(id==='gamble'){const a=pool.filter(x=>!ASSISTS[x].legendary&&!ASSISTS[x].active),b=pool.filter(x=>ASSISTS[x].active&&!ASSISTS[x].legendary),c=pool.filter(x=>ASSISTS[x].legendary),roll=rand(),choices=roll<.02&&c.length?c:roll<.30&&b.length?b:a.length?a:b.length?b:c;p=pool.indexOf(choices[Math.floor(rand()*choices.length)]);}const pick=pool[p];owned.push(pick);d.autoRewards[i].push(pick);if(id==='gamble')pool.splice(p,1);}
  }}d.lowDraft=[0,1].map(i=>{const repay=d.lastWinner===1-i&&d.loanDebt[i];if(repay&&!d.skipReward[i])d.loanDebt[i]=false;return d.lastWinner===i||repay;});d.stage='pick';d.offers=[0,1].map(i=>d.skipReward[i]?[]:draftOffers(d,i,styles,rules,rand));for(let i=0;i<2;i++)if(d.offers[i].includes('loan'))d.loanOffered[i]=true;d.arena=d.settings.rotate&&d.round>1?DRAFT_ARENAS.filter(x=>x!==d.lastArena)[Math.floor(rand()*(DRAFT_ARENAS.length-1))]:d.fixedArena;
- const g=Sim.newGame(d.arena,styles,rules);g.draft=d;return g;}
+ const g=Sim.newGame(d.arena,styles,rules,seed);g.draft=d;return g;}
 function validDraftPick(d,i,o){const offers=d.offers?.[i]||[];return !offers.length?!!d.loanBonus||!!d.skipReward?.[i]:!!o&&offers.includes(o.draftPick)&&(o.draftPick!=='choice'||d.settings.rotate&&DRAFT_ARENAS.includes(o.draftArena));}
 function draftFightGame(room,picks,seed=0){const g=normalizeGameSnapshot(room.match.snapshot),d=clone(g.draft);if(![0,1].every(i=>validDraftPick(d,i,picks[i])))return null;const styles=g.fighters.map(f=>f.style),borrow=[false,false];d.loanUsed=[0,1].map(i=>!!d.loanUsed?.[i]);d.loanDebt=[0,1].map(i=>!!d.loanDebt?.[i]);for(let i=0;i<2;i++){if(!d.offers[i]?.length)continue;const id=picks[i].draftPick;if(id==='choice')d.arena=picks[i].draftArena;else if(id==='loan'){if(d.loanUsed[i])return null;d.loanUsed[i]=true;d.loanOffered=[0,1].map(j=>!!d.loanOffered?.[j]||d.loanUsed[j]);d.loanDebt[i]=true;borrow[i]=true;}else d.loadouts[i].push(id);}
  if(borrow.some(Boolean)){const rand=draftRandom(seed);d.loanBonus=true;d.offers=[0,1].map(i=>borrow[i]?draftOffers(d,i,styles,g.rules,rand,true):[]);g.draft=d;return g;}
- d.stage='fight';d.lastArena=d.arena;d.loanBonus=false;delete d.offers;const game=Sim.newGame(d.arena,styles,g.rules);game.draft=d;game.draftRng=seed>>>0;game.draftInitialRng=seed>>>0;game.maierCoatSeed=seed>>>0;game.fighters.forEach((f,i)=>f.outfit=cleanOutfit(room.players[i].outfit));const effective=d.loadouts.map(a=>a.slice());for(let i=0;i<2;i++)if(effective[i].includes('sabotage')){const j=1-i,pool=[...new Set(effective[j].filter(id=>ASSISTS[id]||DRAFT_LOW[id]&&!['investment','gamble','sabotage','loan','choice'].includes(id)))];if(pool.length){const id=pool[Math.floor(draftRandom(seed^(i+1)*72391)()*pool.length)];d.sabotaged[j]=id;effective[j]=effective[j].filter(x=>x!==id);}}Sim.applyDraftItems(game,effective);return game;}
+ d.stage='fight';d.lastArena=d.arena;d.loanBonus=false;delete d.offers;const game=Sim.newGame(d.arena,styles,g.rules,seed);game.draft=d;game.draftRng=seed>>>0;game.draftInitialRng=seed>>>0;game.maierCoatSeed=seed>>>0;game.fighters.forEach((f,i)=>f.outfit=cleanOutfit(room.players[i].outfit));const effective=d.loadouts.map(a=>a.slice());for(let i=0;i<2;i++)if(effective[i].includes('sabotage')){const j=1-i,pool=[...new Set(effective[j].filter(id=>ASSISTS[id]||DRAFT_LOW[id]&&!['investment','gamble','sabotage','loan','choice'].includes(id)))];if(pool.length){const id=pool[Math.floor(draftRandom(seed^(i+1)*72391)()*pool.length)];d.sabotaged[j]=id;effective[j]=effective[j].filter(x=>x!==id);}}Sim.applyDraftItems(game,effective);return game;}
 function draftFinal(g){return !!g?.draft&&g.over?.winner>=0&&g.draft.score[g.over.winner]+1>=g.draft.settings.points;}
 function draftScoreText(d,over=null){return d.score.map((v,i)=>NAME[i]+' '+(v+(over?.winner===i?1:0))).join('  —  ')+'  ·  First to '+d.settings.points;}
 let draftPending=false,draftWriteKey='';
@@ -3722,7 +3758,7 @@ function normalizeGameSnapshot(snapshot){
  if(!Array.isArray(g.grips))g.grips=[];
  if(!Array.isArray(g.events))g.events=[];
  if(!Array.isArray(g.props))g.props=Sim.newGame(g.arena).props;
- if(!Array.isArray(g.hats))g.hats=[];if(!Array.isArray(g.medalDrops))g.medalDrops=[];
+ if(g.projectileCrates&&!Array.isArray(g.projectileCrates))g.projectileCrates=[];if(g.assistProps&&!Array.isArray(g.assistProps))g.assistProps=[];if(!Array.isArray(g.hats))g.hats=[];if(!Array.isArray(g.medalDrops))g.medalDrops=[];
  if(!Array.isArray(g.crit))g.crit=[null,null];
  if(!Array.isArray(g.fighters[0]?.p))g.fighters.forEach(f=>{if(f&&!Array.isArray(f.p))f.p=[]});
  if(!Array.isArray(g.matchStats)||g.matchStats.length!==2){g.matchStats=Sim.newMatchStats();g.statsIncomplete=g.turn>1||!!g.over;}
@@ -3902,7 +3938,7 @@ async function startOnlineMatch(rematch=false){
    if(rematch){if(room.status!=='playing'||room.match?.round!==round||!room.match?.finished||!room.rematchRequests?.[round])return;}
    else if(!['waiting','playing'].includes(room.status)||(room.status==='playing'&&room.match?.round!==round))return;
    const arena=validArena(room.config?.arena),styles=[0,1].map(i=>validStyle(room.players[i].style||room.config?.style));
-   const game=draftSettings(room.config?.draft).enabled?draftPickGame(room,null,seed):Sim.newGame(arena,styles,rematch?room.match.snapshot?.rules:room.config?.rules);game.fighters.forEach((f,i)=>f.outfit=cleanOutfit(room.players[i].outfit));
+   const game=draftSettings(room.config?.draft).enabled?draftPickGame(room,null,seed):Sim.newGame(arena,styles,rematch?room.match.snapshot?.rules:room.config?.rules,seed);game.fighters.forEach((f,i)=>f.outfit=cleanOutfit(room.players[i].outfit));
    const next=Math.max(room.roundCounter||0,room.match?.round||0,round||0)+1;
    room.roundCounter=next;room.status='playing';room.match={round:next,turn:0,profileMatchId:matchId,profileUids:{0:room.players[0].profileUid||'',1:room.players[1].profileUid||''},snapshot:game,history:[],finished:false};delete room.turns;delete room.rematchRequests;return room;
   },undefined,false);
@@ -4052,7 +4088,8 @@ function tourPreview(){tourCancelConfirm();if(!tournament)return;const t=tournam
 const tourPick=a=>a[Math.floor(Math.random()*a.length)];
 const TOUR_RULE_TIERS={turnLimit:[30,100],health:[75,150],damage:[.5,1.5],attackForce:[.5,1.5],knockbackForce:[.5,1.5]};
 const NEW_MUTATORS=[{fighterSize:'big'},{fighterSize:'tiny'},{wetFloor:true},{smashed:true}];
-const TOUR_MUTATORS=[{head:'big'},{head:'small'},{arms:'one'},{arms:'none'},{glass:true},...NEW_MUTATORS];
+const GRAVITY_PROJECTILE_MUTATORS=[{gravity:'low'},{gravity:'high'},{projectiles:'some'},{projectiles:'many'},{projectiles:'tons'}];
+const TOUR_MUTATORS=[{head:'big'},{head:'small'},{arms:'one'},{arms:'none'},{glass:true},...NEW_MUTATORS,...GRAVITY_PROJECTILE_MUTATORS];
 function tourRollRules(boss=false,arena){
  const r=cleanRules();if(boss)return r;
  // Independent rolls: at most one adjacent-tier rule and one mutator per regular fight.
@@ -4088,7 +4125,7 @@ function tourRuleSummary(o){
  const r=tourRules(o),changes=[],effectiveTime=bossTurnLimit(r,o?.bossId);if(o?.tourTier!=='testsubject')r.turnLimit=effectiveTime;
  const labels={turnLimit:'Turn limit',health:'Starting health',damage:'Damage',attackForce:'Attack force',knockbackForce:'Knockback force'};
  for(const k of Object.keys(labels))if(r[k]!==RULE_DEFAULTS[k])changes.push(labels[k]+': '+(k==='turnLimit'?effectiveTime:r[k])+(['damage','attackForce','knockbackForce'].includes(k)?'x':''));
- if(!r.fatalRingOuts)changes.push('Fatal Ring Outs: Off');const m=[];if(r.fighterSize!=='normal')m.push(r.fighterSize==='big'?'Big Fighters':'Tiny Fighters');if(r.wetFloor)m.push('Wet Floor');if(r.smashed)m.push('Smashed Bros');if(r.head!=='normal')m.push(r.head==='big'?'Big Head':'Small Head');if(r.arms!=='normal')m.push(r.arms==='one'?'One Arm':'No Arms');if(r.glass)m.push('Glass Bones');
+ if(!r.fatalRingOuts)changes.push('Fatal Ring Outs: Off');const m=[];if(r.fighterSize!=='normal')m.push(r.fighterSize==='big'?'Big Fighters':'Tiny Fighters');if(r.wetFloor)m.push('Wet Floor');if(r.smashed)m.push('Smashed Bros');if(r.head!=='normal')m.push(r.head==='big'?'Big Head':'Small Head');if(r.arms!=='normal')m.push(r.arms==='one'?'One Arm':'No Arms');if(r.glass)m.push('Glass Bones');if(r.gravity!=='normal')m.push(r.gravity==='low'?'Low Gravity':'High Gravity');if(r.projectiles!=='off')m.push('Projectiles: '+r.projectiles[0].toUpperCase()+r.projectiles.slice(1));
  return [changes.length?'Custom rule: '+changes.join(' · '):'',m.length?'Mutator: '+m.join(' · '):''].filter(Boolean).join(' | ')||'Standard rules';
 }
 const AO_OUTFIT=cleanOutfit({headColor:'#3875db',shirtColor:'#3875db',legsColor:'#264f95',accentColor:'#3875db'});
@@ -4244,7 +4281,7 @@ function dailyGenerate(date){
  else {const palette=pick([['#35465b','#a7b7c4','#d6aa55'],['#632e40','#302b39','#c59a79'],['#41634f','#263934','#b6c8a4'],['#b06933','#34343d','#e0c187'],['#534367','#292b3b','#ac9ccf']]);opponent={name:pick(date>='2026-12-08'?TOUR_NAMES:TOUR_BASE_NAMES),style:pick(dailyStyles),arena,level,outfit:cleanOutfit({skin:pick(['#f6dfcf','#e9bca1','#d6a078','#a76d49','#754734','#482c22']),head:pick(['bald','bandana','cap','backcap','top','beanie','headband','bucket','cowboy']),face:pick(['none','none','none','blindfold','eyepatch','glasses']),shirt:pick(['none','vest','tee','suit','long','hoodie','jersey']),legs:pick(['boxers','shorts','jeans','fancy','track','cargo','camo']),hands:pick(['none','wraps','gloves','fingerless']),headColor:palette[1],shirtColor:palette[0],legsColor:palette[1],handsColor:palette[2],accentColor:palette[2]})};}
  const nextMutators=date>='2026-12-09',dailyTiers={...DAILY_RULES,...(nextMutators&&fatalArena(opponent.arena)?{fatalRingOuts:[false]}:{})};const rules=cleanRules(),keys=Object.keys(dailyTiers),count=category==='Special'?1+Math.floor(rand()*3):1+Math.floor(rand()*2);
  for(let i=0;i<count;i++){const key=take(keys);rules[key]=pick(dailyTiers[key]);}
- if(category==='Special'||category==='Boss'&&rand()<.30){const pool=[{head:'big'},{head:'small'},{arms:'one'}];if(category!=='Boss'&&style!=='box'&&opponent.style!=='box'&&opponent.style!=='wres'&&style!=='wres'&&(!expanded||!['guzzler','greenglasses'].includes(opponent.special)))pool.push({arms:'none'});if(rules.fractures)pool.push({glass:true});if(nextMutators)pool.push(...NEW_MUTATORS.filter(m=>!m.smashed||!(category==='Boss'&&date>='2026-12-19')&&fatalEnabled(opponent.arena,rules)&&(!expanded||!['salmon','guzzler'].includes(opponent.special)&&!['thinliam','kershaw','goldenliam'].includes(opponent.bossId))));Object.assign(rules,pick(opponent.bossId==='goldenliam'?pool.filter(m=>m.glass||m.wetFloor):pool));}
+ if(category==='Special'||category==='Boss'&&rand()<.30){const pool=[{head:'big'},{head:'small'},{arms:'one'}];if(category!=='Boss'&&style!=='box'&&opponent.style!=='box'&&opponent.style!=='wres'&&style!=='wres'&&(!expanded||!['guzzler','greenglasses'].includes(opponent.special)))pool.push({arms:'none'});if(rules.fractures)pool.push({glass:true});if(date>='2026-12-22')pool.push(...GRAVITY_PROJECTILE_MUTATORS);if(nextMutators)pool.push(...NEW_MUTATORS.filter(m=>!m.smashed||!(category==='Boss'&&date>='2026-12-19')&&fatalEnabled(opponent.arena,rules)&&(!expanded||!['salmon','guzzler'].includes(opponent.special)&&!['thinliam','kershaw','goldenliam'].includes(opponent.bossId))));Object.assign(rules,pick(opponent.bossId==='goldenliam'?pool.filter(m=>m.glass||m.wetFloor):pool));}
  if(opponent.bossId==='goldenliam')rules.turnLimit=Math.max(50,rules.turnLimit);
  const items=[],pool=[...DAILY_ITEMS,...(date>=DAILY_NEW_ITEMS_FROM?DAILY_NEW_ITEMS:[])].filter(x=>(x!=='headgear'||rules.fractures)&&(opponent.bossId!=='goldenliam'||x!=='farewell'));if(category==='Boss'){if(date>='2026-12-12')items.push(...assistChoices(null,opponent,rules,rand,true,date<'2026-12-19'));else for(let i=0;i<3;i++)items.push(take(pool));}
  if(date>=DAILY_COSMETICS_FROM&&category!=='Boss'&&!opponent.special&&!opponent.bossId)opponent.outfit=dailyOpponentCosmetics(opponent.outfit,date);
@@ -4270,7 +4307,7 @@ function dailyResolveOpponent(d){return d.opponent.special==='mirror'?tourMirror
 function dailyApplyBoss(g,id){const f=g.fighters[1];Sim.configureBoss(f,id);f.hp=f.hpMax=rulesOf(g).health+(id==='bigliam'?35:0);}
 function dailyStart(){if(profile.busy||dailyBusy||!dailyPreview)return;const d=dailyPreview;if(d.date!==dailyDate()){dailyMenu();$('dailyStatus').textContent='A new daily fight is available.';return;}const style=d.category==='Boss'?$('dailyStyle').value:d.style;daily={challenge:d,owner:tourOwner(),style,assist:d.category==='Boss'&&assistAllowed(dailyChoice,style,d.opponent,d.rules)?dailyChoice:null,result:null};tournament=null;$('foe').value='cpu';$('style').value='both';$('fs0').value=style;$('fs1').value=d.opponent.style;$('lv1').value=d.opponent.level;$('arena').value=d.opponent.arena;NAME[0]=profile.username||'AKA';NAME[1]=d.opponent.name;newFight();show(null);}
 function dailyRetry(){if(!daily)return;daily.result=null;newFight();show(null);}
-function dailyRuleLabels(r){return ruleFields.filter(([k])=>r[k]!==RULE_DEFAULTS[k]).map(([k,label])=>k==='fighterSize'?(r[k]==='big'?'Big Fighters':'Tiny Fighters'):label+': '+({true:'On',false:'Off',big:'Big',tiny:'Tiny',small:'Small',one:'One arm',none:'No arms'}[String(r[k])]||r[k])+(['damage','attackForce','knockbackForce'].includes(k)?'×':''));}
+function dailyRuleLabels(r){return ruleFields.filter(([k])=>r[k]!==RULE_DEFAULTS[k]).map(([k,label])=>k==='fighterSize'?(r[k]==='big'?'Big Fighters':'Tiny Fighters'):k==='gravity'?(r[k]==='low'?'Low Gravity':'High Gravity'):k==='projectiles'?'Projectiles: '+r[k][0].toUpperCase()+r[k].slice(1):label+': '+({true:'On',false:'Off',big:'Big',tiny:'Tiny',small:'Small',one:'One arm',none:'No arms'}[String(r[k])]||r[k])+(['damage','attackForce','knockbackForce'].includes(k)?'×':''));}
 function dailyMenu(fromResults=false){
  const date=fromResults&&daily?daily.challenge.date:dailyDate(),d=dailyGenerate(date);d.opponent=fromResults&&daily?.challenge.date===date?daily.challenge.opponent:dailyResolveOpponent(d);dailyPreview=d;dailyChoice=daily?.challenge.date===date&&daily.assist?daily.assist:d.items[0]||null;
  $('dailyDate').textContent=date+' · Resets 00:00 UTC';$('dailyCategory').textContent=d.category.toUpperCase();$('dailyOpponent').textContent=d.opponent.name;$('dailyInfo').textContent=TOUR_ARENA[d.opponent.arena]+' · '+(d.opponent.bossId==='goldenliam'?'???':TOUR_STYLE[d.opponent.style]+' opponent · '+(d.opponent.bossId==='thinliam'?thinLiamLevelLabel(d.opponent.level)+' (boosted)':TOUR_LEVEL_LABEL[d.opponent.level]));$('dailyAbility').textContent=[d.opponent.dialogue?'“'+d.opponent.dialogue+'”':'',d.opponent.ability||''].filter(Boolean).join(' · ');$('daily').dataset.fightLevel=d.opponent.level;$('dailyRules').replaceChildren(...dailyRuleLabels({...d.rules,turnLimit:bossTurnLimit(d.rules,d.opponent.bossId)}).map(x=>d.opponent.bossId==='goldenliam'&&x.startsWith('Starting health:')?x.replace('Starting health:','Your starting health:'):x).map(x=>{const el=document.createElement('span');el.textContent=x;return el;}));$('dailyAssigned').textContent='Your style: '+(d.category==='Boss'?'Choose below':TOUR_STYLE[d.style]);$('dailyBoss').hidden=d.category!=='Boss';$('dailyStyle').value=daily?.challenge.date===date?daily.style:d.style;
@@ -4321,7 +4358,7 @@ function beginPlanning(p){
  document.documentElement.style.setProperty('--me',p?'var(--ao)':'var(--aka)');
  refresh();
 }
-function newFight(){profileOfflineMatch=!daily&&!tournament&&profile.uid&&$('foe').value==='cpu'?{uid:profile.uid,key:'offline_'+profileRandomId()}:null;gen++;thinking=null;wait=0;held=false;settle=false;live=null;drag=null;for(const el of document.querySelectorAll('.pop'))el.remove();cam.touched=false;cam.pitch=.2;resetFx();clearBlood();clearWounds();G=Sim.newGame($('arena').value,styles(),daily?daily.challenge.rules:tournament?tourRules(tournament.roster[tournament.index]):['cpu','human'].includes($('foe').value)?offlineRules:undefined);G.fighters[0].outfit=resolveWardMedal(tournament?tournament.outfit:outfit);if(tournament){const o=tournament.roster[tournament.index];G.fighters[1].outfit=o.special==='mirror'?cleanOutfit(G.fighters[0].outfit):tourOutfit(o);Sim.configureSpecial(G,o.special);if(o.bossId){Sim.configureBoss(G.fighters[1],o.bossId);G.fighters[1].hp=G.fighters[1].hpMax||G.fighters[1].hp;}tourApplyHealth(G,tournament.difficulty,o);if(o.bossId==='maier')G.maierSeed=(Math.random()*0x100000000)>>>0;if(o.bossId==='kershaw')G.kershawSeed=(Math.random()*0x100000000)>>>0;if(o.bossId==='goldenliam'){if(tournament.difficulty==='testsubject')G.tourTestSubject=true;Sim.configureGolden(G,goldenPlan(G),o.outfit);}if(tournament.fightAssist)Sim.applyAssist(G,tournament.fightAssist);}if(daily){dailyConfigureEncounter(G,daily.challenge,NAME[0]);if(daily.assist)Sim.applyAssist(G,daily.assist);}if($('foe').value==='human'){try{const slot=wardP2;if(['0','1','2','3'].includes(slot))G.fighters[1].outfit=resolveWardMedal(slots[+slot]);}catch(e){}}if(practice())G.practice={freeStamina:endless};history=[];orders=[null,null];message='';live=null;limb='rh';tool='strike';cam.yaw=0;beginPlanning(0)}
+function newFight(){profileOfflineMatch=!daily&&!tournament&&profile.uid&&$('foe').value==='cpu'?{uid:profile.uid,key:'offline_'+profileRandomId()}:null;gen++;thinking=null;wait=0;held=false;settle=false;live=null;drag=null;for(const el of document.querySelectorAll('.pop'))el.remove();cam.touched=false;cam.pitch=.2;resetFx();clearBlood();clearWounds();G=Sim.newGame($('arena').value,styles(),daily?daily.challenge.rules:tournament?tourRules(tournament.roster[tournament.index]):['cpu','human'].includes($('foe').value)?offlineRules:undefined,daily?dailyBossSeed(daily.challenge.date,'projectiles'):(Math.random()*4294967296)>>>0);G.fighters[0].outfit=resolveWardMedal(tournament?tournament.outfit:outfit);if(tournament){const o=tournament.roster[tournament.index];G.fighters[1].outfit=o.special==='mirror'?cleanOutfit(G.fighters[0].outfit):tourOutfit(o);Sim.configureSpecial(G,o.special);if(o.bossId){Sim.configureBoss(G.fighters[1],o.bossId);G.fighters[1].hp=G.fighters[1].hpMax||G.fighters[1].hp;}tourApplyHealth(G,tournament.difficulty,o);if(o.bossId==='maier')G.maierSeed=(Math.random()*0x100000000)>>>0;if(o.bossId==='kershaw')G.kershawSeed=(Math.random()*0x100000000)>>>0;if(o.bossId==='goldenliam'){if(tournament.difficulty==='testsubject')G.tourTestSubject=true;Sim.configureGolden(G,goldenPlan(G),o.outfit);}if(tournament.fightAssist)Sim.applyAssist(G,tournament.fightAssist);}if(daily){dailyConfigureEncounter(G,daily.challenge,NAME[0]);if(daily.assist)Sim.applyAssist(G,daily.assist);}if($('foe').value==='human'){try{const slot=wardP2;if(['0','1','2','3'].includes(slot))G.fighters[1].outfit=resolveWardMedal(slots[+slot]);}catch(e){}}if(practice())G.practice={freeStamina:endless};history=[];orders=[null,null];message='';live=null;limb='rh';tool='strike';cam.yaw=0;beginPlanning(0)}
 
 // ---- practice ----
 let endless=false;
@@ -4497,7 +4534,7 @@ function replayRestoreVisual(v){
  restoreBlood(blood);drops=clone(v.drops);splats=clone(v.splats);restoreWounds(v.wounds);
 }
 function replayInitial(original){
- const g=Sim.newGame(original.arena,original.fighters.map((f,i)=>i===1&&original.golden?'kick':f.style),original.rules);
+ const g=Sim.newGame(original.arena,original.fighters.map((f,i)=>i===1&&original.golden?'kick':f.style),original.rules,original.projectileSeed||0);
  g.fighters.forEach((f,i)=>{f.outfit=cleanOutfit(original.fighters[i]?.outfit);});if(!original.golden)Sim.configureSpecial(g,original.tourSpecial);
  if(original.fighters[1].bossId){if(original.dailyVersion)dailyApplyBoss(g,original.fighters[1].bossId);else{const f=g.fighters[1];Sim.configureBoss(f,original.fighters[1].bossId);f.hp=f.hpMax||100;}}if(original.dailyVersion)g.dailyVersion=original.dailyVersion;if(original.maierSeed!==undefined)g.maierSeed=original.maierSeed;if(original.kershawSeed!==undefined)g.kershawSeed=original.kershawSeed;
  // Restore tournament health before applying the item, including Energy Bar's extra HP.
@@ -4682,11 +4719,12 @@ function specialRows(){
  if(planning&&o.special==='swing'){$('drow').hidden=false;$('trow').hidden=true;$('arow').hidden=true;buttons($('dirs'),DIRS.map(([d,l])=>[d,l,same(d,o.dir||[0,1]),false]),setThrow)}
 }
 const BAR_LABELS={barChair:'Pick up chair · 10 STA',barBottleL:'Bottle · Left hand · 5 STA',barBottleR:'Bottle · Right hand · 5 STA',barOverhead:'Overhead strike · 24 STA',barThrow:'Throw',barDrop:'Drop · Free'};
-function barEnvironmentPlanning(){
- const a=phase==='plan'?Sim.barActions(G,planner):[],p=Sim.barHeld(G,planner),o=phase==='plan'?mine():{},selected=a.includes(o.env);$('envrow').hidden=!a.length;
+function barEnvironmentPlanning(cratePickup=false){
+ const a=phase==='plan'?[...Sim.barActions(G,planner),...(cratePickup?['pickup']:[])]:[],p=Sim.barHeld(G,planner),o=phase==='plan'?mine():{},selected=a.includes(o.env);$('envrow').hidden=!a.length;
  if(!a.length)return;
- buttons($('envActions'),a.map(v=>[v,v==='barThrow'?(p.kind==='chair'?'Throw chair · 20 STA':'Throw bottle · 10 STA'):BAR_LABELS[v],o.env===v,false]),v=>{
+ buttons($('envActions'),a.map(v=>[v,v==='pickup'?'Pick up crate · 10 STA':v==='barThrow'?(p.kind==='chair'?'Throw chair · 20 STA':'Throw bottle · 10 STA'):BAR_LABELS[v],o.env===v,false]),v=>{
   if(o.env===v){delete o.env;delete o.envPart;refresh();return;}
+  if(v==='pickup'){orders[planner]=blank(planner);mine().env='pickup';refresh();return;}
   const chair=p?.kind==='chair'||v==='barChair';if(chair)orders[planner]=blank(planner);
   else{delete o.special;delete o.taunt;delete o.assist;}
   mine().env=v;mine().envPart=1;
@@ -4694,7 +4732,7 @@ function barEnvironmentPlanning(){
   refresh();
  });
  const chair=p?.kind==='chair'||o.env==='barChair',committed=chair&&selected;
- $('envNote').textContent=selected?(committed?'Selected · uses this turn':'Selected · other hand and movement remain available'):p?p.kind==='chair'?'Both hands occupied · move, kick, strike overhead or throw':'Bottle in '+(p.hand==='lh'?'left':'right')+' hand · normal strikes and movement available':'Pick up a nearby chair or bottle';
+ $('envNote').textContent=selected?(committed?'Selected · uses this turn':'Selected · other hand and movement remain available'):p?p.kind==='chair'?'Both hands occupied · move, kick, strike overhead or throw':'Bottle in '+(p.hand==='lh'?'left':'right')+' hand · normal strikes and movement available':'Pick up a nearby weapon';
  if(chair||selected){for(const id of ['crow','frow','krow','assistrow'])$(id).hidden=true;}
  if(committed){for(const id of ['wrow','arow','drow','trow'])$(id).hidden=true;$('limbs').hidden=true;$('sel').hidden=true;for(const b of $('moves').children)b.disabled=true;}
  else if(chair&&Sim.LIMBS[limb].arm){$('arow').hidden=true;$('trow').hidden=true;$('drow').hidden=true;}
@@ -4705,7 +4743,7 @@ function barEnvironmentPlanning(){
  }
 }
 
-function environmentPlanning(){if(G.arena==='bar'||Sim.barActions(G,planner).length)return barEnvironmentPlanning();const planning=phase==='plan',a=planning?Sim.crateActions(G,planner):[],carrying=planning&&Sim.crateHeld(G,planner),o=planning?mine():{};$('envrow').hidden=!a.length;if(!a.length)return;const labels={pickup:'Pick up crate · 10 STA',throw:'Throw crate · 20 STA',drop:'Drop crate · Free'};buttons($('envActions'),a.map(v=>[v,labels[v],o.env===v,false]),v=>{const was=mine().env;orders[planner]=blank(planner);if(was!==v){mine().env=v;if(v==='throw')mine().envPart=1;}refresh()});$('envNote').textContent=o.env?'Selected · uses this turn':carrying?'Both hands occupied · kick, move, throw or drop':'Intact crate nearby';if(o.env){for(const id of ['crow','frow','krow','wrow','arow','drow','trow','assistrow'])$(id).hidden=true;$('limbs').hidden=true;$('sel').hidden=true;for(const b of $('moves').children)b.disabled=true;if(o.env==='throw'){$('trow').hidden=false;buttons($('targets'),[[0,'Head'],[1,'Body']].map(([v,l])=>[v,l,(o.envPart===0?0:1)===v,false]),v=>{mine().envPart=v;refresh()});}}else if(carrying){for(const id of ['crow','frow','krow','wrow','assistrow'])$(id).hidden=true;if(Sim.LIMBS[limb].arm){$('arow').hidden=true;$('trow').hidden=true;$('drow').hidden=true;}}}
+function environmentPlanning(){const selectedCrate=['pickup','throw','drop'].includes(mine()?.env),crate=Sim.crateActions(G,planner);if(!selectedCrate&&!Sim.crateHeld(G,planner)&&Sim.barActions(G,planner).length)return barEnvironmentPlanning(crate.includes('pickup'));const planning=phase==='plan',a=planning?Sim.crateActions(G,planner):[],carrying=planning&&Sim.crateHeld(G,planner),o=planning?mine():{};$('envrow').hidden=!a.length;if(!a.length)return;const labels={pickup:'Pick up crate · 10 STA',throw:'Throw crate · 20 STA',drop:'Drop crate · Free'};buttons($('envActions'),a.map(v=>[v,labels[v],o.env===v,false]),v=>{const was=mine().env;orders[planner]=blank(planner);if(was!==v){mine().env=v;if(v==='throw')mine().envPart=1;}refresh()});$('envNote').textContent=o.env?'Selected · uses this turn':carrying?'Both hands occupied · kick, move, throw or drop':'Intact crate nearby';if(o.env){for(const id of ['crow','frow','krow','wrow','arow','drow','trow','assistrow'])$(id).hidden=true;$('limbs').hidden=true;$('sel').hidden=true;for(const b of $('moves').children)b.disabled=true;if(o.env==='throw'){$('trow').hidden=false;buttons($('targets'),[[0,'Head'],[1,'Body']].map(([v,l])=>[v,l,(o.envPart===0?0:1)===v,false]),v=>{mine().envPart=v;refresh()});}}else if(carrying){for(const id of ['crow','frow','krow','wrow','assistrow'])$(id).hidden=true;if(Sim.LIMBS[limb].arm){$('arow').hidden=true;$('trow').hidden=true;$('drow').hidden=true;}}}
 function assistPlanning(){const planning=phase==='plan',root=$('assistrow'),items=planning?itemList(G,planner).filter(a=>ASSISTS[a.id]?.active):[];root.hidden=!items.length||Sim.specials(G,planner).floor.includes('pushup');if(root.hidden)return;const o=mine(),a=items.find(a=>a.id===o.assist),selected=!!a&&Sim.assistReady(G,planner,a.id);buttons($('assistActions'),items.map(a=>{const wait=Math.max(0,a.next-G.turn);return [a.id,(a.id==='chair'?'Tech Throw':ASSISTS[a.id].name)+(a.used?' · Spent':wait?' · '+wait+' turns':''),o.assist===a.id,!Sim.assistReady(G,planner,a.id)];}),id=>{const chosen=items.find(a=>a.id===id),was=o.assist===id;if(id==='stopwatch'){if(was)delete mine().assist;else{if(o.assist)orders[planner]=blank(planner);mine().assist=id;}refresh();return;}orders[planner]=blank(planner);if(!was){mine().assist=id;mine().assistPart=1;if(id==='chair'){const hand=['lh','rh'].includes(limb)&&Sim.techThrowReady(G,planner,limb,true)?limb:['rh','lh'].find(n=>Sim.techThrowReady(G,planner,n,true));mine().assistDir=[0,1];if(hand)pickLimb(hand);}}else if(id==='chair'){tool='strike';punch=undefined;}refresh();});$('assistFightNote').textContent=selected?(a.id==='chair'?'Tech Throw · 12 STA · choose hand, target and direction':a.id==='stopwatch'?'Selected · enemy actions at half speed':a.id==='defibrillator'?'Selected · recover and immediately choose another action':a.id==='kershawgun'?'Aim at a body part or tap a fixed point in the arena · 20 damage':'Selected · replaces all other actions'):items.length===1?ASSISTS[items[0].id].desc:'Choose one active item for this action.';
  if(selected&&a.id!=='stopwatch'){
   for(const id of ['crow','frow','krow','wrow'])$(id).hidden=true;for(const b of $('moves').children)b.disabled=true;
@@ -5196,7 +5234,7 @@ function popups(){
   if(['foundryHeat','foundryBlast','foundryBurn'].includes(e.kind)){const amount=smashed(G)?(e.smashAdded?' +'+Math.round(e.smashAdded)+'%':' · NO DAMAGE'):e.dmg?' −'+e.dmg+' HP':' · PROTECTED';foundryCallout(e,({foundryHeat:'HOT VENT',foundryBlast:'ERUPTION',foundryBurn:'BURNING'}[e.kind])+amount);(fx.foundryHits??=[]).push({at:e.at.slice(),t:0,kind:e.kind});if(e.kind==='foundryBlast'){dust(e.at,16);thud(14,false);}else if(e.dmg||e.smashAdded){if(audio)noise(audio.currentTime,.15,1200,.24,.14,3200);}hud();continue;}
   if(e.kind==='showdownShrink'){showdownAnimate(G);callout(e,'RING LOWERING!');bell(440);continue;}
   if(e.crateShield){callout(e,'CRATE BLOCK!');hud();continue;}
-  if(['woodbreak','glassbreak'].includes(e.kind)&&e.propId!=null){const prop=[...(G.props||[]),...(G.assistProps||[])].find(p=>p.id===e.propId&&p.broken);if(prop&&!warehouseDebrisClock.has(prop))warehouseDebrisClock.set(prop,0);}
+  if(['woodbreak','glassbreak'].includes(e.kind)&&e.propId!=null){const prop=[...(G.props||[]),...(G.assistProps||[]),...(G.projectileCrates||[])].find(p=>p.id===e.propId&&p.broken);if(prop&&!warehouseDebrisClock.has(prop))warehouseDebrisClock.set(prop,0);}
   if(e.kind==='glassbreak'){burst(e.at,[0,1,0],5,true);if(audio)noise(audio.currentTime,.18,5200,.5,.12,2300);continue;}
   if(e.kind==='woodbreak'){dust(e.at,18);thud(10,false);if(audio)noise(audio.currentTime,.22,1250,.6,.25,300);continue;}
   if(e.kind==='kershawFire'){boom();if(preferences.shake&&!calm)fx.shake=Math.max(fx.shake,.12);if(e.miss)callout(e,'MISSED!');continue;}
@@ -5971,7 +6009,7 @@ function warehousePropBlood(p){if(preferences.blood==='off')return;const cy=Math
 // Once seen, fragments follow the same frame clock as blood, never turn ticks.
 const warehouseDebrisClock=new WeakMap();
 function warehouseDebrisAge(p){return Math.min(1,warehouseDebrisClock.get(p)??p.debrisAge??1);}
-function debrisProps(g){return [...(['warehouse','bar'].includes(g?.arena)?g.props||[]:[]),...(g?.assistProps||[])];}
+function debrisProps(g){return [...(['warehouse','bar'].includes(g?.arena)?g.props||[]:[]),...(g?.assistProps||[]),...(g?.projectileCrates||[])];}
 function stepWarehouseDebris(g,dt){
  for(const p of debrisProps(g))if(p.broken){
   const a=warehouseDebrisAge(p);warehouseDebrisClock.set(p,Math.min(1,a+Math.max(0,dt)));
@@ -5991,7 +6029,7 @@ function drawWarehouseDebris(p){
   for(const part of parts)for(let i=0;i<3;i++){const extent=part.axes.reduce((sum,axis)=>sum+Math.abs(axis[i])*.5,0);lo[i]=Math.min(lo[i],part.offset[i]-extent);hi[i]=Math.max(hi[i],part.offset[i]+extent);}
   // Reflect at the inner walls so fragments don't all pile up on a clamped edge.
   const bounce=(n,min,max)=>{const span=max-min,t=((n-min)%(2*span)+2*span)%(2*span);return min+(t<=span?t:2*span-t);};
-  const x=bounce(p.x+Math.cos(angle)*r,-4.79-lo[0],4.79-hi[0]),z=bounce(p.z+Math.sin(angle)*r,-4.79-lo[2],4.79-hi[2]);
+  const [hx,hz]=Sim.projectileBounds(G),x=bounce(p.x+Math.cos(angle)*r,-hx+.01-lo[0],hx-.01-hi[0]),z=bounce(p.z+Math.sin(angle)*r,-hz+.01-lo[2],hz-.01-hi[2]);
   // Warehouse tiles are at y=.003; a .001 clearance avoids z-fighting.
   const centre=[x,.004-lo[1]+lift+Math.sin(Math.PI*a)*(.18+(k%3)*.13),z];
   for(const part of parts)draw(BOX,...part.axes,add(centre,part.offset),part.col);
@@ -6075,6 +6113,7 @@ const warehouseArt=(()=>{
  });
  return {floor,walls,solids,steel};
 })();
+function drawSpawnedCrate(p){if(p.broken){drawWarehouseDebris(p);return;}if(p.kind==='crate'){const y=p.y||0,cy=Math.cos(p.yaw),sy=Math.sin(p.yaw),at=(x,dy,z)=>[p.x+x*cy+z*sy,y+dy,p.z-x*sy+z*cy],b=(x,dy,z,w,h,d,col)=>draw(BOX,[w*cy,0,-w*sy],[0,h,0],[d*sy,0,d*cy],at(x,dy,z),col);b(0,.275,0,.55,.55,.55,[.48,.32,.18]);for(const side of [-1,1]){for(let k=0;k<4;k++)b(-.20+k*.135,.275,side*.283,.012,.51,.014,[.30,.21,.13]);for(const dy of [.06,.49])b(0,dy,side*.29,.59,.085,.04,[.70,.49,.27]);for(const x of [-.245,.245])b(x,.275,side*.29,.065,.52,.04,[.65,.43,.23]);capsule(at(-.23,.07,side*.31),at(.23,.49,side*.31),.035,[.68,.45,.23],1,false);}}}
 function warehouseScene(){
  const targets=G.fighters.filter(f=>!f.fell).flatMap(f=>f.p);if(view.target)targets.push(view.target);const vis=(c,w,y,d)=>!subwayOccludes(c,[w,y,d],targets);
  const paint=parts=>parts.forEach(({m,col})=>solid(m,col));const steel=warehouseArt.steel;paint(warehouseArt.floor);
@@ -7303,6 +7342,7 @@ function render(){
  });
  G.fighters.forEach((f,i)=>{if(!f.fell&&!f.kellyExploded&&!f.kellyHatVanished&&!((i===1&&G.tourSpecial==='specter'&&specterHidden()||invisibleEnemy(i))))drawWrestlerAura(fx.scene?scenePose(i):shown(i),i);});
  for(const p of G.assistProps||[])if(p.carrier==null||!invisibleEnemy(p.carrier))barProp(p);
+ for(const p of G.projectileCrates||[])if(p.carrier==null||!invisibleEnemy(p.carrier))drawSpawnedCrate(p);
  for(let i=0;i<2;i++){const a=G.run?.[i]?.gun||(phase==='plan'&&planner===i&&mine()?.assist==='kershawgun'?{from:G.fighters[i].p[8],to:mine().assistAim||G.fighters[1-i].p[mine().assistPart??1]}:null);if(a&&!a.cancelled&&(!a.done||a.fired!=null&&G.step-a.fired<6)){const flash=a.fired!=null,dir=norm(sub(a.to,a.from));capsule(a.from,add(a.from,mul(dir,.24)),.045,[.13,.15,.18],1,false);capsule(a.from,add(a.from,[0,-.11,0]),.038,[.22,.16,.10],1,false);gl.disable(gl.DEPTH_TEST);capsule(a.from,flash?a.hit:a.to,flash?.027:.012,flash?[1,.85,.35]:[1,.12,.08],1,false);if(flash)ball(add(a.from,mul(dir,.25)),.13,[1,.72,.20],1,1);gl.enable(gl.DEPTH_TEST);}}
  drawKershawAttack();if(fx.hatLaser){const v=fx.hatLaser,f=G.fighters[v.by??0],side=[f.fz*.055,0,-f.fx*.055];for(const k of [-1,1]){const a=add(v.from,add(mul(side,k),[f.fx*.12,.025,f.fz*.12]));capsule(a,v.to,.035,[1,.05,.03]);capsule(a,v.to,.012,[1,.85,.65]);}}
  if(G.arena==='ring')ringFront();
@@ -7582,7 +7622,7 @@ function tourSceneRender(dt){
  const sceneKey=isDaily?'daily:'+dailyPreview.date+':'+o.name+':'+arena+':'+style+':'+JSON.stringify(rules)+(o.special==='mirror'?':'+JSON.stringify(o.outfit):''):preview?tournament.id+':'+tournament.index+':'+o.name+':'+arena+':'+style+':'+JSON.stringify(rules):results?'result:'+tournament.id:'setup';
  const poseKey=sceneKey+':'+style;
  if(!hub.tourScene||hub.tourScene.poseKey!==poseKey){
-  const game=Sim.newGame(arena,[style,style],rules),f=game.fighters[slot];game.fighters[1-slot].fell=true;f.x=arena==='foundry'?1.65:0;f.z=0;
+  const game=Sim.newGame(arena,[style,style],{...rules,projectiles:'off'}),f=game.fighters[slot];game.fighters[1-slot].fell=true;f.x=arena==='foundry'?1.65:0;f.z=0;
   // Face the camera with a slight three-quarter angle, using the selected style's true stance.
   const yaw=arena==='carpark'?Math.PI-.10:arena==='subway'?1.32:.18;f.fx=Math.sin(yaw);f.fz=Math.cos(yaw);f.outfit=o?tourOutfit(o):resolveWardMedal(results?tournament.outfit:outfit);f.p=Sim.STYLES[style].stand.map(l=>Sim.toWorld(f,l));if(o?.special)Sim.configureSpecial(game,o.special);if(o?.bossId){if(isDaily)dailyApplyBoss(game,o.bossId);else Sim.configureBoss(f,o.bossId);}
   // Keep the render-only opponent consistent with the actual match mutators.
@@ -7954,8 +7994,8 @@ $('copyRoomCode').onclick=()=>{
 $('startOnline').onclick=()=>startOnlineMatch();
 $('leaveOnline').onclick=toTitle;
 let offlineRules=cleanRules();
-const ruleFields=[['turnLimit','Turn limit',[30,50,100]],['health','Starting health',[50,75,100,150,200]],['stamina','Stamina',[true,false]],['fractures','Fractures',[true,false]],['fatalRingOuts','Fatal Ring Outs',[true,false]],['techThrows','Tech Throws',[false,true]],['damage','Damage',[.5,1,1.5,2]],['attackForce','Attack force',[.5,1,1.5,2]],['knockbackForce','Knockback force',[.5,1,1.5,2]],['head','Head size',['normal','big','small']],['arms','Arms',['normal','one','none']],['glass','Glass bones',[false,true]],['fighterSize','Fighter size',['normal','big','tiny']],['wetFloor','Wet Floor',[false,true]],['smashed','Smashed Bros',[false,true]]];
-function renderRuleFields(mode,value,disabled=false){const root=$(mode+'RuleFields'),r=cleanRules(value);if(!root.children.length){for(const [k,label,vals] of ruleFields){if(k==='turnLimit'||k==='head'){const h=document.createElement('h3');h.textContent=k==='head'?'Mutators':'Custom rules';root.append(h);}const l=document.createElement('label'),name=document.createElement('span'),el=document.createElement('select');name.textContent=label;el.dataset.rule=k;el.setAttribute('aria-label',label);for(const v of vals){const opt=document.createElement('option');opt.value=String(v);opt.textContent=(k==='fighterSize'?{normal:'Normal',big:'Big Fighters (135%)',tiny:'Tiny Fighters (50%)'}[v]:null)||({normal:'Normal',big:'Big Head',small:'Small Head',one:'One Arm',none:'No Arms',true:'On',false:'Off'})[v]||String(v)+(['damage','attackForce','knockbackForce'].includes(k)?'x':'');el.append(opt);}l.append(name,el);root.append(l);el.onchange=()=>{const next=cleanRules(mode==='offline'?offlineRules:net.room?.config?.rules);next[k]=vals.find(v=>String(v)===el.value);if(mode==='offline'){offlineRules=cleanRules(next);renderRuleFields(mode,offlineRules);}else if(net.active&&net.slot===0&&net.room?.status==='waiting'){net.ref.child('config/rules').set(cleanRules(next)).catch(netError);}};}const note=document.createElement('p');note.dataset.ruleNote='';root.append(note);const reset=document.createElement('button');reset.textContent='Restore default rules';reset.type='button';reset.onclick=()=>{if(mode==='offline'){offlineRules=cleanRules();renderRuleFields(mode,offlineRules);}else if(net.active&&net.slot===0&&net.room?.status==='waiting')net.ref.child('config/rules').set(cleanRules()).catch(netError);};root.append(reset);}const arena=mode==='offline'?$('arena').value:(net.room?.config?.arena||$('onlineArena').value);for(const el of root.querySelectorAll('select')){el.value=String(r[el.dataset.rule]);el.disabled=disabled||(el.dataset.rule==='glass'&&!r.fractures)||(el.dataset.rule==='fatalRingOuts'&&!fatalArena(arena));}const warning=smashedWarning(arena,r);root.querySelector('button').disabled=disabled;root.querySelector('[data-rule-note]').textContent=(mode==='offline'&&$('foe').value==='human'?'Local multiplayer: no profile statistics are recorded.':mutated(r)?'Mutators active: no wins/losses saved. KOs still count.':'Wins, losses and KOs count normally.')+(!r.fractures&&r.glass?' Glass Bones has no effect with fractures off.':'')+(r.smashed?' Smashed Bros: damage fills a vulnerability meter from 0–100%; impact and knockback rise from 2× to 3×.':'')+(r.techThrows?' Tech Throws enabled: immediate grab-and-throw, 8-turn cooldown.':' Tech Throws off: grab first, throw on a later turn.')+(warning?' '+warning:'');}
+const ruleFields=[['turnLimit','Turn limit',[30,50,100]],['health','Starting health',[50,75,100,150,200]],['stamina','Stamina',[true,false]],['fractures','Fractures',[true,false]],['fatalRingOuts','Fatal Ring Outs',[true,false]],['techThrows','Tech Throws',[false,true]],['damage','Damage',[.5,1,1.5,2]],['attackForce','Attack force',[.5,1,1.5,2]],['knockbackForce','Knockback force',[.5,1,1.5,2]],['head','Head size',['normal','big','small']],['arms','Arms',['normal','one','none']],['glass','Glass bones',[false,true]],['fighterSize','Fighter size',['normal','big','tiny']],['wetFloor','Wet Floor',[false,true]],['smashed','Smashed Bros',[false,true]],['gravity','Gravity',['normal','low','high']],['projectiles','Projectiles',['off','some','many','tons']]];
+function renderRuleFields(mode,value,disabled=false){const root=$(mode+'RuleFields'),r=cleanRules(value);if(!root.children.length){for(const [k,label,vals] of ruleFields){if(k==='turnLimit'||k==='head'){const h=document.createElement('h3');h.textContent=k==='head'?'Mutators':'Custom rules';root.append(h);}const l=document.createElement('label'),name=document.createElement('span'),el=document.createElement('select');name.textContent=label;el.dataset.rule=k;el.setAttribute('aria-label',label);for(const v of vals){const opt=document.createElement('option');opt.value=String(v);opt.textContent=(k==='gravity'?{normal:'Normal',low:'Low Gravity',high:'High Gravity'}[v]:k==='projectiles'?{off:'Off',some:'Some',many:'Many',tons:'Tons'}[v]:null)||(k==='fighterSize'?{normal:'Normal',big:'Big Fighters (135%)',tiny:'Tiny Fighters (50%)'}[v]:null)||({normal:'Normal',big:'Big Head',small:'Small Head',one:'One Arm',none:'No Arms',true:'On',false:'Off'})[v]||String(v)+(['damage','attackForce','knockbackForce'].includes(k)?'x':'');el.append(opt);}l.append(name,el);root.append(l);el.onchange=()=>{const next=cleanRules(mode==='offline'?offlineRules:net.room?.config?.rules);next[k]=vals.find(v=>String(v)===el.value);if(mode==='offline'){offlineRules=cleanRules(next);renderRuleFields(mode,offlineRules);}else if(net.active&&net.slot===0&&net.room?.status==='waiting'){net.ref.child('config/rules').set(cleanRules(next)).catch(netError);}};}const note=document.createElement('p');note.dataset.ruleNote='';root.append(note);const reset=document.createElement('button');reset.textContent='Restore default rules';reset.type='button';reset.onclick=()=>{if(mode==='offline'){offlineRules=cleanRules();renderRuleFields(mode,offlineRules);}else if(net.active&&net.slot===0&&net.room?.status==='waiting')net.ref.child('config/rules').set(cleanRules()).catch(netError);};root.append(reset);}const arena=mode==='offline'?$('arena').value:(net.room?.config?.arena||$('onlineArena').value);for(const el of root.querySelectorAll('select')){el.value=String(r[el.dataset.rule]);el.disabled=disabled||(el.dataset.rule==='glass'&&!r.fractures)||(el.dataset.rule==='fatalRingOuts'&&!fatalArena(arena));}const warning=smashedWarning(arena,r);root.querySelector('button').disabled=disabled;root.querySelector('[data-rule-note]').textContent=(mode==='offline'&&$('foe').value==='human'?'Local multiplayer: no profile statistics are recorded.':mutated(r)?'Mutators active: no wins/losses saved. KOs still count.':'Wins, losses and KOs count normally.')+(!r.fractures&&r.glass?' Glass Bones has no effect with fractures off.':'')+(r.smashed?' Smashed Bros: damage fills a vulnerability meter from 0–100%; impact and knockback rise from 2× to 3×.':'')+(r.techThrows?' Tech Throws enabled: immediate grab-and-throw, 8-turn cooldown.':' Tech Throws off: grab first, throw on a later turn.')+(r.gravity!=='normal'||arena==='moon'?' Effective gravity: '+Math.round(Sim.arenaGravity({arena,rules:r})/9.8*100)+'% of standard.':'')+(r.projectiles!=='off'?' Extra usable weapons spawn at the start of each round.':'')+(warning?' '+warning:'');}
 renderRuleFields('offline',offlineRules);
 for(const id of ['onlineDraftMode','onlineDraftPoints','onlineDraftArenas','onlineDraftLegendary'])$(id).onchange=draftSettingsChanged;$('draftLeave').onclick=toTitle;
 $('onlineArena').onchange=()=>{if(net.active&&net.slot===0&&net.room?.status==='waiting')net.ref.child('config/arena').set(validArena($('onlineArena').value)).catch(netError)};
