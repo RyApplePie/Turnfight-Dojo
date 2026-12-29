@@ -10,6 +10,12 @@
 #online .room-code-wrap button{min-height:34px}
 #online .online-settings{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}
 #online .online-settings label{display:grid;gap:5px;font-weight:700}
+#onlineForgeRoster,#onlineForgeFields{display:grid;gap:8px}
+#onlineForgeRoster[hidden],#onlineForgeFields[hidden],#onlineForgeLevelLabel[hidden],#lobbyStyleLabel[hidden]{display:none!important}
+#onlineForgeRoster{padding:10px;border:1px solid #a58045;background:#101824e8}
+#onlineForgeRoster button{width:100%}#onlineForgeRoster small{color:var(--mute);line-height:1.4;overflow-wrap:anywhere}
+#onlineForgePlayers{display:grid;gap:6px}#onlineForgePlayers>div{display:grid;gap:3px;padding:7px;background:#242d3b}
+#onlineForgePlayers strong{font-size:12px}.forgeReady{color:#91daa5}.forgeNotReady{color:#edb970}
 #online .online-note{font-size:12px}
 #online button{min-height:48px}
 @media(max-width:420px){#online .online-settings{grid-template-columns:1fr}}
@@ -110,13 +116,111 @@ body.busLobby #online>div{max-width:330px;overflow-y:auto;max-height:95vh}
 #tournament .tourMiniSteps.longMini{gap:2px}
 #tournament .tourChoice[data-difficulty=championsroad] .tourMedalArt{filter:drop-shadow(0 0 5px #c4406155)}
 .tourMedalArt[data-tier="championsroad"] .medalGlint{animation-duration:2.2s}
-#forge{justify-content:flex-start;align-items:flex-start;padding:14px;box-sizing:border-box;background:linear-gradient(90deg,#0c111bce,transparent 75%);overflow:hidden}
-.forgePanel{display:flex;flex-direction:column;width:min(420px,43vw);max-height:100%;min-height:0;background:#111a27ed;border:1px solid #46576d;border-left:3px solid #d9ac59;padding:14px;box-sizing:border-box;box-shadow:0 10px 40px #0006}
-.forgePanel header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0}.forgePanel h1{font-size:clamp(24px,3.5vw,43px);margin:0;line-height:1}.forgePanel h2{font-size:21px;margin:12px 0 3px;color:#d9ac59}.forgeScroll{display:grid;gap:8px;overflow:auto;min-height:0;overscroll-behavior:contain;scrollbar-color:#93784a #172330;padding:8px 3px 2px}.forgeScroll>label,.forgeField{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:7px;align-items:center;font-size:13px}.forgeScroll select,.forgeScroll input:not([type=checkbox]):not([type=range]){min-width:0;width:100%;box-sizing:border-box;padding:6px;border:1px solid #496076;background:#1d2b3c;color:#f4e9d6}.forgeRow{display:flex;gap:6px}.forgeRow button{flex:1;min-width:0;font-size:12px;padding:7px 4px}.forgeCheck{display:flex!important;gap:7px!important;align-items:center}.forgeCheck input{width:auto}.forgeScroll details{border:1px solid #42546b;background:#1b293b;padding:7px;margin-bottom:5px}.forgeScroll summary{color:#f2d38e;cursor:pointer;font-weight:700;padding:3px}.forgeField{margin:7px 0;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 41px}.forgeField input[type=range]{width:100%;min-width:0;accent-color:#d9ac59}.forgeField[hidden]{display:none!important}.forgeField output{text-align:right;color:#dcc08a;font-size:12px;font-variant-numeric:tabular-nums}.forgeScroll p{margin:0;font-size:12px;color:#d6c49a}.forgeScroll button.arc{width:100%}
-@media(max-width:700px){#forge{align-items:flex-end;padding:7px;background:linear-gradient(0deg,#090f19c9,transparent 80%)}.forgePanel{width:100%;max-height:53%;padding:9px}.forgePanel h1{font-size:24px}.forgeScroll{gap:5px}.forgeScroll h2{font-size:18px}.forgeField{margin:4px 0}}
 
 
 #forgeTraitFields,#forgeNegativeTraitFields{display:grid;gap:5px}.forgeTrait.negative strong{color:#f39b8b}.forgeTrait.negative.chosen{background:#573c3e;border-color:#ed9288}.forgeTrait.negative.chosen strong{color:#ffc2b9}.forgeTrait{display:grid;grid-template-columns:minmax(0,1fr) auto;text-align:left;gap:4px 10px;padding:9px 10px;border:1px solid #405169;background:#1c2939;color:#eee5d6;border-radius:5px;font-size:13px}.forgeTrait span{font-weight:700}.forgeTrait strong{color:#d9ac59;font-size:12px}.forgeTrait small{grid-column:1/-1;color:#bac8d6;font-size:11px;line-height:1.35;font-weight:400}.forgeTrait.chosen{background:#304f41;border-color:#8ed3a0}.forgeTrait.chosen strong{color:#a6e0b3}.forgeTrait:disabled{opacity:.48;cursor:default}
+/* Fighter Forge: dossier + focused creation studio. */
+body:has(#forge:not([hidden])) #stage{position:fixed;inset:0;width:100%;height:100%;min-height:0}
+#forge[hidden],#forge [hidden]{display:none!important}
+#forge{color-scheme:dark;align-items:stretch;justify-content:flex-start;overflow:hidden;padding:clamp(8px,1.5vw,24px);background:linear-gradient(180deg,#0c121bea 0%,#0c121b45 20%,#0c121b20 76%,#0c121be0 100%);color:#eee8dc}
+#forge .forgeStudio{height:100%;min-height:0;display:flex;flex-direction:column;gap:12px;width:100%;max-width:1700px;margin:auto}
+#forge .forgeTop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 17px;background:#111b29f5;border:1px solid #47576b;border-left:4px solid #d9ac59;flex-shrink:0;box-shadow:0 5px 20px #0005}
+#forge h1{font:italic 900 clamp(24px,3.1vw,42px)/1 var(--head);text-transform:uppercase;letter-spacing:.02em}
+#forge h2{font:italic 900 23px/1.1 var(--head);color:#f3e7d0}#forge h3{font:700 13px var(--body);color:#c8d4e4;margin:0}
+#forgePageLabel{display:block;font-size:11px;color:#aab8c8;margin-top:4px}
+#forge .forgeTopActions{display:flex;gap:12px;align-items:center}#forgeStatus{font-size:11px;color:#a3bd9c;text-align:right}
+#forge .forgeWorkspace{min-height:0;flex:1;display:grid;grid-template-columns:minmax(144px,.7fr) minmax(175px,1.25fr) minmax(365px,1.75fr);gap:12px}
+#forge .forgeRosterPanel,#forge .forgeWorkPanel{border:1px solid #425268;background:linear-gradient(150deg,#1a2535fa,#101a27fa);box-shadow:0 12px 32px #0005;min-width:0;min-height:0;display:flex;flex-direction:column;gap:10px;padding:14px}
+#forge .forgeRosterHeading{display:flex;justify-content:space-between;align-items:center;gap:5px}#forge .forgeRosterHeading h2{font-size:19px}#forgeRosterCount{font-size:11px;color:#9fadc0;white-space:nowrap}
+#forgeRosterList{display:flex;flex-direction:column;gap:6px;overflow:auto;min-height:0;flex:1;scrollbar-width:thin}
+#forge .forgeRosterCard{text-align:left;min-height:58px;display:grid;grid-template-columns:4px minmax(0,1fr);align-content:center;gap:3px 9px;background:#1e2c3e;border:1px solid #3a4c62;padding:8px;flex-shrink:0}
+#forge .forgeRosterCard::before{content:"";background:#61758c;grid-row:1/3}
+#forge .forgeRosterCard[aria-pressed=true]{background:#3b3529;border-color:#d9ac59;color:#ffe0a3}#forge .forgeRosterCard[aria-pressed=true]::before{background:#d9ac59}
+#forge .forgeRosterCard strong{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#forge .forgeRosterCard small{font-size:10px;color:#acbdd0}
+#forge .forgeMobileSlot{display:none}#forge .forgeNew{background:#d9ac59;color:#142030}#forge .forgeDanger{color:#f0a095;border-color:#6c484c}
+#forge .forgeShowcase{display:flex;flex-direction:column;position:relative;min-height:0;min-width:0;gap:8px}
+#forge .forgePreviewHeading{text-align:center;text-shadow:0 2px 8px #000;background:linear-gradient(#0f1725d9,#0f172500);padding:10px 3px 18px;flex-shrink:0}
+#forgePreviewName{font:italic 900 clamp(22px,3vw,40px)/1 var(--head);overflow-wrap:anywhere;max-height:2.2em;overflow:hidden;color:#fff0d0}
+#forgePreviewStyle{font:700 12px var(--body);color:#e3c686;display:block;margin-top:4px}
+#forgePreviewArea{flex:1;min-height:0;border:1px solid #b9c9df33;border-radius:3px;cursor:grab;touch-action:none;background:linear-gradient(90deg,#10172416,transparent 15%,transparent 85%,#10172416)}
+#forgePreviewArea:active{cursor:grabbing}
+#forge .forgeViewControls{display:flex;gap:4px;justify-content:center;flex-shrink:0;background:#101a29ef;padding:6px;border:1px solid #425268}
+#forge .forgeViewControls button{padding:5px 8px;flex:1;font-size:12px;min-width:0}
+#forge button:not(.arc){font-size:12px;min-height:33px;border:1px solid #455972;background:#26364a;color:#e7edf4;padding:7px 10px;border-radius:3px}
+#forge button:not(.arc)[aria-pressed=true]{background:#d9ac59;color:#17202e;border-color:#edca80}
+#forge button.forgeRosterCard{background:#1e2c3e;min-height:58px;padding:8px}
+#forge button.forgeRosterCard[aria-pressed=true]{background:#3b3529;color:#ffe0a3;border-color:#d9ac59}
+#forge button.forgeNew{background:#d9ac59;color:#142030;border-color:#e1b76d}
+#forge button.forgeDanger{color:#f0a095;border-color:#6c484c;background:transparent}
+#forge button:focus-visible,#forge input:focus-visible,#forge select:focus-visible{outline:2px solid #e8c57a;outline-offset:-2px}
+#forge .forgeEditorNav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;flex-shrink:0;padding-bottom:8px;border-bottom:1px solid #38485a}
+#forge .forgeEditorNav button{padding:6px 4px;min-width:0;white-space:nowrap}
+#forge .forgePage{display:flex;flex:1;min-height:0;overflow:auto;flex-direction:column;gap:12px;scrollbar-width:thin;scrollbar-color:#816e48 #1a2637}
+#forge .forgePageTitle{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0}
+#forge .forgePageTitle button{min-height:28px;padding:4px 9px}
+#forge .forgePage>label,#forge .forgeAppearance>label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:10px;font-size:13px}
+#forge select,#forge input:not([type=checkbox]):not([type=range]):not([type=color]){min-width:0;width:100%;border:1px solid #4b5d75;background:#101c2c;color:#f1e5d1;font:600 13px var(--body);padding:8px;border-radius:3px}
+#forge .forgeDossierMeta{display:grid;grid-template-columns:1fr 1fr;gap:8px}#forge .forgeDossierMeta>div{padding:9px 11px;border:1px solid #3c4e64;background:#213044;display:grid;gap:3px}
+#forge .forgeDossierMeta small,.forgeQuiet{font-size:11px;color:#a9b9cc}#forge .forgeDossierMeta strong{font-size:15px;color:#efce88}
+#forgeDossierStats{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px}#forge .forgeDossierStat{min-width:0;display:grid;grid-template-columns:1fr auto;gap:4px;font-size:11px;color:#b6c4d6;align-items:center}
+#forge .forgeDossierStat strong{color:#f5e3bf;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#forge .forgeStatTrack{height:5px;background:#344255;grid-column:1/-1;overflow:hidden}#forge .forgeStatTrack i{display:block;height:100%;background:#d9ac59}
+#forge .forgeStatTrack i.down{background:#d27c77}#forge .forgeStatTrack i.up{background:#83c99c}
+#forge .forgeDossierActions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto}
+#forge .forgeChips{display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start;max-height:100px;overflow:auto;scrollbar-width:thin}
+#forge .forgeChip{font:700 11px var(--body);padding:5px 7px;color:#9ee0b0;background:#204035;border:1px solid #4d856b;border-radius:3px;white-space:normal;text-align:left;overflow-wrap:anywhere}
+#forge .forgeChip.negative{background:#452f35;color:#ffb3a8;border-color:#85505a}
+#forge button.forgeChip{min-height:25px}#forge .forgeChip:disabled{opacity:.6}
+#forge .forgeFooter{margin-top:auto;display:flex;gap:8px;align-items:center;flex-shrink:0;border-top:1px solid #3a4b60;padding-top:10px}
+#forge .forgeFooter .arc{flex:1;min-height:42px;font-size:20px}
+#forge .forgeSubtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex-shrink:0}
+#forge .forgeCheck{display:flex!important;align-items:center;font-size:11px;gap:5px;white-space:nowrap;font-weight:600}
+#forgeBodyFields details{border:0;padding:0;margin:0;background:none}#forgeBodyFields summary{display:none}#forgeBodyFields .forgeField{padding:7px 3px;margin:0;border-bottom:1px solid #344457;font-size:12px;grid-template-columns:minmax(0,1fr) minmax(65px,1fr) 35px}
+#forge .forgeStyleSummary{padding:13px;border:1px solid #42546a;background:#1c2b3c;color:#c1cddd;font-size:13px;line-height:1.5}
+#forge .forgeAppearance{display:grid;gap:9px}
+#forge .forgeColourControls{display:flex;align-items:center;gap:6px}
+#forge .forgeColourControls input[type=color]{height:31px;min-width:30px;flex:1;background:#26364b;border:1px solid #4b5d75;padding:2px}
+#forge .forgeColourControls button{min-width:55px}
+#forgeStatFields{display:grid;grid-template-columns:1fr;gap:0}#forge .forgeStatRow{padding:6px 4px;grid-template-columns:minmax(0,1fr) 31px 68px 31px}#forge .forgeStatRow button{font-size:17px;min-height:29px;padding:2px 0}#forge .forgeRow{flex-shrink:0}
+#forge .forgeTraitPage{gap:8px;overflow:auto}
+#forge .forgeTraitTools{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:5px;flex-shrink:0}
+#forge .forgeTraitTools select,#forge .forgeTraitTools input{font-size:11px;padding:6px 4px}
+#forge .forgeTraitColumns{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-height:100px;flex:1}
+#forge .forgeTraitColumns>div{min-width:0;min-height:0;display:flex;flex-direction:column;border:1px solid #405167;background:#142030;padding:6px;gap:5px}
+#forge .forgeTraitColumns h3{font-weight:800;color:#9bdaa9;display:flex;justify-content:space-between;align-items:center}#forge .forgeTraitColumns>div:nth-child(2) h3{color:#f3a093}
+#forge .forgeTraitColumns h3 small{font-size:10px;color:#aab9cb}
+#forge .forgeTraitList{display:flex;flex-direction:column;gap:4px;overflow:auto;min-height:0;flex:1;scrollbar-width:thin}
+#forge button.forgeTrait{min-height:31px;padding:5px 6px;border:1px solid #3c4f65;background:#223247;color:#e6edf5;gap:3px;display:grid;grid-template-columns:minmax(0,1fr) auto;flex-shrink:0;align-items:center;text-align:left;font-size:11px}
+#forge button.forgeTrait strong{color:#9bdaa9;white-space:nowrap;font-size:10px}
+#forge button.forgeTrait.negative strong{color:#f3a093}
+#forge button.forgeTrait small{display:none}
+#forge button.forgeTrait.chosen{background:#2c513e;border-color:#84ce9a;color:#d5f7dd}
+#forge button.forgeTrait.negative.chosen{background:#52353a;border-color:#cf877e;color:#ffe1da}
+#forge button.forgeTrait:disabled{opacity:.5}
+#forge button.forgeTrait[data-inspected=true]{box-shadow:inset 2px 0 #e5bf72}
+#forge button.forgeTrait span{overflow-wrap:anywhere}
+#forge .forgeTraitDetail{padding:8px 10px;background:#263447;border:1px solid #465a72;border-left:3px solid #d9ac59;flex:0 0 auto;min-height:68px;max-height:124px;overflow:auto}
+#forge .forgeTraitDetail strong{font-size:12px;color:#f1d195}#forge .forgeTraitDetail p{font-size:11px;line-height:1.35;color:#e0e8f0;margin:3px 0}#forge .forgeTraitDetail small{display:block;color:#efb0a4;font-size:10px}
+#forge .forgeEquipped{flex-shrink:0}#forge .forgeEquipped .forgeChips{max-height:60px;margin-top:5px}#forge .forgeEquipped h3{font-size:12px}
+#forge .forgeTraitPage .forgeQuiet{margin:0}
+#forge #forgeStart{margin-top:auto;min-height:48px}
+@media(min-width:1250px){#forge .forgeEditorNav{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:950px){#forge .forgeWorkspace{grid-template-columns:minmax(122px,.65fr) minmax(145px,1fr) minmax(320px,1.6fr);gap:8px}#forge .forgeRosterPanel,#forge .forgeWorkPanel{padding:9px}#forge .forgeStudio{gap:8px}#forge .forgeRosterHeading h2{font-size:15px}#forge .forgeRosterCount{display:none}}
+@media(max-width:740px),(max-height:480px){#forge{padding:6px}#forge .forgeStudio{gap:5px}#forge .forgeTop{padding:6px 8px}#forge h1{font-size:23px}#forgePageLabel,#forgeStatus{display:none}#forge .forgeTopActions{gap:5px}#forge .forgeTopActions button{font-size:11px;padding:6px}
+#forge .forgeWorkspace{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(98px,28vh) minmax(0,1fr);gap:5px}#forge .forgeRosterPanel{flex-direction:row;padding:5px;align-items:center;gap:5px}#forge .forgeRosterHeading,#forgeRosterList{display:none}#forge .forgeMobileSlot{display:flex;align-items:center;gap:4px;min-width:0;flex:1;font-size:0}#forge .forgeMobileSlot select{font-size:12px;padding:6px}#forge .forgeRosterPanel button{font-size:10px;white-space:nowrap;padding:5px}
+#forge .forgeShowcase{gap:2px}#forge .forgePreviewHeading{position:absolute;left:4px;top:3px;text-align:left;z-index:1;max-width:40%;padding:3px;background:none}#forgePreviewName{font-size:20px}#forgePreviewStyle{font-size:10px}
+#forge .forgeViewControls{position:absolute;right:3px;bottom:3px;width:auto;padding:2px;z-index:1}#forge .forgeViewControls button{font-size:10px;padding:3px 5px;min-height:26px}
+#forge .forgeWorkPanel{padding:7px;gap:5px}#forge .forgeEditorNav{grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding-bottom:4px}#forge .forgeEditorNav button{font-size:10px;min-height:28px;padding:3px 1px}#forge .forgePage{gap:7px}#forge h2{font-size:19px}
+#forge .forgeFooter{padding-top:5px}#forge .forgeFooter .arc{min-height:34px;font-size:17px}#forge .forgeTraitPage{gap:5px}#forge .forgeTraitColumns{min-height:110px}#forge .forgeTraitDetail{min-height:54px;max-height:100px;padding:5px 7px}#forge .forgeEquipped .forgeChips{max-height:42px}
+#forge .forgeDossierMeta>div{padding:5px 7px}#forge .forgeDossierActions button{min-height:29px}#forge .forgePageTitle button{min-height:26px}
+}
+@media(max-height:480px) and (min-width:741px){#forge .forgeWorkspace{grid-template-columns:minmax(130px,.65fr) minmax(0,1fr) minmax(320px,1.7fr);grid-template-rows:minmax(0,1fr)}#forge .forgeRosterPanel{flex-direction:column;align-items:stretch}#forge .forgeMobileSlot{flex:0}#forge .forgeShowcase .forgePreviewHeading{max-width:100%;position:relative;text-align:center}#forge .forgeViewControls{position:static}#forge .forgeEditorNav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#forge .forgeTraitEntry{display:flex;gap:3px;flex-shrink:0;min-width:0;align-items:stretch}
+#forge .forgeTraitEntry .forgeTrait{flex:1;min-width:0}
+#forge button.forgeTraitInfo{padding:2px;min-height:27px;min-width:24px;flex-shrink:0;color:#c2d2e5;font-weight:800;font-size:12px;background:#1b283a;border-color:#3c4f65}
+#forge button.forgeTraitInfo:hover{border-color:#d9ac59;color:#f4d38c}
+@media(max-width:390px){#forge .forgeEditorNav{grid-template-columns:repeat(3,minmax(0,1fr))}#forge .forgeTraitTools{grid-template-columns:1fr 1fr}#forgeTraitSearch{grid-column:1/-1}}
+
 </style></head><body>
 <title>Turnfight Dojo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -567,35 +671,74 @@ h1,h2,h3{margin:0}
  </nav>
 </section>
 <section class="screen" id="forge" hidden aria-label="Fighter Forge">
- <div class="forgePanel">
-  <header><h1>Fighter <span class="gold">Forge</span></h1><button id="forgeBack" type="button">Back</button></header>
-  <div class="forgeScroll">
-   <label>Saved fighter <select id="forgeSlot"></select></label>
-   <div class="forgeRow"><button id="forgeNew" type="button">New fighter</button><button id="forgeDelete" type="button">Delete</button></div>
-   <label>Name <input id="forgeName" maxlength="24" autocomplete="off"></label>
-   <label>Fighting style <select id="forgeStyle"><option value="kick">Kickboxing</option><option value="box">Boxing</option><option value="wres">Wrestling</option><option value="tkd">Taekwondo</option><option value="brawl">Brawler</option></select></label>
-   <div class="forgeRow"><button id="forgeOutfit" type="button">Use current outfit</button><button id="forgeRotate" type="button">Rotate preview</button></div>
-   <div class="forgeRow"><button id="forgeZoomOut" type="button" aria-label="Zoom preview out">Zoom −</button><button id="forgeFit" type="button">Fit preview</button><button id="forgeZoomIn" type="button" aria-label="Zoom preview in">Zoom +</button></div>
-   <h2>Body</h2>
-   <label class="forgeCheck"><input id="forgeMirror" type="checkbox" checked> Mirror left and right limbs</label>
-   <div id="forgeBodyFields"></div>
-   <div class="forgeRow"><button id="forgeReset" type="button">Reset body</button><button id="forgeRandom" type="button">Randomise body</button></div>
-   <h2>Stats <span id="forgePoints" class="forgePoints" aria-live="polite">5 points left</span></h2>
-   <div class="forgeStatHelp">Start with 5 points. Each increase costs 1 point; decreasing below base refunds a point.</div>
-   <div id="forgeStatFields"></div>
-   <div class="forgeRow"><button id="forgeStatsReset" type="button">Reset stats</button><button id="forgeStatsRandom" type="button">Randomise stats</button></div>
-   <h2>Positive traits <span id="forgeTraitPoints" class="forgePoints" aria-live="polite">5 points left</span></h2>
-   <div class="forgeStatHelp">Start with 5 points. Negative traits refund points. Opposite traits are mutually exclusive.</div>
-   <div id="forgeTraitFields"></div>
-   <h2>Negative traits</h2><div class="forgeStatHelp">Select drawbacks to earn additional points.</div><div id="forgeNegativeTraitFields"></div>
-   <div class="forgeRow"><button id="forgeTraitsReset" type="button">Reset traits</button></div>
-   <h2>Vs computer</h2>
-   <label>Opponent <select id="forgeOpponent"></select></label>
-   <label>Arena <select id="forgeArena"></select></label>
-   <label>AI difficulty <select id="forgeLevel"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option><option value="expert">Expert</option></select></label>
-   <label>Control <select id="forgeControl"><option value="watch">AI vs AI</option><option value="cpu">Control your fighter</option></select></label>
-   <p id="forgeStatus" role="status"></p>
-   <button id="forgeStart" type="button" class="arc primary">Vs Computer</button>
+ <div class="forgeStudio" id="forgeStudio" data-page="dossier">
+  <header class="forgeTop"><div><h1>Fighter <span class="gold">Forge</span></h1><span id="forgePageLabel">Fighter dossier</span></div><div class="forgeTopActions"><span id="forgeStatus" role="status"></span><button id="forgeBack" type="button">Back to menu</button></div></header>
+  <div class="forgeWorkspace">
+   <aside class="forgeRosterPanel">
+    <div class="forgeRosterHeading"><h2>Your fighters</h2><small id="forgeRosterCount"></small></div>
+    <label class="forgeMobileSlot">Saved fighter <select id="forgeSlot"></select></label>
+    <div id="forgeRosterList" aria-label="Saved fighters"></div>
+    <button id="forgeNew" class="forgeNew" type="button">+ New fighter</button>
+    <button id="forgeDelete" class="forgeDanger" type="button">Delete fighter</button>
+   </aside>
+   <div class="forgeShowcase">
+    <div class="forgePreviewHeading"><div id="forgePreviewName"></div><span id="forgePreviewStyle"></span></div>
+    <div id="forgePreviewArea" aria-label="Live fighter preview"></div>
+    <div class="forgeViewControls"><button id="forgeRotate" type="button" title="Rotate fighter">↻ Rotate</button><button id="forgeZoomOut" type="button" aria-label="Zoom out">−</button><button id="forgeFit" type="button" title="Fit fighter to preview">Fit</button><button id="forgeZoomIn" type="button" aria-label="Zoom in">+</button></div>
+   </div>
+   <main class="forgeWorkPanel">
+    <nav id="forgeEditorNav" class="forgeEditorNav" hidden aria-label="Fighter editor categories">
+     <button type="button" data-forge-page="dossier">‹ Dossier</button><button type="button" data-forge-page="identity">Identity</button><button type="button" data-forge-page="appearance">Appearance</button><button type="button" data-forge-page="body">Body</button><button type="button" data-forge-page="stats">Stats</button><button type="button" data-forge-page="traits">Traits</button>
+    </nav>
+    <section class="forgePage" data-forge-view="dossier">
+     <div class="forgePageTitle"><h2>Fighter dossier</h2><button type="button" data-forge-page="identity">Edit fighter ›</button></div>
+     <div class="forgeDossierMeta"><div><small>Fighting style</small><strong id="forgeDossierStyle"></strong></div><div><small>Body scale</small><strong id="forgeDossierSize"></strong></div></div>
+     <div class="forgePageTitle"><h3>Base stats</h3><span class="forgeQuiet" id="forgeDossierStatBudget"></span></div>
+     <div id="forgeDossierStats"></div>
+     <div class="forgePageTitle"><h3>Equipped traits</h3><span class="forgeQuiet" id="forgeDossierTraitBudget"></span></div>
+     <div id="forgeDossierTraits" class="forgeChips"></div>
+     <div class="forgeDossierActions"><button type="button" data-forge-page="appearance">Appearance</button><button type="button" data-forge-page="body">Body</button><button type="button" data-forge-page="stats">Stats</button><button type="button" data-forge-page="traits">Traits</button></div>
+    </section>
+    <section class="forgePage" data-forge-view="identity" hidden>
+     <div class="forgePageTitle"><h2>Identity</h2></div>
+     <label>Name <input id="forgeName" maxlength="24" autocomplete="off"></label>
+     <label>Fighting style <select id="forgeStyle"><option value="kick">Kickboxing</option><option value="box">Boxing</option><option value="wres">Wrestling</option><option value="tkd">Taekwondo</option><option value="brawl">Brawler</option></select></label>
+     <div id="forgeStyleSummary" class="forgeStyleSummary"></div>
+    </section>
+    <section class="forgePage" data-forge-view="appearance" hidden>
+     <div class="forgePageTitle"><h2>Appearance</h2><button id="forgeOutfit" type="button">Use current outfit</button></div>
+     <div class="forgeSubtabs" aria-label="Appearance categories"><button type="button" data-forge-wear="clothes" aria-pressed="true">Clothing</button><button type="button" data-forge-wear="colors" aria-pressed="false">Colours</button><button type="button" data-forge-wear="extras" aria-pressed="false">Extras</button></div>
+     <div id="forgeClothes" class="forgeAppearance"></div><div id="forgeColors" class="forgeAppearance" hidden></div><div id="forgeExtras" class="forgeAppearance" hidden></div>
+    </section>
+    <section class="forgePage" data-forge-view="body" hidden>
+     <div class="forgePageTitle"><h2>Body</h2><label class="forgeCheck"><input id="forgeMirror" type="checkbox" checked> Mirror limbs</label></div>
+     <div class="forgeSubtabs" aria-label="Body parts"><button type="button" data-forge-body="Frame" aria-pressed="true">Frame</button><button type="button" data-forge-body="Arms" aria-pressed="false">Arms</button><button type="button" data-forge-body="Legs" aria-pressed="false">Legs</button></div>
+     <div id="forgeBodyFields"></div>
+     <div class="forgeRow"><button id="forgeReset" type="button">Reset body</button><button id="forgeRandom" type="button">Randomise body</button></div>
+    </section>
+    <section class="forgePage" data-forge-view="stats" hidden>
+     <div class="forgePageTitle"><h2>Stats</h2><span id="forgePoints" class="forgePoints" aria-live="polite">5 points left</span></div>
+     <div class="forgeStatHelp">Each increase costs 1 point. Reducing a stat refunds a point.</div>
+     <div id="forgeStatFields"></div>
+     <div class="forgeRow"><button id="forgeStatsReset" type="button">Reset stats</button><button id="forgeStatsRandom" type="button">Randomise stats</button></div>
+    </section>
+    <section class="forgePage forgeTraitPage" data-forge-view="traits" hidden>
+     <div class="forgePageTitle"><h2>Traits</h2><span id="forgeTraitPoints" class="forgePoints" aria-live="polite">5 points left</span></div>
+     <div class="forgeTraitTools"><input id="forgeTraitSearch" type="search" placeholder="Search traits…" aria-label="Search traits"><select id="forgeTraitSort" aria-label="Sort traits"><option value="cost">Lowest points</option><option value="high">Highest points</option><option value="name">Name A–Z</option></select><select id="forgeTraitFilter" aria-label="Filter traits"><option value="all">All traits</option><option value="selected">Equipped</option><option value="available">Available</option></select></div>
+     <div class="forgeTraitColumns"><div><h3>Positive <small id="forgePositiveCount"></small></h3><div id="forgeTraitFields" class="forgeTraitList"></div><p id="forgePositiveEmpty" class="forgeQuiet" hidden>No matching traits</p></div><div><h3>Negative <small id="forgeNegativeCount"></small></h3><div id="forgeNegativeTraitFields" class="forgeTraitList"></div><p id="forgeNegativeEmpty" class="forgeQuiet" hidden>No matching traits</p></div></div>
+     <div id="forgeTraitDetail" class="forgeTraitDetail" aria-live="polite"><strong id="forgeTraitDetailName">Trait details</strong><p id="forgeTraitDetailText">Hover over or select a trait to see its effect.</p><small id="forgeTraitDetailStatus"></small></div>
+     <div class="forgeEquipped"><div class="forgePageTitle"><h3>Equipped <span id="forgeTraitSelectedCount"></span></h3><button id="forgeTraitsReset" type="button">Reset</button></div><div id="forgeEquippedTraits" class="forgeChips"></div></div>
+    </section>
+    <section class="forgePage" data-forge-view="fight" hidden>
+     <div class="forgePageTitle"><h2>Vs computer</h2><button type="button" data-forge-page="dossier">‹ Dossier</button></div>
+     <label>Opponent <select id="forgeOpponent"></select></label>
+     <label>Arena <select id="forgeArena"></select></label>
+     <label>AI difficulty <select id="forgeLevel"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option><option value="expert">Expert</option></select></label>
+     <label>Control <select id="forgeControl"><option value="watch">AI vs AI</option><option value="cpu">Control your fighter</option></select></label>
+     <button id="forgeStart" type="button" class="arc primary">Start fight</button>
+    </section>
+    <footer class="forgeFooter"><button id="forgeDossierBack" type="button" data-forge-page="dossier" hidden>‹ Dossier</button><button id="forgeFightOpen" type="button" data-forge-page="fight" class="arc primary">Vs Computer</button></footer>
+   </main>
   </div>
  </div>
 </section>
@@ -651,8 +794,8 @@ h1,h2,h3{margin:0}
   <button class="arc" id="newRoomCode" hidden>Generate new lobby code</button>
   
   <div class="online-settings" id="hostSettings">
-   <label>Match format <select id="onlineDraftMode"><option value="standard">Standard fight</option><option value="draft">Draft Mode</option></select></label><div id="onlineDraftFields" hidden><label>Points to win <select id="onlineDraftPoints"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>7</option><option>10</option></select></label><label>Arenas <select id="onlineDraftArenas"><option value="rotate">Change each round</option><option value="fixed">Fixed arena</option></select></label><label>Legendary items <select id="onlineDraftLegendary"><option value="off">Disabled</option><option value="on">Enabled</option></select></label></div><label id="lobbyArenaLabel">Arena <select id="onlineArena"><optgroup label="Main arenas"><option value="dojo">Dojo</option><option value="ring">Ring</option><option value="roof">Rooftop</option><option value="alley">Alley</option><option value="subway">Subway</option><option value="warehouse">Warehouse</option><option value="bar">Bar</option><option value="carpark">Car Park</option><option value="docks">The Docks</option><option value="showdown">Showdown</option><option value="foundry">Foundry</option></optgroup><optgroup label="★ Bonus arenas"><option value="inferno">Inferno Cage</option><option value="busstop">Bus Stop</option><option value="baseplate">Baseplate</option><option value="moon">The Moon</option><option value="backrooms">The Backrooms</option><option value="paddedcell">Padded Cell</option><option value="ruins">Ruins</option><option value="volcano">Volcano</option></optgroup></select></label>
-   <label>Your fighting style <select id="onlineStyle"><option value="kick">Kickboxing</option><option value="box">Boxing</option><option value="wres">Wrestling</option><option value="tkd">Taekwondo</option><option value="brawl">Brawler</option></select></label><div id="lobbyPlayers"></div><p id="lobbyArenaName" hidden></p><div id="lobbyTaunts"><button id="lobbyTaunt0"></button><button id="lobbyTaunt1"></button></div>
+   <label>Match format <select id="onlineDraftMode"><option value="standard">Standard fight</option><option value="draft">Draft Mode</option><option value="forge">Fighter Forge</option></select></label><div id="onlineDraftFields" hidden><label>Points to win <select id="onlineDraftPoints"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>7</option><option>10</option></select></label><label>Arenas <select id="onlineDraftArenas"><option value="rotate">Change each round</option><option value="fixed">Fixed arena</option></select></label><label>Legendary items <select id="onlineDraftLegendary"><option value="off">Disabled</option><option value="on">Enabled</option></select></label></div><div id="onlineForgeFields" hidden><label>Control <select id="onlineForgeControl"><option value="ai">AI vs AI</option><option value="manual">Player vs player</option></select></label><label id="onlineForgeLevelLabel">AI difficulty <select id="onlineForgeLevel"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option><option value="expert">Expert</option></select></label></div><label id="lobbyArenaLabel">Arena <select id="onlineArena"><optgroup label="Main arenas"><option value="dojo">Dojo</option><option value="ring">Ring</option><option value="roof">Rooftop</option><option value="alley">Alley</option><option value="subway">Subway</option><option value="warehouse">Warehouse</option><option value="bar">Bar</option><option value="carpark">Car Park</option><option value="docks">The Docks</option><option value="showdown">Showdown</option><option value="foundry">Foundry</option></optgroup><optgroup label="★ Bonus arenas"><option value="inferno">Inferno Cage</option><option value="busstop">Bus Stop</option><option value="baseplate">Baseplate</option><option value="moon">The Moon</option><option value="backrooms">The Backrooms</option><option value="paddedcell">Padded Cell</option><option value="ruins">Ruins</option><option value="volcano">Volcano</option></optgroup></select></label>
+   <label id="lobbyStyleLabel">Your fighting style <select id="onlineStyle"><option value="kick">Kickboxing</option><option value="box">Boxing</option><option value="wres">Wrestling</option><option value="tkd">Taekwondo</option><option value="brawl">Brawler</option></select></label><div id="lobbyPlayers"></div><div id="onlineForgeRoster" hidden><label>Saved fighter <select id="onlineForgeFighter"></select></label><p id="onlineForgeSummary"></p><button class="arc" id="onlineForgeConfirm">Confirm fighter</button><div id="onlineForgePlayers"></div><p id="onlineForgeStatus" role="status"></p><small>Use Fighter Forge on the main menu to create or edit fighters. Forge fights use standard rules and do not count toward regular online records.</small></div><p id="lobbyArenaName" hidden></p><div id="lobbyTaunts"><button id="lobbyTaunt0"></button><button id="lobbyTaunt1"></button></div>
   </div>
   <details id="onlineRulesBox" class="rulebox" hidden><summary>Custom rules &amp; Mutators</summary><div id="onlineRuleFields"></div></details><button class="arc primary" id="startOnline" hidden>Start fight</button>
  </div>
@@ -4079,6 +4222,26 @@ const FIREBASE_CONFIG = {
  appId: "1:100423427488:web:58d4fd21a4f82ebe67f0c5"
 };
 const net={app:null,auth:null,db:null,uid:null,ref:null,code:null,slot:null,active:false,submitted:false,turn:null,round:0,room:null,roomHandler:null,turnHandler:null,matchHandler:null,connRef:null,connHandler:null,playingTurn:null,restoring:false,epoch:0,closedThrough:0,finishedRound:null,starting:false,transition:null,rematchPending:null};
+const FORGE_ONLINE_VERSION=1;
+const onlineForgeSettings=c=>({enabled:c?.enabled===true,control:c?.control==='manual'?'manual':'ai',level:['easy','normal','hard','expert'].includes(c?.level)?c.level:'normal'});
+const forgeMode=room=>onlineForgeSettings(room?.config?.forge).enabled;
+const forgePlayerReady=p=>p?.forgeVersion===FORGE_ONLINE_VERSION&&!!p.forgeFighter&&typeof p.forgeFighter.name==='string'&&['kick','box','wres','tkd','brawl'].includes(p.forgeFighter.style)&&!!p.forgeFighter.body&&!!p.forgeFighter.stats;
+const forgeLobbyReady=room=>[0,1].every(i=>forgePlayerReady(room?.players?.[i]));
+const forgeModeName=c=>onlineForgeSettings(c).control==='ai'?'AI vs AI':'Player vs player';
+const forgeRoomFighter=p=>forgePlayerReady(p)?forgeClean(restoreFirebaseArrays(p.forgeFighter)):null;
+function setupForgeGame(g,builds,settings){
+ const clean=builds.map(f=>forgeClean(restoreFirebaseArrays(f)));g.forge=true;g.forgeBuilds=clean;g.forgeSettings=onlineForgeSettings(settings);
+ g.draftRng=g.matchSeed>>>0;g.draftInitialRng=g.draftRng;
+ g.fighters.forEach((f,i)=>{const c=clean[i];f.outfit=cleanOutfit(c.outfit);Sim.setBody(f,c.body);Sim.applyForgeStats(f,c.stats);});
+ Sim.applyForgeTraits(g,clean.map(c=>c.traits));return g;
+}
+function onlineForgeGame(room,seed,previous=null){
+ if(previous?.forge&&previous.forgeBuilds){const builds=[0,1].map(i=>forgeClean(restoreFirebaseArrays(previous.forgeBuilds[i])));return setupForgeGame(Sim.newGame(validArena(previous.arena),builds.map(f=>f.style),cleanRules(),seed),builds,previous.forgeSettings);}
+ if(!forgeLobbyReady(room))return null;
+ const c=onlineForgeSettings(room.config.forge),builds=[0,1].map(i=>forgeRoomFighter(room.players[i]));
+ return setupForgeGame(Sim.newGame(validArena(room.config.arena),builds.map(f=>f.style),cleanRules(),seed),builds,c);
+}
+function forgeRandomForTurn(g,i,turn){return draftRandom(((g.matchSeed||0)^Math.imul(turn+1,0x9e3779b9)^Math.imul(i+1,0x85ebca6b))>>>0);}
 const onlineReady=()=>FIREBASE_CONFIG.apiKey!=="PASTE_API_KEY_HERE"&&FIREBASE_CONFIG.projectId!=="YOUR_PROJECT_ID"&&(FIREBASE_CONFIG.databaseURL.includes(".firebaseio.com")||FIREBASE_CONFIG.databaseURL.includes(".firebasedatabase.app"));
 function netStatus(message){$('onlineStatus').textContent=message}
 function cleanName(){return ($('onlineName').value.trim()||'Player').slice(0,18)}
@@ -4092,7 +4255,7 @@ async function initFirebase(){
  net.uid=net.auth.currentUser.uid;
 }
 function detachRoom(){
- net.epoch++;net.closedThrough=0;net.finishedRound=null;net.starting=false;net.transition=null;net.rematchPending=null;net.restoring=false;
+ net.epoch++;net.closedThrough=0;net.finishedRound=null;net.starting=false;net.transition=null;net.rematchPending=null;net.restoring=false;net.syncMatch=null;net.forgeSyncKey=null;net.forgeLobbyEpoch=null;net.forgeSelecting=false;
  if(net.ref){if(net.slot!==null)net.ref.child('players/'+net.slot).onDisconnect().cancel().catch(()=>{});if(net.roomHandler)net.ref.off('value',net.roomHandler);if(net.turnHandler)net.ref.child('turns').off('value',net.turnHandler);if(net.matchHandler)net.ref.child('match').off('value',net.matchHandler)}
  if(net.connRef&&net.connHandler)net.connRef.off('value',net.connHandler);net.connRef=net.connHandler=null;
  net.ref=null;net.roomHandler=net.turnHandler=net.matchHandler=null;net.active=false;net.submitted=false;net.turn=null;net.round=0;net.playingTurn=null;net.slot=null;net.code=null;net.room=null;
@@ -4104,7 +4267,7 @@ const validArena=v=>['dojo','ring','roof','alley','subway','warehouse','showdown
 const arenaLabel=a=>BONUS_ARENAS[a]||TOUR_ARENA[a]||a;
 const paired=()=>!!(net.room?.players?.[0]&&net.room?.players?.[1]);
 const busOn=()=>screen==='online'&&net.active&&net.room?.status==='waiting'&&paired();
-function onlineNames(){for(let i=0;i<2;i++)NAME[i]=net.active?String(net.room?.players?.[i]?.name|| (i?'Guest':'Host')).slice(0,18):['AKA','AO'][i];}
+function onlineNames(){for(let i=0;i<2;i++){const room=net.room,build=room?.status==='playing'&&room.match?.snapshot?.forge?room.match.snapshot.forgeBuilds?.[i]:null;NAME[i]=net.active?String(build?.name||room?.players?.[i]?.name||(i?'Guest':'Host')).slice(0,build?24:18):['AKA','AO'][i];}}
 function updateRejoin(){const code=localStorage.getItem('tfdojoOnlineRoom');$('rejoinRoom').hidden=net.active||!code;$('rejoinRoom').textContent=code?`Rejoin (${code})`:'Rejoin';}
 const DRAFT_ARENAS=['dojo','ring','roof','alley','subway','warehouse','showdown','foundry','bar','carpark','docks','inferno','busstop','baseplate','moon','backrooms','paddedcell','ruins','volcano'];
 const draftSettings=c=>({enabled:c?.enabled===true,points:[2,3,4,5,7,10].includes(+c?.points)?+c.points:3,rotate:c?.rotate!==false,legendary:c?.legendary===true});
@@ -4130,8 +4293,48 @@ function draftFightGame(room,picks,seed=0){const g=normalizeGameSnapshot(room.ma
 function draftFinal(g){return !!g?.draft&&g.over?.winner>=0&&g.draft.score[g.over.winner]+1>=g.draft.settings.points;}
 function draftScoreText(d,over=null){return d.score.map((v,i)=>NAME[i]+' '+(v+(over?.winner===i?1:0))).join('  —  ')+'  ·  First to '+d.settings.points;}
 let draftPending=false,draftWriteKey='';
-function draftInfo(room){const d=draftSettings(room?.config?.draft);$('onlineDraftMode').value=d.enabled?'draft':'standard';$('onlineDraftFields').hidden=!d.enabled;$('onlineDraftPoints').value=String(d.points);$('onlineDraftArenas').value=d.rotate?'rotate':'fixed';$('onlineDraftLegendary').value=d.legendary?'on':'off';for(const id of ['onlineDraftMode','onlineDraftPoints','onlineDraftArenas','onlineDraftLegendary'])$(id).disabled=net.slot!==0;$('startOnline').textContent=d.enabled?'Start draft series':'Start fight';}
-function draftSettingsChanged(){if(!net.active||net.slot!==0||net.room?.status!=='waiting')return;const d={enabled:$('onlineDraftMode').value==='draft',points:+$('onlineDraftPoints').value,rotate:$('onlineDraftArenas').value==='rotate',legendary:$('onlineDraftLegendary').value==='on'};net.ref.child('config/draft').set(d).catch(netError);}
+function draftInfo(room){
+ const d=draftSettings(room?.config?.draft),f=onlineForgeSettings(room?.config?.forge),lobby=room?.status==='waiting'&&paired();
+ $('onlineDraftMode').value=f.enabled?'forge':d.enabled?'draft':'standard';
+ $('onlineDraftFields').hidden=f.enabled||!d.enabled;$('onlineForgeFields').hidden=!f.enabled;
+ $('onlineDraftPoints').value=String(d.points);$('onlineDraftArenas').value=d.rotate?'rotate':'fixed';$('onlineDraftLegendary').value=d.legendary?'on':'off';
+ $('onlineForgeControl').value=f.control;$('onlineForgeLevel').value=f.level;$('onlineForgeLevelLabel').hidden=f.control!=='ai';
+ for(const id of ['onlineDraftMode','onlineDraftPoints','onlineDraftArenas','onlineDraftLegendary','onlineForgeControl','onlineForgeLevel','onlineArena'])$(id).disabled=net.slot!==0;
+ $('lobbyStyleLabel').hidden=f.enabled;$('lobbyPlayers').hidden=f.enabled;
+ $('onlineForgeRoster').hidden=!lobby||!f.enabled;
+ $('startOnline').textContent=f.enabled?'Start Forge fight':d.enabled?'Start draft series':'Start fight';
+ if(lobby&&f.enabled)renderForgeLobby(room);
+ updateForgeStartButton();
+}
+function draftSettingsChanged(){
+ if(!net.active||net.slot!==0||net.room?.status!=='waiting')return;
+ const mode=$('onlineDraftMode').value,d=draftSettings({enabled:mode==='draft',points:+$('onlineDraftPoints').value,rotate:$('onlineDraftArenas').value==='rotate',legendary:$('onlineDraftLegendary').value==='on'}),f=onlineForgeSettings({enabled:mode==='forge',control:$('onlineForgeControl').value,level:$('onlineForgeLevel').value});
+ if(mode==='forge'||net.room?.config?.forge)net.ref.child('config').update({draft:d,forge:f}).catch(netError);else net.ref.child('config/draft').set(d).catch(netError);
+}
+function updateForgeStartButton(){
+ if(!net.active)return;
+ $('startOnline').disabled=roomBusy||net.forgeSelecting||forgeMode(net.room)&&!forgeLobbyReady(net.room);
+}
+function renderForgeLobby(room){
+ const select=$('onlineForgeFighter'),me=room.players?.[net.slot];
+ // Reload only upon entering a new lobby, so network callbacks cannot undo a pending selection.
+ if(net.forgeLobbyEpoch!==net.epoch){net.forgeLobbyEpoch=net.epoch;forgeLoad();const previous=forgeRoomFighter(me),prior=previous?forgeRoster.findIndex(f=>JSON.stringify(forgeClean(f))===JSON.stringify(previous)):-1;select.replaceChildren(...forgeRoster.map((f,i)=>new Option(f.name+' · '+Sim.STYLES[f.style].name,String(i))));select.value=String(prior>=0?prior:forgeIndex);}
+ const candidate=forgeRoster[Number(select.value)]||forgeRoster[0];
+ const confirmation=forgeRoomFighter(me);const same=!!candidate&&!!confirmation&&JSON.stringify(forgeClean(candidate))===JSON.stringify(confirmation);
+ $('onlineForgeConfirm').disabled=net.forgeSelecting||!candidate||same;
+ $('onlineForgeConfirm').textContent=net.forgeSelecting?'Confirming…':same?'Fighter confirmed':'Confirm fighter';
+ $('onlineForgeSummary').textContent=candidate?Sim.STYLES[candidate.style].name+' · '+forgeStatValue(candidate.stats,'hp')+' base HP · '+candidate.traits.length+' traits · '+traitBudget(candidate.traits)+' trait points left':'Create a fighter in Fighter Forge first.';
+ const list=$('onlineForgePlayers');list.replaceChildren(...[0,1].map(i=>{const p=room.players?.[i],f=forgeRoomFighter(p),row=document.createElement('div'),line=document.createElement('strong'),details=document.createElement('small');line.textContent=(p?.name||'Opponent')+(i===net.slot?' (you)':'')+' · '+(f?'READY':'NOT READY');line.className=f?'forgeReady':'forgeNotReady';details.textContent=f?f.name+' · '+Sim.STYLES[f.style].name+(f.traits.length?' · '+f.traits.map(id=>ALL_FORGE_TRAITS[id]?.name).filter(Boolean).join(', '):' · No traits'):p?.forgeVersion!=null&&p.forgeVersion!==FORGE_ONLINE_VERSION?'Update to this game build to play Forge.':'Waiting for fighter selection (current build required).';row.append(line,details);return row;}));
+ $('onlineForgeStatus').textContent=forgeLobbyReady(room)?'Both fighters confirmed. '+(net.slot===0?'Ready to start.':'Waiting for the host.'):'Both players must confirm a fighter.';
+}
+async function confirmOnlineForgeFighter(){
+ if(!net.active||net.forgeSelecting||net.room?.status!=='waiting'||!forgeMode(net.room))return;
+ const chosen=forgeRoster[Number($('onlineForgeFighter').value)];if(!chosen)return;
+ const ref=net.ref,epoch=net.epoch,slot=net.slot;net.forgeSelecting=true;renderForgeLobby(net.room);updateForgeStartButton();
+ try{await ref.child('players/'+slot).update({forgeVersion:FORGE_ONLINE_VERSION,forgeFighter:forgeClean(chosen)});}
+ catch(e){if(onlineSession(ref,epoch)){$('onlineForgeStatus').textContent='Unable to confirm fighter: '+e.message;netError(e);}}
+ finally{if(onlineSession(ref,epoch)){net.forgeSelecting=false;if(forgeMode(net.room)&&net.room?.status==='waiting')renderForgeLobby(net.room);updateForgeStartButton();}}
+}
 function draftCard(id){const a=ASSISTS[id]||DRAFT_LOW[id];const b=document.createElement('button');b.className='draftCard'+(a.legendary?' legendary':DRAFT_LOW[id]?' low':'');const title=document.createElement('strong');title.textContent=a.icon+'  '+a.name;const tag=document.createElement('small');tag.textContent=a.legendary?'LEGENDARY':DRAFT_LOW[id]?'LOW QUALITY':a.active?'ACTIVE':'PASSIVE';const desc=document.createElement('span');desc.textContent=a.desc;b.append(title,tag,desc);return b;}
 function draftRender(room){const g=normalizeGameSnapshot(room.match.snapshot),d=g.draft,i=net.slot,picks=room.turns?.[room.match.round]?.[0]||{},submitted=validDraftPick(d,i,picks[i]);$('draftRound').textContent='ROUND '+d.round+' · ITEM DRAFT';$('draftScore').textContent=draftScoreText(d);$('draftPrompt').textContent=d.skipReward?.[i]&&!d.offers[i].length?(d.autoRewards?.[i]?.length?'Reward received: '+d.autoRewards[i].map(x=>(ASSISTS[x]||DRAFT_LOW[x]).name).join(' · '):'Gamble lost · no item this round'):d.loanBonus?(d.offers[i].length?'Loan · choose your bonus assist item':'Waiting for the opponent’s Loan draft'):d.lowDraft?.[i]&&d.lastWinner!==i?'Loan repayment · select a low-quality upgrade':d.lastWinner===i?'Round winner · select a low-quality upgrade':d.lastWinner===1-i?'Comeback draft · select an assist item':'Select your assist item';$('draftArenaLabel').textContent='Next arena: '+arenaLabel(d.arena)+(d.settings.rotate?' · rotating':' · fixed');$('draftStatus').textContent=(d.loanBonus||d.skipReward?.[i])&&!d.offers[i].length?'Waiting for the opponent’s draft.':submitted?'Choice locked. '+(validDraftPick(d,1-i,picks[1-i])?'Starting the round…':'Waiting for opponent…'):validDraftPick(d,1-i,picks[1-i])?'Opponent has locked in.':'Both players choose privately.';$('draftInventory').replaceChildren(...[0,1].map(j=>{const el=document.createElement('div'),name=document.createElement('strong'),list=document.createElement('p');name.textContent=NAME[j];list.textContent=(d.loadouts[j].map(id=>(ASSISTS[id]||DRAFT_LOW[id])?.name||id).join(' · ')||'No items yet')+(d.loanDebt?.[j]?' · Loan repayment pending':'')+(d.sabotaged?.[j]?' · Disabled: '+(ASSISTS[d.sabotaged[j]]||DRAFT_LOW[d.sabotaged[j]]).name:'');el.append(name,list);return el;}));const root=$('draftChoices');root.replaceChildren(...d.offers[i].map(id=>{const card=draftCard(id);card.disabled=submitted||draftPending;card.setAttribute('aria-pressed',submitted&&picks[i]?.draftPick===id);card.onclick=()=>{if(id==='choice'){$('draftArenaChoice').hidden=false;$('draftPickConfirm').onclick=()=>submitDraftPick(id,$('draftArenaSelect').value);}else{$('draftArenaChoice').hidden=true;submitDraftPick(id);}};return card;}));if(submitted)$('draftArenaChoice').hidden=true;}
 async function submitDraftPick(id,arena){const room=net.room,d=room?.match?.snapshot?.draft;if(draftPending||d?.stage!=='pick'||!d.offers?.[net.slot]?.includes(id)||net.room?.turns?.[room.match.round]?.[0]?.[net.slot])return;const ref=net.ref,epoch=net.epoch,round=room.match.round,slot=net.slot;const order=Sim.defaultOrders();order.draftPick=id;if(id==='choice')order.draftArena=validArena(arena);draftPending=true;draftRender(room);try{await ref.child('turns/'+round+'/0/'+slot).set(order);}catch(e){if(onlineSession(ref,epoch)){$('draftStatus').textContent='Could not save choice: '+e.message;netError(e);}}finally{draftPending=false;if(onlineSession(ref,epoch)&&net.room?.match?.snapshot?.draft?.stage==='pick')draftRender(net.room);}}
@@ -4143,13 +4346,13 @@ function showOnlineRoom(){
  $('startOnline').hidden=net.slot!==0||!net.room||!net.room.players||!net.room.players[1];
  const lobby=net.room?.status==='waiting'&&paired();
  $('hostSettings').hidden=!lobby; $('lobbyArenaLabel').hidden=net.slot!==0; $('onlineEntry').hidden=net.active;
- $('onlineHeading').textContent=lobby?'Night bus • Lobby':'Online multiplayer'; $('onlineIntro').textContent=lobby?'Choose your style. Your next fight awaits.':'Share your room code or join a friend.';
+ $('onlineHeading').textContent=lobby?'Night bus • Lobby':'Online multiplayer'; $('onlineIntro').textContent=lobby?(forgeMode(net.room)?'Choose your saved Fighter Forge fighter.':'Choose your style. Your next fight awaits.'):'Share your room code or join a friend.';
  $('leaveOnline').textContent=lobby?'Leave lobby':'Back to title';
  const me=net.room?.players?.[net.slot], other=net.room?.players?.[1-net.slot];
- $('onlineRulesBox').hidden=!lobby;renderRuleFields('online',net.room?.config?.rules,net.slot!==0);
+ $('onlineRulesBox').hidden=!lobby||forgeMode(net.room);renderRuleFields('online',net.room?.config?.rules,net.slot!==0);
  $('onlineArena').value=validArena(net.room?.config?.arena);const selectedArena=$('onlineArena').value;const arenaNote=$('lobbyArenaName');arenaNote.hidden=!lobby;arenaNote.textContent=(bonusArena(selectedArena)?'★ Bonus arena · ':'Arena · ')+arenaLabel(selectedArena);arenaNote.classList.toggle('bonus',bonusArena(selectedArena)); $('onlineStyle').value=validStyle(me?.style||net.room?.config?.style);
  $('lobbyPlayers').textContent=other?`${other.name||'Opponent'} • ${Sim.STYLES[validStyle(other.style)].name}${other.connected===false?' (disconnected)':''}`:'';
- const o=cleanOutfit(me?.outfit||outfit);[o.taunt1,o.taunt2].forEach((k,i)=>{$('lobbyTaunt'+i).textContent=TAUNTS[k];$('lobbyTaunt'+i).disabled=!lobby;});
+ const o=cleanOutfit((forgeMode(net.room)?forgeRoomFighter(me)?.outfit:null)||me?.outfit||outfit);[o.taunt1,o.taunt2].forEach((k,i)=>{$('lobbyTaunt'+i).textContent=TAUNTS[k];$('lobbyTaunt'+i).disabled=!lobby;});
  draftInfo(net.room);document.body.classList.toggle('busLobby',busOn());
 }
 function restoreFirebaseArrays(value){
@@ -4168,11 +4371,18 @@ function normalizeGameSnapshot(snapshot){
  if(!Array.isArray(g.events))g.events=[];
  if(!Array.isArray(g.props))g.props=Sim.newGame(g.arena,[],g.rules,g.matchSeed||0).props;
  if(g.projectileCrates&&!Array.isArray(g.projectileCrates))g.projectileCrates=[];if(g.assistProps&&!Array.isArray(g.assistProps))g.assistProps=[];if(!Array.isArray(g.hats))g.hats=[];if(!Array.isArray(g.medalDrops))g.medalDrops=[];
- if(!Array.isArray(g.crit))g.crit=[null,null];if(g.arena==='volcano'&&!Array.isArray(g.volcano?.live))g.volcano=Sim.volcanoState(g.matchSeed||0,cleanRules(g.rules));
+ if(!Array.isArray(g.crit))g.crit=[0,1].map(i=>g.crit?.[i]??null);if(g.arena==='volcano'&&!Array.isArray(g.volcano?.live))g.volcano=Sim.volcanoState(g.matchSeed||0,cleanRules(g.rules));
  if(!Array.isArray(g.fighters[0]?.p))g.fighters.forEach(f=>{if(f&&!Array.isArray(f.p))f.p=[]});
  if(!Array.isArray(g.matchStats)||g.matchStats.length!==2){g.matchStats=Sim.newMatchStats();g.statsIncomplete=g.turn>1||!!g.over;}
  if(g.draft){g.draft.loadouts=[0,1].map(i=>Array.isArray(g.draft.loadouts?.[i])?g.draft.loadouts[i]:[]);if(g.draft.stage==='pick')g.draft.offers=[0,1].map(i=>Array.isArray(g.draft.offers?.[i])?g.draft.offers[i]:[]);if(g.draft.stage==='fight')g.draftItems=[0,1].map(i=>g.draftItems?.[i]||{});}
- g.rules=cleanRules(g.rules);for(const f of g.fighters){f.arms=g.rules.arms;f.headScale=g.rules.head==='big'?1.65:g.rules.head==='small'?.60:1;f.hpMax=f.hpMax||g.rules.health;if(g.rules.smashed)f.smashDamage=smashDamage(f);}
+ g.rules=cleanRules(g.rules);
+ if(g.forge){
+  g.forgeSettings=onlineForgeSettings(g.forgeSettings);
+  if(g.forgeBuilds)g.forgeBuilds=[0,1].map(i=>forgeClean(g.forgeBuilds[i]));
+  g.forgeItems=[0,1].map(i=>g.forgeItems?.[i]||{});
+  for(const f of g.fighters){f.forgeTraits=Array.isArray(f.forgeTraits)?f.forgeTraits.filter(id=>Object.hasOwn(ALL_FORGE_TRAITS,id)):[];f.traitState=f.traitState||{};f.arms=['normal','one','none'].includes(f.arms)?f.arms:traitHas(f,'amputee')?'one':g.rules.arms;}
+ }
+ for(const f of g.fighters){if(!g.forge){f.arms=g.rules.arms;f.headScale=g.rules.head==='big'?1.65:g.rules.head==='small'?.60:1;}f.hpMax=f.hpMax||g.rules.health;if(g.rules.smashed)f.smashDamage=smashDamage(f);}
  return g;
 }
 // A room subscription is valid only for the exact attachment that created it.
@@ -4181,8 +4391,9 @@ const onlineRound=(ref,epoch,round)=>onlineSession(ref,epoch)&&net.room?.status=
 function consumeOnlineOrders(){
  if(!net.active||net.room?.match?.snapshot?.draft?.stage==='pick'||net.room?.status!=='playing'||net.turn===null||net.transition||net.finishedRound===net.round||G.over||!['plan','waiting'].includes(phase))return;
  if(net.room.match?.round!==net.round||net.room.match?.finished)return;
+ if(G.forge&&net.slot===1&&net.forgeSyncKey!==net.round+':'+net.turn)return;
  const data=net.room.turns?.[net.round]?.[net.turn]||{};
- if(G.draft&&draftManualViewer(G)===net.slot&&phase==='plan'&&data[1-net.slot])renderManual();
+ if((G.draft||G.forge)&&draftManualViewer(G)===net.slot&&phase==='plan'&&data[1-net.slot])renderManual();
  if(data[String(net.slot)]&&(!data['0']||!data['1'])){net.submitted=true;phase='waiting';refresh();netStatus('Your move is saved. Waiting for your opponent…');}
  if(data['0']&&data['1']&&net.playingTurn!==net.round+':'+net.turn){
   net.playingTurn=net.round+':'+net.turn;net.submitted=true;
@@ -4194,22 +4405,23 @@ function attachRoom(code,slot){
  const ref=net.ref,epoch=net.epoch,uid=net.uid,active=()=>onlineSession(ref,epoch);
  const syncOnlineMatch=match=>{
   if(!active()||!match?.snapshot||net.room?.status!=='playing'||match.round<=net.closedThrough||match.round<net.round)return;
-  const fresh=match.round!==net.round||net.turn===null;
-  if(!fresh&&(match.turn<net.turn||net.finishedRound===match.round&&!match.finished))return;
+  const fresh=match.round!==net.round||net.turn===null,forgeMatch=!!match.snapshot.forge,followForge=forgeMatch&&slot===1,forgeKey=match.round+':'+match.turn+(match.finished?':finished':'');
+  if(!fresh&&(match.turn<net.turn&&!(followForge&&match.finished)||net.finishedRound===match.round&&!match.finished))return;
   if(!fresh&&(['play','replay','think'].includes(phase)))return;
-  if(!fresh&&match.turn===net.turn&&(!match.finished||phase==='over'))return;
+  if(!fresh&&match.turn===net.turn&&(!match.finished||phase==='over')&&!(followForge&&net.forgeSyncKey!==forgeKey))return;
   try{
    const next=normalizeGameSnapshot(match.snapshot);
    net.restoring=true;
-   if(fresh){gen++;thinking=null;live=null;replayCtl=null;settle=false;acc=0;resetFx();clearBlood();clearWounds();cam.touched=false;cam.yaw=0;cam.pitch=.2;for(const el of document.querySelectorAll('.pop'))el.remove();net.finishedRound=null;net.rematchPending=null;}
-   net.round=match.round;net.turn=match.turn;G=next;history=restoreFirebaseArrays(match.history||[]);if(!Array.isArray(history))history=[];
+   if(fresh){gen++;thinking=null;live=null;replayCtl=null;settle=false;acc=0;held=false;wait=0;resetFx();clearBlood();clearWounds();cam.touched=false;cam.yaw=0;cam.pitch=.2;for(const el of document.querySelectorAll('.pop'))el.remove();net.finishedRound=null;net.rematchPending=null;}
+   net.round=match.round;net.turn=match.turn;G=next;net.forgeSyncKey=forgeKey;history=restoreFirebaseArrays(match.history||[]);if(!Array.isArray(history))history=[];
    orders=[null,null];net.submitted=false;net.playingTurn=null;
-   $('arena').value=G.arena||'dojo';$('foe').value='human';$('style').value='both';G.fighters.forEach((f,i)=>$('fs'+i).value=f.style);
+   $('arena').value=G.arena||'dojo';$('foe').value=G.forge&&G.forgeSettings.control==='ai'?'watch':'human';$('style').value='both';G.fighters.forEach((f,i)=>{$('fs'+i).value=f.style;if(G.forge)$('lv'+i).value=G.forgeSettings.level;});
    onlineNames();beginPlanning(net.slot);
    if(match.finished||G.over){net.finishedRound=match.round;phase='over';message=match.message||'Match finished';refresh();}
    show(null);
   }catch(e){netError(e);}finally{net.restoring=false;}
  };
+ net.syncMatch=syncOnlineMatch;
  // Process the match and submitted orders from the SAME room snapshot.
  // Separate child listeners can deliver previous-round turns during a transition.
  net.roomHandler=snap=>{
@@ -4221,12 +4433,12 @@ function attachRoom(code,slot){
   if(room.status==='waiting'){
    net.closedThrough=Math.max(net.closedThrough,net.round,Number(room.roundCounter||0));
    if(prior==='playing'||screen!=='online'){gen++;thinking=null;live=null;replayCtl=null;settle=false;acc=0;net.turn=null;net.submitted=false;net.playingTurn=null;net.finishedRound=null;net.rematchPending=null;phase='plan';resetFx();show('online');}
-   netStatus(paired()?'Both players are in the lobby.':`Room created. Share ${net.code} with your opponent.`);
+   netStatus(paired()?(forgeMode(room)?'Fighter Forge lobby · confirm your fighters.':'Both players are in the lobby.'):`Room created. Share ${net.code} with your opponent.`);
   }
   showOnlineRoom();$('startOnline').hidden=net.slot!==0||room.status!=='waiting'||!paired()||room.players[1].connected===false;
   if(room.status==='playing'&&room.match){
    if(syncDraft(room))return;
-   if(room.match.finished&&!room.match.snapshot?.draft)profileRecordOnline(room.match);
+   if(room.match.finished&&!room.match.snapshot?.draft&&!room.match.snapshot?.forge)profileRecordOnline(room.match);
    syncOnlineMatch(room.match);
    if(slot===0&&room.match.finished&&room.rematchRequests?.[room.match.round]&&!net.transition){if(room.match.snapshot?.draft&&!draftFinal(room.match.snapshot))advanceDraft('pick');else startOnlineMatch(true);}
    consumeOnlineOrders();
@@ -4246,7 +4458,7 @@ function attachRoom(code,slot){
  if(active()){$('roomPanel').hidden=false;$('roomCodeDisplay').textContent=code;showOnlineRoom();}
 }
 let roomBusy=false;
-function setRoomBusy(v){roomBusy=v;for(const id of ['createRoom','joinRoom','rejoinRoom','newRoomCode','leaveOnline','startOnline'])$(id).disabled=v;}
+function setRoomBusy(v){roomBusy=v;for(const id of ['createRoom','joinRoom','rejoinRoom','newRoomCode','leaveOnline','startOnline'])$(id).disabled=v;if(!v)updateForgeStartButton();}
 async function leaveRoomRecord(ref,slot,uid,known){
  if(slot===0){if(known?.hostUid!==uid&&known?.players?.[0]?.uid!==uid)return;await ref.update({status:'closed'});return;}
  await ref.transaction(room=>{
@@ -4268,7 +4480,7 @@ async function createOnlineRoom(rotate=false){
   const oldRoom=oldRef?(await oldRef.once('value')).val():null;
   const oldSlot=[0,1].find(i=>oldRoom?.players?.[i]?.uid===net.uid);
   const me=rotate?net.room?.players?.[0]:null;
-  const payload={hostUid:net.uid,status:'waiting',createdAt:firebase.database.ServerValue.TIMESTAMP,players:{0:{uid:net.uid,profileUid:profile.uid||null,name:me?.name||cleanName(),outfit:resolveWardMedal(me?.outfit||outfit),style:validStyle(me?.style||$('onlineStyle').value),connected:true}},config:{arena:validArena(rotate?net.room?.config?.arena:$('onlineArena').value),style:'kick',rules:cleanRules(rotate?net.room?.config?.rules:undefined)}};
+  const payload={hostUid:net.uid,status:'waiting',createdAt:firebase.database.ServerValue.TIMESTAMP,players:{0:{uid:net.uid,profileUid:profile.uid||null,name:me?.name||cleanName(),outfit:resolveWardMedal(me?.outfit||outfit),style:validStyle(me?.style||$('onlineStyle').value),...(me?.forgeFighter?{forgeVersion:me.forgeVersion,forgeFighter:me.forgeFighter}:{}),connected:true}},config:{arena:validArena(rotate?net.room?.config?.arena:$('onlineArena').value),style:'kick',rules:cleanRules(rotate?net.room?.config?.rules:undefined),...(rotate&&net.room?.config?.forge?{forge:onlineForgeSettings(net.room.config.forge)}:{}),...(rotate&&net.room?.config?.draft?{draft:draftSettings(net.room.config.draft)}:{})}};
   // Retire the previous session before reserving a new code, so it cannot
   // continue publishing snapshots while a new room is being created.
   if(oldRef&&oldSlot!==undefined&&oldRoom.status!=='closed'){
@@ -4321,10 +4533,11 @@ async function resumeOnlineRoom(){
   $('onlineName').value=room.players[slot].name||'Player';attachRoom(code,slot);
  }catch(e){netError(e)}finally{setRoomBusy(false);updateRejoin();}
 }
-function draftManualViewer(g){if(!g.draft||g.turn%3!==0||g.over)return -1;const owners=[0,1].filter(i=>hasItem(g,i,'manual'));return owners.length===2?Math.floor(g.turn/3)%2:owners[0]??-1;}
+function draftManualViewer(g){if(!(g.draft||g.forge&&g.forgeSettings?.control==='manual')||g.turn%3!==0||g.over)return -1;const owners=[0,1].filter(i=>hasItem(g,i,'manual'));return owners.length===2?Math.floor(g.turn/3)%2:owners[0]??-1;}
 async function submitOnlineOrder(order){
- if(G.draft&&draftManualViewer(G)===net.slot&&!net.room?.turns?.[net.round]?.[net.turn]?.[1-net.slot]&&order.assist!=='defibrillator'){netStatus('Training Manual: wait for the opponent to commit.');$('hint').textContent='Training Manual: opponent must commit first.';return;}
+ if((G.draft||G.forge)&&draftManualViewer(G)===net.slot&&!net.room?.turns?.[net.round]?.[net.turn]?.[1-net.slot]&&order.assist!=='defibrillator'){netStatus('Training Manual: wait for the opponent to commit.');$('hint').textContent='Training Manual: opponent must commit first.';return;}
  if(!net.active||net.submitted||net.turn===null||!net.ref||net.transition||net.finishedRound===net.round||G.over||net.room?.status!=='playing'||net.room.match?.finished)return;
+ if(G.forge&&net.slot===1&&net.forgeSyncKey!==net.round+':'+net.turn)return;
  const ref=net.ref,epoch=net.epoch,round=net.round,turn=net.turn,slot=net.slot;
  net.submitted=true;phase='waiting';refresh();netStatus('Move submitted. Waiting for your opponent…');
  try{await ref.child('turns/'+round+'/'+turn+'/'+slot).set(order);}
@@ -4338,7 +4551,8 @@ function saveOnlineSnapshot(finished=false){
 }
 async function startOnlineMatch(rematch=false){
  if(!net.active||!net.ref||net.slot!==0||net.starting||net.transition)return;
- if(!rematch){const warning=smashedWarning(validArena(net.room?.config?.arena),cleanRules(net.room?.config?.rules));if(warning&&!window.confirm(warning+' Continue anyway?'))return;}
+ if(forgeMode(net.room)&&(!forgeLobbyReady(net.room)||net.forgeSelecting)){netStatus('Both players must confirm a fighter in this build.');return;}
+ if(!rematch&&!forgeMode(net.room)){const warning=smashedWarning(validArena(net.room?.config?.arena),cleanRules(net.room?.config?.rules));if(warning&&!window.confirm(warning+' Continue anyway?'))return;}
  net.starting=true;net.transition='start';const ref=net.ref,epoch=net.epoch,round=net.round,uid=net.uid,matchId=profileRandomId();
  try{
   const seed=(Math.random()*4294967296)>>>0;
@@ -4347,7 +4561,9 @@ async function startOnlineMatch(rematch=false){
    if(rematch){if(room.status!=='playing'||room.match?.round!==round||!room.match?.finished||!room.rematchRequests?.[round])return;}
    else if(!['waiting','playing'].includes(room.status)||(room.status==='playing'&&room.match?.round!==round))return;
    const arena=validArena(room.config?.arena),styles=[0,1].map(i=>validStyle(room.players[i].style||room.config?.style));
-   const game=draftSettings(room.config?.draft).enabled?draftPickGame(room,null,seed):Sim.newGame(arena,styles,rematch?room.match.snapshot?.rules:room.config?.rules,seed);game.fighters.forEach((f,i)=>f.outfit=cleanOutfit(room.players[i].outfit));
+   const game=(rematch&&room.match.snapshot?.forge||forgeMode(room))?onlineForgeGame(room,seed,rematch?room.match.snapshot:null):draftSettings(room.config?.draft).enabled?draftPickGame(room,null,seed):Sim.newGame(arena,styles,rematch?room.match.snapshot?.rules:room.config?.rules,seed);
+   if(!game)return;
+   if(!game.forge)game.fighters.forEach((f,i)=>f.outfit=cleanOutfit(room.players[i].outfit));
    const next=Math.max(room.roundCounter||0,room.match?.round||0,round||0)+1;
    room.roundCounter=next;room.status='playing';room.match={round:next,turn:0,profileMatchId:matchId,profileUids:{0:room.players[0].profileUid||'',1:room.players[1].profileUid||''},snapshot:game,history:[],finished:false};delete room.turns;delete room.rematchRequests;return room;
   },undefined,false);
@@ -4784,29 +5000,31 @@ function beginPlanning(p){
  refresh();
 }
 // Fighter Forge local roster. Multiplayer and traits are deliberately separate later stages.
-let forgeActive=null,forgePrevious=null,forgeAngle=.32,forgeIndex=0,forgeRoster=[],forgePreviewSpan=3.1;
+let forgeActive=null,forgePrevious=null,forgeAngle=.32,forgeIndex=0,forgeRoster=[];
 const forgeStyles=['kick','box','wres','tkd','brawl'];
 const forgeGroups=[['Frame',[['height','Overall size'],['head','Head size'],['neck','Neck length'],['torso','Torso length'],['torsoWidth','Torso thickness'],['shoulders','Shoulder width'],['hips','Hip width']]],['Arms',[['upperL','Upper arm L'],['upperR','Upper arm R'],['foreL','Forearm L'],['foreR','Forearm R'],['armL','Arm thickness L'],['armR','Arm thickness R'],['handL','Hand size L'],['handR','Hand size R']]],['Legs',[['thighL','Thigh L'],['thighR','Thigh R'],['shinL','Shin L'],['shinR','Shin R'],['legL','Leg thickness L'],['legR','Leg thickness R'],['footL','Foot size L'],['footR','Foot size R']]]];
 function forgeClean(x){return {name:String(x?.name||'New fighter').slice(0,24),style:forgeStyles.includes(x?.style)?x.style:'kick',body:Sim.cleanBody(x?.body),stats:cleanForgeStats(x?.stats),traits:cleanForgeTraits(x?.traits),outfit:cleanOutfit(x?.outfit)};}
 function forgeLoad(){try{const a=JSON.parse(localStorage.getItem('tfdojoForgeRoster')||'[]');forgeRoster=Array.isArray(a)?a.slice(0,40).map(forgeClean):[];}catch(e){forgeRoster=[];}if(!forgeRoster.length)forgeRoster=[forgeClean({name:'Fighter 1',outfit})];forgeIndex=Math.min(forgeIndex,forgeRoster.length-1);}
-function forgeSave(){try{localStorage.setItem('tfdojoForgeRoster',JSON.stringify(forgeRoster));$('forgeStatus').textContent='Saved on this device.';}catch(e){$('forgeStatus').textContent='Local storage unavailable. Changes are kept until you close the game.';}}
+function forgeSave(){forgeDossierRefresh();try{localStorage.setItem('tfdojoForgeRoster',JSON.stringify(forgeRoster));$('forgeStatus').textContent='Saved on this device.';}catch(e){$('forgeStatus').textContent='Local storage unavailable. Changes are kept until you close the game.';}}
 const forgeCurrent=()=>forgeRoster[forgeIndex];
-function forgeOptions(){const x=$('forgeSlot'),o=$('forgeOpponent'),last=o.value;x.replaceChildren(...forgeRoster.map((f,i)=>new Option(f.name||'Unnamed fighter',String(i))));x.value=String(forgeIndex);o.replaceChildren(new Option('Standard fighter','standard'),new Option('Random body','random'),new Option('Random body & stats','randomStats'),...forgeRoster.map((f,i)=>new Option(f.name+' (saved)',String(i))));if([...o.options].some(v=>v.value===last))o.value=last;}
-function forgeRefresh(){const f=forgeCurrent();if(Object.keys(f.body).some(k=>k.endsWith('L')&&f.body[k]!==f.body[k.slice(0,-1)+'R']))$('forgeMirror').checked=false;forgeOptions();$('forgeName').value=f.name;$('forgeStyle').value=f.style;for(const [key] of forgeGroups.flatMap(g=>g[1])){const el=$('forge_'+key);el.value=Math.round(f.body[key]*100);$('forge_value_'+key).textContent=el.value+'%';}forgeMirrorUI();forgeStatsRefresh();forgeTraitsRefresh();hub.forgePreview=null;}
+function forgeOptions(){const x=$('forgeSlot'),o=$('forgeOpponent'),last=o.value;x.replaceChildren(...forgeRoster.map((f,i)=>new Option(f.name||'Unnamed fighter',String(i))));x.value=String(forgeIndex);o.replaceChildren(new Option('Standard fighter','standard'),new Option('Random body','random'),new Option('Random body & stats','randomStats'),...forgeRoster.map((f,i)=>new Option(f.name+' (saved)',String(i))));if([...o.options].some(v=>v.value===last))o.value=last;forgeRosterRefresh();}
+function forgeRefresh(){const f=forgeCurrent();if(Object.keys(f.body).some(k=>k.endsWith('L')&&f.body[k]!==f.body[k.slice(0,-1)+'R']))$('forgeMirror').checked=false;forgeOptions();$('forgeName').value=f.name;$('forgeStyle').value=f.style;for(const [key] of forgeGroups.flatMap(g=>g[1])){const el=$('forge_'+key);el.value=Math.round(f.body[key]*100);$('forge_value_'+key).textContent=el.value+'%';}forgeMirrorUI();forgeStatsRefresh();forgeTraitsRefresh();forgeWearSync();forgeDossierRefresh();hub.forgePreview=null;}
 function forgeMirrorUI(){const yes=$('forgeMirror').checked;for(const [,fields] of forgeGroups)for(const [key] of fields){const row=$('forge_'+key).parentElement;row.hidden=yes&&key.endsWith('R');row.querySelector('span').textContent=key.endsWith('L')&&yes?fields.find(v=>v[0]===key)[1].replace(/ L$/,''):fields.find(v=>v[0]===key)[1];}}
 function forgeApply(key,value){const f=forgeCurrent();f.body[key]=value;if($('forgeMirror').checked&&/[LR]$/.test(key)){const other=key.slice(0,-1)+(key.endsWith('L')?'R':'L');f.body[other]=value;$('forge_'+other).value=Math.round(value*100);$('forge_value_'+other).textContent=Math.round(value*100)+'%';}f.body=Sim.cleanBody(f.body);$('forge_value_'+key).textContent=Math.round(f.body[key]*100)+'%';hub.forgePreview=null;forgeSave();}
 function forgeRandomBody(){const b=Sim.cleanBody(null);for(const k of Object.keys(b)){const min=k==='height'?65:40,max=k==='height'?140:185;b[k]=(min+5*Math.floor(Math.random()*((max-min)/5+1)))/100;if($('forgeMirror').checked&&k.endsWith('R'))b[k]=b[k.slice(0,-1)+'L'];}return b;}
-function forgeOpen(){forgeLoad();forgeRefresh();forgeSave();show('forge');}
+function forgeOpen(){forgeLoad();forgeSelect(forgeIndex);forgeFilterTraits(true);forgeSetPage('dossier');forgeSave();show('forge');}
 function forgeSnapshot(){const f=forgeClean(forgeCurrent()),v=$('forgeOpponent').value,opp=v==='standard'?forgeClean({name:'Computer',style:forgeStyles[Math.random()*forgeStyles.length|0]}):['random','randomStats'].includes(v)?forgeClean({name:'Random fighter',style:forgeStyles[Math.random()*forgeStyles.length|0],body:forgeRandomBody(),stats:v==='randomStats'?forgeRandomStats():null}):forgeClean(forgeRoster[Number(v)]);return {fighters:[f,opp],arena:$('forgeArena').value,control:$('forgeControl').value,level:$('forgeLevel').value};}
 function forgeStart(retry=false){if(!retry){forgePrevious={foe:$('foe').value,arena:$('arena').value,style:$('style').value,fs:styles(),lv:[0,1].map(i=>$('lv'+i).value),names:NAME.slice(),rules:offlineRules};forgeActive=forgeSnapshot();}const c=forgeActive;if(!c)return;daily=null;tournament=null;$('foe').value=c.control;$('arena').value=c.arena;$('style').value='both';for(let i=0;i<2;i++){$('fs'+i).value=c.fighters[i].style;$('lv'+i).value=c.level;NAME[i]=c.fighters[i].name;}newFight();show(null);}
-function forgeExitFight(){if(!forgeActive)return false;forgeActive=null;const p=forgePrevious;forgePrevious=null;if(p){$('foe').value=p.foe;$('arena').value=p.arena;$('style').value=p.style;for(let i=0;i<2;i++){$('fs'+i).value=p.fs[i];$('lv'+i).value=p.lv[i];NAME[i]=p.names[i];}offlineRules=p.rules;}newFight();show('forge');return true;}
+function forgeExitFight(){if(!forgeActive)return false;forgeActive=null;const p=forgePrevious;forgePrevious=null;if(p){$('foe').value=p.foe;$('arena').value=p.arena;$('style').value=p.style;for(let i=0;i<2;i++){$('fs'+i).value=p.fs[i];$('lv'+i).value=p.lv[i];NAME[i]=p.names[i];}offlineRules=p.rules;}newFight();forgeSetPage('dossier');forgeDossierRefresh();show('forge');return true;}
 function forgeSceneRender(){
  const fdata=forgeCurrent();if(!fdata)return;
  if(!hub.forgePreview){const game=Sim.newGame('ring',[fdata.style,fdata.style]);const f=game.fighters[0];f.x=0;f.z=0;f.outfit=cleanOutfit(fdata.outfit);if(fdata.traits.includes('amputee'))f.arms='one';Sim.setBody(f,fdata.body);game.fighters[1].fell=true;hub.forgePreview=game;}
  const saved={G,fx,pools,headHurt};G=hub.forgePreview;fx={ropes:[],parts:[],trails:{},jolts:[],shake:0,punch:0};pools=[];headHurt=[0,0];
- try{const f=G.fighters[0];f.fx=Math.sin(forgeAngle);f.fz=Math.cos(forgeAngle);f.p=Sim.fitRig(f,Sim.rigStand(f),false,24);const panel=$('forge').firstElementChild.getBoundingClientRect(),w=cv.clientWidth,h=cv.clientHeight,mobile=w<=700,available=mobile?Math.max(.30,panel.top/Math.max(1,h)):.86,area=mobile?.92:Math.max(.35,1-panel.right/Math.max(1,w)),height=Math.max(...f.p.map(q=>q[1]))+.25*headScale(f)*fighterScale(f),width=Math.max(...f.p.map(q=>q[0]))-Math.min(...f.p.map(q=>q[0]))+.45,center=height*.5,aspect=Math.max(.25,w/h);
- if(forgePreviewSpan===null)forgePreviewSpan=Math.max(1.2,height*1.18,width*1.25*available/(aspect*area));
- const half=Math.max(.5,forgePreviewSpan/(2*available));setCamera([0,center+.42,6],[0,center,0],{ortho:half,x:mobile?0:Math.min(.65,panel.right/Math.max(1,w)),y:mobile?Math.max(0,1-available):0});gl.clearColor(...sky(),1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(true);scene();fighter(f.p,0,1,null);
+ try{const f=G.fighters[0];f.fx=Math.sin(forgeAngle);f.fz=Math.cos(forgeAngle);f.p=Sim.fitRig(f,Sim.rigStand(f),false,24);const panel=$('forgePreviewArea').getBoundingClientRect(),canvas=cv.getBoundingClientRect(),w=cv.clientWidth,h=cv.clientHeight,aspect=Math.max(.1,w/h);
+ const width=Math.max(1,panel.width),height=Math.max(1,panel.height),x=(panel.left+width/2-canvas.left)/Math.max(1,w)*2-1,y=1-(panel.top+height/2-canvas.top)/Math.max(1,h)*2;
+ const head=.31*headScale(f)*fighterScale(f),top=Math.max(...f.p.map(q=>q[1]))+head,bottom=Math.min(0,...f.p.map(q=>q[1]))-.08,center=(top+bottom)/2;
+ const extent=Math.max(...f.p.map(q=>Math.abs(q[0])))+head+.18,fitHalf=Math.max((top-bottom)*1.2/(2*height/h),extent*1.2/(aspect*width/w));
+ const half=Math.max(.35,fitHalf/forgeZoom);setCamera([0,center+.34,6],[0,center,0],{ortho:half,x,y});gl.clearColor(...sky(),1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(true);scene();fighter(f.p,0,1,null);
  }finally{({G,fx,pools,headHurt}=saved);}
 }
 function forgeStatsRefresh(){
@@ -4818,16 +5036,129 @@ function forgeRandomStats(){const stats=cleanForgeStats(null),keys=Object.keys(s
  while(forgeStatBudget(stats)>0){const a=keys.filter(k=>stats[k]<FORGE_STAT_DEFS[k].max);if(!a.length)break;stats[a[Math.floor(Math.random()*a.length)]]++;}return stats;}
 function forgeStatsInit(){const root=$('forgeStatFields');for(const [key,d] of Object.entries(FORGE_STAT_DEFS)){const row=document.createElement('div');row.className='forgeStatRow';const name=document.createElement('span');name.className='forgeStatName';name.textContent=d.label;name.title=d.desc;const base=document.createElement('small');base.className='forgeStatBase';base.textContent='Base '+d.base+d.unit+' · '+d.step+d.unit+'/pt';name.append(base);const minus=document.createElement('button'),plus=document.createElement('button'),value=document.createElement('output');minus.id='forgeStatDown_'+key;plus.id='forgeStatUp_'+key;value.id='forgeStatValue_'+key;minus.textContent='−';plus.textContent='+';minus.type=plus.type='button';minus.title='Decrease '+d.label+' · refund 1 point';plus.title='Increase '+d.label+' · costs 1 point';minus.setAttribute('aria-label','Decrease '+d.label);plus.setAttribute('aria-label','Increase '+d.label);minus.onclick=()=>forgeStatAdjust(key,-1);plus.onclick=()=>forgeStatAdjust(key,1);row.append(name,minus,value,plus);root.append(row);}
  $('forgeStatsReset').onclick=()=>{forgeCurrent().stats=cleanForgeStats(null);forgeStatsRefresh();forgeSave();};$('forgeStatsRandom').onclick=()=>{forgeCurrent().stats=forgeRandomStats();forgeStatsRefresh();forgeSave();};}
-function forgeTraitsRefresh(){const ids=forgeCurrent().traits,points=traitBudget(ids),badge=$('forgeTraitPoints');badge.textContent=points+' point'+(points===1?'':'s')+' left';badge.classList.toggle('spent',points===0);for(const [id,t] of Object.entries(ALL_FORGE_TRAITS)){const b=$('forgeTrait_'+id),selected=ids.includes(id),conflict=traitConflict(ids,id);b.classList.toggle('chosen',selected);b.setAttribute('aria-pressed',String(selected));b.disabled=selected?t.cost<0&&points+t.cost<0:conflict||t.cost>points;b.title=conflict?'Conflicts with '+TRAIT_OPPOSITES.find(p=>p.includes(id)&&p.some(x=>x!==id&&ids.includes(x))).filter(x=>x!==id).map(x=>ALL_FORGE_TRAITS[x].name).join(' / '):selected&&b.disabled?'Remove positive traits first to free enough points.':t.desc;}}
-function forgeTraitsInit(){for(const [id,t] of Object.entries(ALL_FORGE_TRAITS)){const root=$(t.cost<0?'forgeNegativeTraitFields':'forgeTraitFields'),b=document.createElement('button');b.type='button';b.id='forgeTrait_'+id;b.className='forgeTrait'+(t.cost<0?' negative':'');const head=document.createElement('span'),cost=document.createElement('strong'),desc=document.createElement('small');head.textContent=t.name;cost.textContent=(t.cost<0?'+':'−')+Math.abs(t.cost)+' pt';desc.textContent=t.desc;b.append(head,cost,desc);b.onclick=()=>{const ids=forgeCurrent().traits;if(ids.includes(id)){if(t.cost<0&&traitBudget(ids)+t.cost<0)return;ids.splice(ids.indexOf(id),1);}else if(!traitConflict(ids,id)&&traitBudget(ids)>=t.cost)ids.push(id);forgeTraitsRefresh();hub.forgePreview=null;forgeSave();};root.append(b);}$('forgeTraitsReset').onclick=()=>{forgeCurrent().traits=[];forgeTraitsRefresh();hub.forgePreview=null;forgeSave();};}
-function forgeInit(){
- forgeStatsInit();forgeTraitsInit();
- $('forgeZoomOut').onclick=()=>{forgePreviewSpan=Math.min(12,(forgePreviewSpan||3.1)*1.25);};$('forgeZoomIn').onclick=()=>{forgePreviewSpan=Math.max(.8,(forgePreviewSpan||3.1)/1.25);};$('forgeFit').onclick=()=>{forgePreviewSpan=null;};
- const host=$('forgeBodyFields');for(const [title,fields] of forgeGroups){const details=document.createElement('details');details.open=true;const summary=document.createElement('summary');summary.textContent=title;details.append(summary);for(const [key,label] of fields){const row=document.createElement('label');row.className='forgeField';const name=document.createElement('span');name.textContent=label;const el=document.createElement('input');el.type='range';el.id='forge_'+key;el.min=key==='height'?65:40;el.max=key==='height'?140:185;el.step='5';el.value='100';el.setAttribute('aria-label',label);const out=document.createElement('output');out.id='forge_value_'+key;out.textContent='100%';el.oninput=()=>forgeApply(key,Number(el.value)/100);row.append(name,el,out);details.append(row);}host.append(details);}
- $('forgeArena').replaceChildren(...DRAFT_ARENAS.map(a=>new Option(arenaLabel(a),a)));$('forgeMenu').onclick=forgeOpen;$('forgeBack').onclick=()=>{forgeSave();show('title');};$('forgeSlot').onchange=()=>{forgeIndex=Number($('forgeSlot').value);forgeRefresh();};$('forgeName').oninput=()=>{forgeCurrent().name=$('forgeName').value;forgeOptions();forgeSave();};$('forgeStyle').onchange=()=>{forgeCurrent().style=$('forgeStyle').value;hub.forgePreview=null;forgeSave();};$('forgeNew').onclick=()=>{if(forgeRoster.length>=40){$('forgeStatus').textContent='Maximum 40 fighters.';return;}forgeRoster.push(forgeClean({name:'Fighter '+(forgeRoster.length+1),outfit}));forgeIndex=forgeRoster.length-1;forgeRefresh();forgeSave();};$('forgeDelete').onclick=()=>{if(!confirm('Delete '+forgeCurrent().name+'?'))return;forgeRoster.splice(forgeIndex,1);if(!forgeRoster.length)forgeRoster.push(forgeClean({name:'Fighter 1',outfit}));forgeIndex=Math.min(forgeIndex,forgeRoster.length-1);forgeRefresh();forgeSave();};$('forgeReset').onclick=()=>{forgeCurrent().body=Sim.cleanBody(null);forgeRefresh();forgeSave();};$('forgeRandom').onclick=()=>{forgeCurrent().body=forgeRandomBody();forgeRefresh();forgeSave();};$('forgeMirror').onchange=()=>{if($('forgeMirror').checked){for(const k of Object.keys(forgeCurrent().body))if(k.endsWith('L'))forgeCurrent().body[k.slice(0,-1)+'R']=forgeCurrent().body[k];forgeRefresh();forgeSave();}else forgeMirrorUI();};$('forgeOutfit').onclick=()=>{forgeCurrent().outfit=cleanOutfit(outfit);hub.forgePreview=null;forgeSave();};$('forgeRotate').onclick=()=>{forgeAngle+=Math.PI/4;};$('forgeStart').onclick=()=>forgeStart();
+function forgeTraitsRefresh(){const ids=forgeCurrent().traits,points=traitBudget(ids),badge=$('forgeTraitPoints');badge.textContent=points+' point'+(points===1?'':'s')+' left';badge.classList.toggle('spent',points===0);for(const [id,t] of Object.entries(ALL_FORGE_TRAITS)){const b=$('forgeTrait_'+id),selected=ids.includes(id),conflict=traitConflict(ids,id);b.classList.toggle('chosen',selected);b.setAttribute('aria-pressed',String(selected));b.disabled=selected?t.cost<0&&points+t.cost<0:conflict||t.cost>points;b.title=conflict?'Conflicts with '+TRAIT_OPPOSITES.find(p=>p.includes(id)&&p.some(x=>x!==id&&ids.includes(x))).filter(x=>x!==id).map(x=>ALL_FORGE_TRAITS[x].name).join(' / '):selected&&b.disabled?'Remove positive traits first to free enough points.':t.desc;}forgeTraitStudioRefresh();}
+function forgeTraitsInit(){for(const [id,t] of Object.entries(ALL_FORGE_TRAITS)){const root=$(t.cost<0?'forgeNegativeTraitFields':'forgeTraitFields'),b=document.createElement('button');b.type='button';b.id='forgeTrait_'+id;b.className='forgeTrait'+(t.cost<0?' negative':'');const head=document.createElement('span'),cost=document.createElement('strong'),desc=document.createElement('small');head.textContent=t.name;cost.textContent=(t.cost<0?'+':'−')+Math.abs(t.cost)+' pt';desc.textContent=t.desc;b.append(head,cost,desc);b.onfocus=()=>forgeInspect(id);b.onclick=()=>{const ids=forgeCurrent().traits;if(ids.includes(id)){if(t.cost<0&&traitBudget(ids)+t.cost<0)return;ids.splice(ids.indexOf(id),1);}else if(!traitConflict(ids,id)&&traitBudget(ids)>=t.cost)ids.push(id);forgeInspectId=id;forgeTraitsRefresh();hub.forgePreview=null;forgeSave();};const row=document.createElement('div'),info=document.createElement('button');row.className='forgeTraitEntry';row.onpointerenter=()=>forgeInspect(id);info.type='button';info.className='forgeTraitInfo';info.textContent='i';info.setAttribute('aria-label','Details for '+t.name);info.onclick=info.onfocus=()=>forgeInspect(id);row.append(b,info);root.append(row);}$('forgeTraitsReset').onclick=()=>{forgeCurrent().traits=[];forgeInspectId=null;forgeTraitsRefresh();hub.forgePreview=null;forgeSave();};}
+// UI-only creation studio. Saved fighter data and combat calculations remain unchanged.
+let forgePage='dossier',forgeBodyTab='Frame',forgeWearTab='clothes',forgeInspectId=null,forgeZoom=1;
+const forgePageTitles={dossier:'Fighter dossier',identity:'Creation studio · Identity',appearance:'Creation studio · Appearance',body:'Creation studio · Body',stats:'Creation studio · Stats',traits:'Creation studio · Traits',fight:'Fight setup'};
+const forgeStyleDescriptions={kick:'A balanced style with punches, kicks and basic grappling.',box:'An arm-focused style with specialised punches and footwork, but no kicks.',wres:'A grappling style built around takedowns, throws and ground attacks.',tkd:'A kick-focused style with powerful, specialised leg attacks.',brawl:'A hard-hitting close-range style with unique strikes and knockback resistance.'};
+function forgeSetPage(page){
+ if(!Object.hasOwn(forgePageTitles,page))return;
+ forgePage=page;$('forgeStudio').dataset.page=page;$('forgePageLabel').textContent=forgePageTitles[page];
+ for(const p of document.querySelectorAll('#forge [data-forge-view]')){p.hidden=p.dataset.forgeView!==page;if(!p.hidden)p.scrollTop=0;}
+ for(const b of document.querySelectorAll('#forgeEditorNav [data-forge-page]'))b.setAttribute('aria-pressed',String(b.dataset.forgePage===page));
+ $('forgeEditorNav').hidden=page==='dossier'||page==='fight';$('forgeDossierBack').hidden=page==='dossier'||page==='fight';$('forgeFightOpen').hidden=page==='fight';$('forgeFightOpen').parentElement.hidden=page==='fight';
+ if(page==='traits')forgeFilterTraits();
+ if(page==='appearance')forgeWearSync();
+}
+function forgeSetBodyTab(tab){forgeBodyTab=tab;for(const b of document.querySelectorAll('#forge [data-forge-body]'))b.setAttribute('aria-pressed',String(b.dataset.forgeBody===tab));for(const el of $('forgeBodyFields').children){el.hidden=el.dataset.group!==tab;el.open=true;}}
+function forgeSetWearTab(tab){forgeWearTab=tab;for(const b of document.querySelectorAll('#forge [data-forge-wear]'))b.setAttribute('aria-pressed',String(b.dataset.forgeWear===tab));for(const [key,id] of Object.entries({clothes:'forgeClothes',colors:'forgeColors',extras:'forgeExtras'}))$(id).hidden=key!==tab;}
+function forgeRosterRefresh(){
+ const list=$('forgeRosterList');list.replaceChildren();$('forgeRosterCount').textContent=forgeRoster.length+'/40';
+ forgeRoster.forEach((f,i)=>{const b=document.createElement('button'),name=document.createElement('strong'),style=document.createElement('small');b.type='button';b.className='forgeRosterCard';b.setAttribute('aria-pressed',String(i===forgeIndex));name.textContent=f.name||'Unnamed fighter';style.textContent=(TOUR_STYLE[f.style]||f.style)+' · '+f.traits.length+' trait'+(f.traits.length===1?'':'s');b.append(name,style);b.onclick=()=>{forgeSelect(i);const next=list.children[i];if(next)next.focus({preventScroll:true});};list.append(b);});
+ $('forgeNew').disabled=forgeRoster.length>=40;
+ const active=list.children[forgeIndex];if(active&&list.clientHeight&&active.offsetTop+active.offsetHeight>list.scrollTop+list.clientHeight)active.scrollIntoView({block:'nearest'});
+}
+function forgeSelect(i){if(!Number.isInteger(i)||!forgeRoster[i])return;forgeIndex=i;forgeZoom=1;forgeInspectId=null;$('forgeMirror').checked=!Object.keys(forgeCurrent().body).some(k=>k.endsWith('L')&&forgeCurrent().body[k]!==forgeCurrent().body[k.slice(0,-1)+'R']);forgeRefresh();}
+function forgeDossierRefresh(){
+ const f=forgeCurrent();if(!f)return;
+ $('forgePreviewName').textContent=f.name||'Unnamed fighter';$('forgePreviewStyle').textContent=TOUR_STYLE[f.style]||f.style;
+ $('forgeDossierStyle').textContent=TOUR_STYLE[f.style]||f.style;$('forgeDossierSize').textContent=Math.round(f.body.height*100)+'%';
+ $('forgeStyleSummary').textContent=forgeStyleDescriptions[f.style]||'';
+ $('forgeDossierStatBudget').textContent=forgeStatBudget(f.stats)+' points left';$('forgeDossierTraitBudget').textContent=traitBudget(f.traits)+' points left';
+ const stats=$('forgeDossierStats');stats.replaceChildren();
+ for(const [key,d] of Object.entries(FORGE_STAT_DEFS)){
+  const row=document.createElement('div'),label=document.createElement('span'),value=document.createElement('strong'),track=document.createElement('div'),bar=document.createElement('i');row.className='forgeDossierStat';label.textContent=d.label;value.textContent=forgeStatValue(f.stats,key)+d.unit;track.className='forgeStatTrack';bar.className=f.stats[key]<0?'down':f.stats[key]>0?'up':'';
+  bar.style.width=(Math.max(0,(f.stats[key]-d.min)/(d.max-d.min))*100)+'%';track.append(bar);row.append(label,value,track);stats.append(row);
+ }
+ forgeChips($('forgeDossierTraits'),f.traits,false);
+}
+function forgeChips(root,ids,removable){
+ root.replaceChildren();if(!ids.length){const empty=document.createElement('span');empty.className='forgeQuiet';empty.textContent='No traits equipped';root.append(empty);return;}
+ for(const id of ids){const t=ALL_FORGE_TRAITS[id];if(!t)continue;const chip=document.createElement(removable?'button':'span');chip.className='forgeChip'+(t.cost<0?' negative':'');chip.textContent=t.name+(removable?' ×':'');chip.title=t.desc;
+  if(removable){chip.type='button';chip.disabled=t.cost<0&&traitBudget(ids)+t.cost<0;chip.setAttribute('aria-label','Unequip '+t.name);chip.onclick=()=>{forgeInspect(id);$('forgeTrait_'+id).click();};}
+  root.append(chip);
+ }
+}
+function forgeInspect(id){
+ const t=ALL_FORGE_TRAITS[id];forgeInspectId=t?id:null;
+ for(const b of document.querySelectorAll('#forge .forgeTrait'))b.dataset.inspected=String(b.id==='forgeTrait_'+forgeInspectId);
+ if(!t){$('forgeTraitDetailName').textContent='Trait details';$('forgeTraitDetailText').textContent='Hover over a trait or press its info button to see its effect.';$('forgeTraitDetailStatus').textContent='';return;}
+ const ids=forgeCurrent().traits,selected=ids.includes(id),points=traitBudget(ids),conflict=traitConflict(ids,id);
+ $('forgeTraitDetailName').textContent=t.name+' · '+(t.cost<0?'+':'−')+Math.abs(t.cost)+' pt';$('forgeTraitDetailText').textContent=t.desc;
+ $('forgeTraitDetailStatus').textContent=conflict?$('forgeTrait_'+id).title:selected&&t.cost<0&&points+t.cost<0?'Unequip a positive trait before removing this drawback.':selected?'Equipped':t.cost>points?'Not enough points':'';
+}
+function forgeFilterTraits(sort=false){
+ if(!forgeCurrent())return;
+ const q=$('forgeTraitSearch').value.trim().toLowerCase(),filter=$('forgeTraitFilter').value,order=$('forgeTraitSort').value,ids=forgeCurrent().traits;
+ const entries=Object.entries(ALL_FORGE_TRAITS).sort((a,b)=>order==='name'?a[1].name.localeCompare(b[1].name):(order==='high'?-1:1)*(Math.abs(a[1].cost)-Math.abs(b[1].cost))||a[1].name.localeCompare(b[1].name));
+ let positive=0,negative=0;
+ for(const [id,t] of entries){const b=$('forgeTrait_'+id);if(!b)continue;const row=b.parentElement,root=$(t.cost<0?'forgeNegativeTraitFields':'forgeTraitFields');
+  if(sort)root.append(row);
+  const matches=(!q||(t.name+' '+t.desc).toLowerCase().includes(q))&&(filter==='all'||filter==='selected'&&ids.includes(id)||filter==='available'&&!ids.includes(id)&&!b.disabled);
+  row.hidden=!matches;if(matches){if(t.cost<0)negative++;else positive++;}
+ }
+ $('forgePositiveCount').textContent=positive;$('forgeNegativeCount').textContent=negative;$('forgePositiveEmpty').hidden=positive!==0;$('forgeNegativeEmpty').hidden=negative!==0;
+}
+function forgeTraitStudioRefresh(){
+ const ids=forgeCurrent().traits;$('forgeTraitSelectedCount').textContent='('+ids.length+')';forgeChips($('forgeEquippedTraits'),ids,true);forgeFilterTraits();forgeInspect(forgeInspectId);
+ // Update roster summary without rebuilding controls or moving keyboard focus.
+ const row=$('forgeRosterList').children[forgeIndex];if(row)row.lastElementChild.textContent=(TOUR_STYLE[forgeCurrent().style]||forgeCurrent().style)+' · '+ids.length+' trait'+(ids.length===1?'':'s');
+}
+const forgeWearFields={head:'wardHead',face:'wardFace',shirt:'wardShirt',legs:'wardLegs',hands:'wardHands',shoes:'wardShoes',taunt1:'wardTaunt1',taunt2:'wardTaunt2'};
+const forgeWearLabels={head:'Headwear',face:'Face item',shirt:'Shirt',legs:'Legwear',hands:'Hands',shoes:'Footwear',taunt1:'Taunt 1',taunt2:'Taunt 2'};
+function forgeChangeWear(key,value){
+ const f=forgeCurrent(),o=f.outfit,old=o[key];o[key]=value;
+ if(key==='taunt1'||key==='taunt2'){const other=key==='taunt1'?'taunt2':'taunt1';if(o[key]===o[other])o[other]=old;}
+ if(key==='medal')o.medalTier=highestMedal(ownedMedals(),value);
+ f.outfit=cleanOutfit(o);hub.forgePreview=null;forgeWearSync();forgeSave();
+}
+function forgeWearInit(){
+ const label=(root,text,el)=>{const l=document.createElement('label');l.append(document.createTextNode(text),el);root.append(l);};
+ for(const [key,source] of Object.entries(forgeWearFields)){
+  const el=document.createElement('select');el.id='forgeWear_'+key;el.replaceChildren(...Array.from($(source).options,o=>new Option(o.text,o.value)));el.onchange=()=>forgeChangeWear(key,el.value);label($(key.startsWith('taunt')?'forgeExtras':'forgeClothes'),forgeWearLabels[key],el);
+ }
+ const medal=document.createElement('select');medal.id='forgeWear_medal';medal.onchange=()=>forgeChangeWear('medal',medal.value);label($('forgeExtras'),'Medal',medal);
+ const skin=document.createElement('input');skin.type='color';skin.id='forgeWear_skin';skin.oninput=()=>forgeChangeWear('skin',skin.value);label($('forgeColors'),'Skin',skin);
+ WARD_COLORS.forEach((key,i)=>{const wrap=document.createElement('span'),el=document.createElement('input'),auto=document.createElement('button');wrap.className='forgeColourControls';el.type='color';el.id='forgeWear_'+key;el.setAttribute('aria-label',wardLabels[i]+' colour');el.oninput=()=>forgeChangeWear(key,el.value);auto.id='forgeWearAuto_'+key;auto.type='button';auto.textContent='Auto';auto.onclick=()=>forgeChangeWear(key,'auto');wrap.append(el,auto);label($('forgeColors'),wardLabels[i]+' colour',wrap);});
+}
+function forgeAutoColor(o,key,i){
+ if(key==='headColor')return '#'+wardHeadDefault(o.head,GI[0]).map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('');
+ if(key==='faceColor')return {mask:'#80c2d1',monocle:'#d1a64c'}[o.face]||wardDefaults[i];
+ if(key==='shirtColor')return {leather:'#26272b',overalls:'#3b5e8a',hawaiian:'#28756d'}[o.shirt]||wardDefaults[i];
+ if(key==='shoeColor')return {trainers:'#c9cfca',boots:'#2e241f',sandals:'#573d24'}[o.shoes]||wardDefaults[i];
+ return wardDefaults[i];
+}
+function forgeWearSync(){
+ const f=forgeCurrent();if(!f)return;const o=f.outfit;
+ for(const key of Object.keys(forgeWearFields))$('forgeWear_'+key).value=o[key];
+ const medal=$('forgeWear_medal'),medals=ownedMedals();medal.replaceChildren(new Option('None','none'));
+ for(const style of Object.keys(MEDAL_STYLES)){const tier=highestMedal(medals,style);if(tier!=='none')medal.append(new Option(TOUR_TIERS[tier].name+' · '+TOUR_STYLE[style],style));}
+ if(o.medal!=='none'&&![...medal.options].some(op=>op.value===o.medal))medal.append(new Option('Saved medal · '+TOUR_STYLE[o.medal],o.medal));
+ medal.value=o.medal;$('forgeWear_skin').value=o.skin;
+ WARD_COLORS.forEach((key,i)=>{$('forgeWear_'+key).value=o[key]==='auto'?forgeAutoColor(o,key,i):o[key];$('forgeWearAuto_'+key).textContent=o[key]==='auto'?'Auto ✓':'Auto';});
+}
+function forgeStudioInit(){
+ for(const b of document.querySelectorAll('#forge [data-forge-page]'))b.onclick=()=>forgeSetPage(b.dataset.forgePage);
+ for(const b of document.querySelectorAll('#forge [data-forge-body]'))b.onclick=()=>forgeSetBodyTab(b.dataset.forgeBody);
+ for(const b of document.querySelectorAll('#forge [data-forge-wear]'))b.onclick=()=>forgeSetWearTab(b.dataset.forgeWear);
+ $('forgeTraitSearch').oninput=()=>forgeFilterTraits();$('forgeTraitFilter').onchange=()=>forgeFilterTraits();$('forgeTraitSort').onchange=()=>forgeFilterTraits(true);
+ forgeWearInit();forgeSetBodyTab(forgeBodyTab);forgeSetWearTab(forgeWearTab);forgeSetPage('dossier');
+ const a=$('forgePreviewArea');let pointer=null;
+ a.onpointerdown=e=>{if(pointer!==null||e.button!==0)return;pointer=e.pointerId;a.setPointerCapture(pointer);a.dataset.lastX=String(e.clientX);};
+ a.onpointermove=e=>{if(pointer!==e.pointerId)return;forgeAngle+=(e.clientX-Number(a.dataset.lastX))*.014;a.dataset.lastX=String(e.clientX);};
+ a.onpointerup=a.onpointercancel=a.onlostpointercapture=e=>{if(pointer===e.pointerId)pointer=null;};
+ a.onwheel=e=>{e.preventDefault();forgeZoom=Math.max(.6,Math.min(3,forgeZoom*(e.deltaY>0?.9:1.1)));};
 }
 
-function newFight(){profileOfflineMatch=!forgeActive&&!daily&&!tournament&&profile.uid&&$('foe').value==='cpu'?{uid:profile.uid,key:'offline_'+profileRandomId()}:null;gen++;thinking=null;wait=0;held=false;settle=false;live=null;drag=null;for(const el of document.querySelectorAll('.pop'))el.remove();cam.touched=false;cam.pitch=.2;resetFx();clearBlood();clearWounds();G=Sim.newGame($('arena').value,styles(),forgeActive?cleanRules():daily?daily.challenge.rules:tournament?tourRules(tournament.roster[tournament.index]):['cpu','human'].includes($('foe').value)?offlineRules:undefined,daily?dailyBossSeed(daily.challenge.date,'projectiles'):(Math.random()*4294967296)>>>0);G.fighters[0].outfit=resolveWardMedal(tournament?tournament.outfit:outfit);if(tournament){const o=tournament.roster[tournament.index];G.fighters[1].outfit=o.special==='mirror'?cleanOutfit(G.fighters[0].outfit):tourOutfit(o);Sim.configureSpecial(G,o.special);if(o.bossId){Sim.configureBoss(G.fighters[1],o.bossId);G.fighters[1].hp=G.fighters[1].hpMax||G.fighters[1].hp;}tourApplyHealth(G,tournament.difficulty,o);if(o.bossId==='maier')G.maierSeed=(Math.random()*0x100000000)>>>0;if(o.bossId==='kershaw')G.kershawSeed=(Math.random()*0x100000000)>>>0;if(o.bossId==='goldenliam'){if(tournament.difficulty==='testsubject')G.tourTestSubject=true;Sim.configureGolden(G,goldenPlan(G),o.outfit);}if(tournament.fightAssist)Sim.applyAssist(G,tournament.fightAssist);}if(daily){dailyConfigureEncounter(G,daily.challenge,NAME[0]);if(daily.assist)Sim.applyAssist(G,daily.assist);}if($('foe').value==='human'){try{const slot=wardP2;if(['0','1','2','3'].includes(slot))G.fighters[1].outfit=resolveWardMedal(slots[+slot]);}catch(e){}}if(forgeActive){G.forge=true;G.draftRng=G.matchSeed>>>0;G.fighters.forEach((f,i)=>{const c=forgeActive.fighters[i];f.outfit=cleanOutfit(c.outfit);Sim.setBody(f,c.body);Sim.applyForgeStats(f,c.stats);});Sim.applyForgeTraits(G,forgeActive.fighters.map(c=>c.traits));}if(practice())G.practice={freeStamina:endless};history=[];orders=[null,null];message='';live=null;limb='rh';tool='strike';cam.yaw=0;beginPlanning(0)}
+function forgeInit(){
+ forgeStatsInit();forgeTraitsInit();
+ $('forgeZoomOut').onclick=()=>{forgeZoom=Math.max(.6,forgeZoom*.8);};$('forgeZoomIn').onclick=()=>{forgeZoom=Math.min(3,forgeZoom*1.25);};$('forgeFit').onclick=()=>{forgeZoom=1;};
+ const host=$('forgeBodyFields');for(const [title,fields] of forgeGroups){const details=document.createElement('details');details.open=true;details.dataset.group=title;const summary=document.createElement('summary');summary.textContent=title;details.append(summary);for(const [key,label] of fields){const row=document.createElement('label');row.className='forgeField';const name=document.createElement('span');name.textContent=label;const el=document.createElement('input');el.type='range';el.id='forge_'+key;el.min=key==='height'?65:40;el.max=key==='height'?140:185;el.step='5';el.value='100';el.setAttribute('aria-label',label);const out=document.createElement('output');out.id='forge_value_'+key;out.textContent='100%';el.oninput=()=>forgeApply(key,Number(el.value)/100);row.append(name,el,out);details.append(row);}host.append(details);}
+ $('forgeArena').replaceChildren(...DRAFT_ARENAS.map(a=>new Option(arenaLabel(a),a)));$('forgeMenu').onclick=forgeOpen;$('forgeBack').onclick=()=>{forgeSave();show('title');};$('forgeSlot').onchange=()=>forgeSelect(Number($('forgeSlot').value));$('forgeName').oninput=()=>{forgeCurrent().name=$('forgeName').value;forgeOptions();forgeSave();};$('forgeStyle').onchange=()=>{forgeCurrent().style=$('forgeStyle').value;hub.forgePreview=null;forgeRosterRefresh();forgeSave();};$('forgeNew').onclick=()=>{if(forgeRoster.length>=40){$('forgeStatus').textContent='Maximum 40 fighters.';return;}forgeRoster.push(forgeClean({name:'Fighter '+(forgeRoster.length+1),outfit}));forgeSelect(forgeRoster.length-1);forgeSetPage('identity');forgeSave();};$('forgeDelete').onclick=()=>{if(!confirm('Delete '+forgeCurrent().name+'?'))return;forgeRoster.splice(forgeIndex,1);if(!forgeRoster.length)forgeRoster.push(forgeClean({name:'Fighter 1',outfit}));forgeSelect(Math.min(forgeIndex,forgeRoster.length-1));forgeSetPage('dossier');forgeSave();};$('forgeReset').onclick=()=>{forgeCurrent().body=Sim.cleanBody(null);forgeRefresh();forgeSave();};$('forgeRandom').onclick=()=>{forgeCurrent().body=forgeRandomBody();forgeRefresh();forgeSave();};$('forgeMirror').onchange=()=>{if($('forgeMirror').checked){for(const k of Object.keys(forgeCurrent().body))if(k.endsWith('L'))forgeCurrent().body[k.slice(0,-1)+'R']=forgeCurrent().body[k];forgeRefresh();forgeSave();}else forgeMirrorUI();};$('forgeOutfit').onclick=()=>{forgeCurrent().outfit=resolveWardMedal(outfit);hub.forgePreview=null;forgeWearSync();forgeSave();};$('forgeRotate').onclick=()=>{forgeAngle+=Math.PI/4;};$('forgeStart').onclick=()=>forgeStart();forgeStudioInit();
+}
+
+function newFight(){profileOfflineMatch=!forgeActive&&!daily&&!tournament&&profile.uid&&$('foe').value==='cpu'?{uid:profile.uid,key:'offline_'+profileRandomId()}:null;gen++;thinking=null;wait=0;held=false;settle=false;live=null;drag=null;for(const el of document.querySelectorAll('.pop'))el.remove();cam.touched=false;cam.pitch=.2;resetFx();clearBlood();clearWounds();G=Sim.newGame($('arena').value,styles(),forgeActive?cleanRules():daily?daily.challenge.rules:tournament?tourRules(tournament.roster[tournament.index]):['cpu','human'].includes($('foe').value)?offlineRules:undefined,daily?dailyBossSeed(daily.challenge.date,'projectiles'):(Math.random()*4294967296)>>>0);G.fighters[0].outfit=resolveWardMedal(tournament?tournament.outfit:outfit);if(tournament){const o=tournament.roster[tournament.index];G.fighters[1].outfit=o.special==='mirror'?cleanOutfit(G.fighters[0].outfit):tourOutfit(o);Sim.configureSpecial(G,o.special);if(o.bossId){Sim.configureBoss(G.fighters[1],o.bossId);G.fighters[1].hp=G.fighters[1].hpMax||G.fighters[1].hp;}tourApplyHealth(G,tournament.difficulty,o);if(o.bossId==='maier')G.maierSeed=(Math.random()*0x100000000)>>>0;if(o.bossId==='kershaw')G.kershawSeed=(Math.random()*0x100000000)>>>0;if(o.bossId==='goldenliam'){if(tournament.difficulty==='testsubject')G.tourTestSubject=true;Sim.configureGolden(G,goldenPlan(G),o.outfit);}if(tournament.fightAssist)Sim.applyAssist(G,tournament.fightAssist);}if(daily){dailyConfigureEncounter(G,daily.challenge,NAME[0]);if(daily.assist)Sim.applyAssist(G,daily.assist);}if($('foe').value==='human'){try{const slot=wardP2;if(['0','1','2','3'].includes(slot))G.fighters[1].outfit=resolveWardMedal(slots[+slot]);}catch(e){}}if(forgeActive)setupForgeGame(G,forgeActive.fighters,{control:forgeActive.control==='watch'?'ai':'manual',level:forgeActive.level});if(practice())G.practice={freeStamina:endless};history=[];orders=[null,null];message='';live=null;limb='rh';tool='strike';cam.yaw=0;beginPlanning(0)}
 
 // ---- practice ----
 let endless=false;
@@ -4938,8 +5269,8 @@ function cpuOrders(){ return dummyOrders() }
 
 // the computer thinks a little at a time, between frames, so the screen never freezes
 let thinking=null;
-function consider(sides,done){
- thinking={sides:sides.slice(),jobs:sides.map(i=>AI.think(G,i,level(i))),out:{},done,gen};
+function consider(sides,done,random=null){
+ thinking={sides:sides.slice(),jobs:sides.map(i=>AI.think(G,i,level(i),random?random(i):undefined)),out:{},done,gen};
  phase='think'; ghost=null; refresh();
 }
 function thinkSlice(){
@@ -4958,12 +5289,17 @@ let held=false, pace=1, wait=0;
 function watchStep(dt){
  if(!watching()||phase!=='plan'||paused()||held||G.over)return;
  wait+=dt; if(wait<(history.length?.9:1.4)/pace)return;
- wait=0; consider([0,1],o=>play([o[0],o[1]]));
+ wait=0;
+ if(net.active){
+  if(!G.forge||G.forgeSettings.control!=='ai'||net.submitted||net.transition||net.room?.match?.finished)return;
+  const ref=net.ref,epoch=net.epoch,round=net.round,turn=net.turn,slot=net.slot;
+  consider([slot],o=>{if(!onlineRound(ref,epoch,round)||net.turn!==turn||net.finishedRound===round||net.transition)return;submitOnlineOrder(o[slot]);},i=>forgeRandomForTurn(G,i,turn));
+ }else consider([0,1],o=>play([o[0],o[1]]));
 }
 function watchButtons(){
- $('hold').textContent=held?'Carry on':'Hold';
+ $('hold').textContent=held?'Carry on':net.active&&G.forge?'Hold next turn':'Hold';
  $('pace').textContent='Speed '+pace+'×';
- $('wstatus').textContent=phase==='think'?'Thinking…':held&&phase==='plan'?'Held':phase==='replay'?'Replay':'';
+ $('wstatus').textContent=phase==='think'?'Thinking…':phase==='waiting'&&net.active?'Waiting for other fighter…':held&&phase==='plan'?'Held':phase==='replay'?'Replay':net.active&&G.forge?'Online Forge · AI':'';
 }
 
 function lockIn(){
@@ -4980,16 +5316,22 @@ function lockIn(){
  if(practice()) return play([orders[0],cpuOrders()]);
  if(cpu()&&manualOrder())play([orders[0],clone(manualOrder())]);else if(cpu()) consider([1],o=>play([orders[0],o[1]])); else play([orders[0],orders[1]]);
 }
+function onlineNextTurn(){
+ net.turn++;net.submitted=false;net.playingTurn=null;
+ if(net.slot===0){saveOnlineSnapshot(false);beginPlanning(net.slot);consumeOnlineOrders();}
+ else if(G.forge){phase='waiting';refresh();net.syncMatch?.(net.room?.match);consumeOnlineOrders();}
+ else{beginPlanning(net.slot);consumeOnlineOrders();}
+}
 function play(o){
  const can=Sim.specials(G,0), s=o[0].special;
  turnFlags={finish:!!s&&can.ground.includes(s), floor:!!can.floor.length&&!!s&&s!=='up', slam:Object.values(o[0].limbs).some(l=>l.type==='slam')};
- history.push(clone(o));phase='play';ghost=null;message='';Sim.startTurn(G,o);if(tournament&&G.gunResult&&!tournament.resolved){G.over={winner:1-G.gunResult.victim,reason:'loadedGun'};tourFinish();G.over=null;}seen=0;acc=0;resetTurnFx();if(!G.run&&!G.over&&o.some(x=>x?.assist==='defibrillator')){popups();if(net.active){net.turn++;net.submitted=false;net.playingTurn=null;if(net.slot===0)saveOnlineSnapshot(false);beginPlanning(net.slot);consumeOnlineOrders();}else beginPlanning(0);return;}refresh()}
+ history.push(clone(o));phase='play';ghost=null;message='';Sim.startTurn(G,o);if(tournament&&G.gunResult&&!tournament.resolved){G.over={winner:1-G.gunResult.victim,reason:'loadedGun'};tourFinish();G.over=null;}seen=0;acc=0;resetTurnFx();if(!G.run&&!G.over&&o.some(x=>x?.assist==='defibrillator')){popups();if(net.active)onlineNextTurn();else beginPlanning(0);return;}refresh()}
 function afterTurn(){
  if(phase==='replay'){replayAfterTurn();return;}
  if(tutorial){tutorialAfterTurn();return;}
  noteTries();
- if(G.over){phase='over';const fell=G.fighters.map(f=>f.fell); message=G.over.reason==='kellyHat'?NAME[G.over.winner]+' wins by Kelly’s Hat':G.over.reason==='farewell'?(NAME[G.over.winner]||'Draw')+' wins by Farewell':G.over.reason==='apologetic'?NAME[G.over.winner]+' wins by Apologetic':fell[0]&&fell[1]?'Both went over: a draw':fell.some(x=>x)&&G.over.winner>=0?NAME[G.over.winner]+' wins: '+NAME[1-G.over.winner]+' fell':G.over.winner<0?(G.fighters.some(f=>f.ko)?'Double knockout':'Draw'):NAME[G.over.winner]+(G.fighters.some(f=>f.ko)?' wins by knockout':' wins');if(net.active){net.finishedRound=net.round;if(net.slot===0)saveOnlineSnapshot(true);}if(daily)dailyFinish();else if(tournament)tourFinish();else if(!net.active)profileRecordOffline();refresh();return}
- if(net.active){net.turn++;net.submitted=false;net.playingTurn=null;if(net.slot===0)saveOnlineSnapshot(false);beginPlanning(net.slot);consumeOnlineOrders();return}
+ if(G.over){if(net.active&&G.forge&&net.slot===1){phase='waiting';refresh();net.syncMatch?.(net.room?.match);return;}phase='over';const fell=G.fighters.map(f=>f.fell); message=G.over.reason==='kellyHat'?NAME[G.over.winner]+' wins by Kelly’s Hat':G.over.reason==='farewell'?(NAME[G.over.winner]||'Draw')+' wins by Farewell':G.over.reason==='apologetic'?NAME[G.over.winner]+' wins by Apologetic':fell[0]&&fell[1]?'Both went over: a draw':fell.some(x=>x)&&G.over.winner>=0?NAME[G.over.winner]+' wins: '+NAME[1-G.over.winner]+' fell':G.over.winner<0?(G.fighters.some(f=>f.ko)?'Double knockout':'Draw'):NAME[G.over.winner]+(G.fighters.some(f=>f.ko)?' wins by knockout':' wins');if(net.active){net.finishedRound=net.round;if(net.slot===0)saveOnlineSnapshot(true);}if(daily)dailyFinish();else if(tournament)tourFinish();else if(!net.active)profileRecordOffline();refresh();return}
+ if(net.active){onlineNextTurn();return}
  if(alt()){const next=1-planner; if(next===1&&cpu()){planner=1;if(practice())play([blank(0),cpuOrders()]);else consider([1],o=>play([blank(0),o[1]]));return} beginPlanning(next)} else beginPlanning(0);
 }
 let replayCtl=null;
@@ -5003,6 +5345,7 @@ function replayRestoreVisual(v){
  restoreBlood(blood);drops=clone(v.drops);splats=clone(v.splats);restoreWounds(v.wounds);
 }
 function replayInitial(original){
+ if(original.forge&&original.forgeBuilds){return setupForgeGame(Sim.newGame(original.arena,original.forgeBuilds.map(f=>f.style),original.baseRules||original.rules,original.matchSeed??0),original.forgeBuilds,original.forgeSettings);}
  const g=Sim.newGame(original.arena,original.fighters.map((f,i)=>i===1&&original.golden?'kick':f.style),original.baseRules||original.rules,original.matchSeed??original.projectileSeed??0);
  g.fighters.forEach((f,i)=>{f.outfit=cleanOutfit(original.fighters[i]?.outfit);});if(!original.golden)Sim.configureSpecial(g,original.tourSpecial);
  if(original.fighters[1].bossId){if(original.dailyVersion)dailyApplyBoss(g,original.fighters[1].bossId);else{const f=g.fighters[1];Sim.configureBoss(f,original.fighters[1].bossId);f.hp=f.hpMax||100;}}if(original.dailyVersion)g.dailyVersion=original.dailyVersion;if(original.maierSeed!==undefined)g.maierSeed=original.maierSeed;if(original.kershawSeed!==undefined)g.kershawSeed=original.kershawSeed;
@@ -5332,7 +5675,7 @@ const GRIPACTS=[['hold','Hold'],['pull','Pull in'],['throw','Throw'],['slam','Sl
 const TARGETS=[[0,'Head'],[1,'Chest'],[2,'Hips'],[6,'Shoulder'],[10,'Front leg']];
 const MOVES=[['hold','Stay'],['in','Step in'],['out','Step back'],['left','Circle left'],['right','Circle right'],['duck','Duck'],['break','Break free']];
 function buttons(el,list,on){el.replaceChildren(...list.map(([v,label,pressed,disabled])=>{const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',!!pressed);b.disabled=!!disabled;if(v==='techThrow'){b.classList.add('techThrowAction');b.title=disabled?'Tech Throw unavailable — check cooldown and grip status':'Grab and throw immediately · 12 stamina · 8-turn cooldown';}b.onclick=()=>on(v);return b}))}
-function renderManual(){const el=$('manualPreview'),o=phase==='plan'?(G.draft&&draftManualViewer(G)===planner?restoreFirebaseArrays(net.room?.turns?.[net.round]?.[net.turn]?.[1-planner]):planner===0?manualOrder():null):null;el.hidden=!o;if(!o){el.textContent='';return;}
+function renderManual(){const el=$('manualPreview'),o=phase==='plan'?((G.draft||G.forge&&net.active)&&draftManualViewer(G)===planner?restoreFirebaseArrays(net.room?.turns?.[net.round]?.[net.turn]?.[1-planner]):planner===0?manualOrder():null):null;el.hidden=!o;if(!o){el.textContent='';return;}
  const a=[];
  if(o.env)a.push((({...BAR_LABELS,pickup:'Pick up crate',throw:'Throw crate',drop:'Drop crate'})[o.env]||o.env)+(o.env==='throw'?' · '+(o.envPart===0?'Head':'Body'):''));
  else if(o.special)a.push((SPECIAL[o.special]||o.special)+(o.part!=null?' · '+(PARTNAME[o.part]||''):'')+(o.dir?' · '+dirName(o.dir):''));
@@ -5342,7 +5685,7 @@ function renderManual(){const el=$('manualPreview'),o=phase==='plan'?(G.draft&&d
  el.textContent='TRAINING MANUAL · '+NAME[1-planner]+' — '+(a.length?a.join(' / '):'Guard / rest');}
 const brainTextNodes=new Map();let brainObserver=null;
 function brainGibberish(text){return text.replace(/[A-Za-z0-9]/g,(c,i)=>{const base=/[0-9]/.test(c)?48:c===c.toUpperCase()?65:97,mod=base===48?10:26;return String.fromCharCode(base+(c.charCodeAt(0)-base+7+i*3)%mod);});}
-function brainTextSync(){const active=!!(forgeActive&&G?.forge&&!watching()&&traitHas(G.fighters[0],'braindamage')&&!G.over&& !$('app').classList.contains('menu'));if(!active){if(brainObserver){brainObserver.disconnect();brainObserver=null;}for(const [node,state] of brainTextNodes)if(node.isConnected&&node.data===state.scrambled)node.data=state.original;brainTextNodes.clear();return;}
+function brainTextSync(){const active=!!(G?.forge&&!watching()&&traitHas(G.fighters[net.active?net.slot:0],'braindamage')&&!G.over&& !$('app').classList.contains('menu'));if(!active){if(brainObserver){brainObserver.disconnect();brainObserver=null;}for(const [node,state] of brainTextNodes)if(node.isConnected&&node.data===state.scrambled)node.data=state.original;brainTextNodes.clear();return;}
  for(const root of [$('hud'),$('stage'),$('pad')]){const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;while(node=walk.nextNode()){if(!node.data.trim())continue;const prev=brainTextNodes.get(node);if(prev&&node.data===prev.scrambled)continue;const original=node.data,scrambled=brainGibberish(original);brainTextNodes.set(node,{original,scrambled});if(original!==scrambled)node.data=scrambled;}}
  for(const node of brainTextNodes.keys())if(!node.isConnected)brainTextNodes.delete(node);
  if(!brainObserver){brainObserver=new MutationObserver(()=>brainTextSync());for(const root of [$('hud'),$('stage'),$('pad')])brainObserver.observe(root,{childList:true,characterData:true,subtree:true});}
@@ -5407,8 +5750,8 @@ function refresh(){
  $('go').disabled=phase==='replay'||(!planning&&!G.over); $('go').classList.toggle('long',$('go').textContent.length>6);
  $('trainbtn').hidden=!practice(); $('replay').hidden=practice();
  $('replay').disabled=practice()||!history.length||phase==='play'||phase==='replay'||phase==='think';
- $('n1').textContent=G.golden?(G.golden.phase==='spectral'?G.golden.plan[G.golden.defeated].name:'Golden Liam'):daily?daily.challenge.opponent.name:(net.active||tournament)?NAME[1]:practice()?'DUMMY':cpu()?'AO (CPU)':'AO';
- $('n0').textContent=(net.active||tournament)?NAME[0]:watching()?'AKA (CPU)':'AKA';
+ $('n1').textContent=G.golden?(G.golden.phase==='spectral'?G.golden.plan[G.golden.defeated].name:'Golden Liam'):daily?daily.challenge.opponent.name:(net.active||tournament||G.forge)?NAME[1]:practice()?'DUMMY':cpu()?'AO (CPU)':'AO';
+ $('n0').textContent=(net.active||tournament||G.forge)?NAME[0]:watching()?'AKA (CPU)':'AKA';
  G.fighters.forEach((f,i)=>$('y'+i).textContent=Sim.STYLES[f.style].name+(watching()||cpu()&&!practice()&&i===1?' · '+(f.thinliam?thinLiamLevelLabel(level(i)):AI.LEVELS[level(i)]):''));
  $('app').classList.toggle('watching',watching());
  watchButtons();
@@ -5419,7 +5762,7 @@ function refresh(){
  let say='', hint='';
  if(phase==='over')say=message;
  else if(phase==='replay')say='Replay';
- else if(watching())say=`Turn ${G.turn}`;
+ else if(watching())say=net.active&&phase==='waiting'?'Waiting for the other fighter…':`Turn ${G.turn}`;
  else if(phase==='think')say='Turn locked — opponent is thinking…';
  else if(phase==='waiting')say='Turn locked — waiting for opponent…';
  else if(planning){
@@ -8394,17 +8737,17 @@ function hubImpact(e){
 }
 const bus={game:null,keys:['',''],acc:0,seen:['',''],pending:[null,null]};
 function busRender(dt){
- const players=net.room.players, signature=net.code+':'+[0,1].map(i=>validStyle(players[i]?.style)).join(':');
- if(!bus.game||bus.signature!==signature){bus.signature=signature;bus.game=Sim.newGame('alley',[0,1].map(i=>validStyle(players[i]?.style)));bus.game.props=[];bus.game.menuDemo=true;bus.game.practice={freeStamina:true};bus.acc=0;bus.pending=[null,null];bus.game.fighters.forEach((f,i)=>{f.x=i? .92:-.92;f.z=0;f.fx=i?-.18:.18;f.fz= Math.sqrt(1-f.fx*f.fx);f.p=Sim.STYLES[f.style].stand.map(l=>Sim.toWorld(f,l));});}
+ const players=net.room.players,forge=forgeMode(net.room),builds=[0,1].map(i=>forge?forgeRoomFighter(players[i]):null),styles=[0,1].map(i=>builds[i]?.style||validStyle(players[i]?.style)),signature=net.code+':'+JSON.stringify([forge,styles,builds]);
+ if(!bus.game||bus.signature!==signature){bus.signature=signature;bus.game=Sim.newGame('alley',styles);bus.game.props=[];bus.game.menuDemo=true;bus.game.practice={freeStamina:true};bus.acc=0;bus.pending=[null,null];bus.game.fighters.forEach((f,i)=>{f.x=i? .92:-.92;f.z=0;f.fx=i?-.18:.18;f.fz= Math.sqrt(1-f.fx*f.fx);if(builds[i]){if(builds[i].traits.includes('amputee'))f.arms='one';Sim.setBody(f,builds[i].body);}else f.p=Sim.STYLES[f.style].stand.map(l=>Sim.toWorld(f,l));});}
  const old=G,oldH=headHurt;G=bus.game;headHurt=[0,0];
  try{
- G.fighters.forEach((f,i)=>{const p=players[i];f.outfit=cleanOutfit(p?.outfit);const ev=p?.lobbyTaunt;if(ev?.id&&bus.seen[i]!==ev.id){bus.seen[i]=ev.id;if([f.outfit.taunt1,f.outfit.taunt2].includes(ev.key)&&Date.now()-(ev.at||0)<10000)bus.pending[i]=ev.key;}});
+ G.fighters.forEach((f,i)=>{const p=players[i];f.outfit=cleanOutfit(builds[i]?.outfit||p?.outfit);const ev=p?.lobbyTaunt;if(ev?.id&&bus.seen[i]!==ev.id){bus.seen[i]=ev.id;if([f.outfit.taunt1,f.outfit.taunt2].includes(ev.key)&&Date.now()-(ev.at||0)<10000)bus.pending[i]=ev.key;}});
  bus.acc+=dt/Sim.DT;while(bus.acc>=1){bus.acc--;if(!G.run){const orders=G.fighters.map((f,i)=>{const o=Sim.defaultOrders();if(bus.pending[i])o.taunt=bus.pending[i];bus.pending[i]=null;return o});Sim.startTurn(G,orders);}if(!Sim.tick(G)){G.run=null;G.after=false;G.over=null;}G.events=[];}
  const mobile=W/H<1.05;const eye=mobile?[0,1.85,5.5]:[-2.5,1.9,5.5],target=mobile?[0,1.1,0]:[-1.65,1.1,0];setCamera(eye,target);stepWeather(dt,1);
  gl.clearColor(...sky(),1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(true);
  busScenery();
  G.fighters.forEach((f,i)=>fighter(f.p,i,1,null));drawWeather();
- const labels=$('busLabels');labels.hidden=false;G.fighters.forEach((f,i)=>{const [x,y,d]=project(add(f.p[0],[0,.30,0]));const el=labels.children[i];el.textContent=String(players[i]?.name||'Player').slice(0,18);el.style.left=x+'px';el.style.top=y+'px';el.style.display=d>0?'block':'none';});
+ const labels=$('busLabels');labels.hidden=false;G.fighters.forEach((f,i)=>{const [x,y,d]=project(add(f.p[0],[0,.30,0]));const el=labels.children[i];el.textContent=String(builds[i]?.name||players[i]?.name||'Player').slice(0,24);el.style.left=x+'px';el.style.top=y+'px';el.style.display=d>0?'block':'none';});
  }finally{G=old;headHurt=oldH;}
 }
 function tourSceneRender(dt){
@@ -8617,7 +8960,7 @@ function show(name){
  for(const id of ['title','select','pause','training','online','wardrobe','settings','profile','tournament','changelog','tutorialSelect','daily','draft','forge'])$(id).hidden=id!==name;
  $('app').classList.toggle('menu',name==='title'||name==='select'||name==='online'||name==='wardrobe'||name==='settings'||name==='profile'||name==='tournament'||name==='changelog'||name==='tutorialSelect'||name==='daily'||name==='draft'||name==='forge');
  syncInert();
- if(name==='pause')$('pauseMeta').textContent=arenaLabel(G.arena)+' · Turn '+Math.min(G.turn,matchTurnLimit(G))+' / '+matchTurnLimit(G)+(net.active?' · Online menu':'');
+ if(name==='pause')$('pauseMeta').textContent=(G.forge?'Fighter Forge · ':'')+arenaLabel(G.arena)+' · Turn '+Math.min(G.turn,matchTurnLimit(G))+' / '+matchTurnLimit(G)+(net.active?' · Online menu':'');
  $('replay').disabled=practice()||!history.length||['play','replay','think'].includes(phase);for(const id of ['new','how2','change'])$(id).hidden=(net.active&&net.slot!==0)||(!!tournament&&id!=='how2');$('rarena').hidden=net.active&&net.slot!==0;if(forgeActive)$('change').hidden=true;if(daily){$('change').hidden=true;$('new').hidden=true;}if(tutorial){$('change').hidden=true;$('new').hidden=false;} $('new').textContent=tutorial?'Restart lesson':'Restart fight';
  showResults();replayControls();brainTextSync();
 }
@@ -8644,7 +8987,7 @@ function showResults(){
   $('rmsg').textContent=net.active&&net.rematchPending===net.round?'Rematch requested…':winner<0?'Neither fighter wins':NAME[winner]+' WINS!';
   $('results').style.setProperty('--winColor',winner===0?'#ff8777':winner===1?'#81b2ff':'#e9c16c');
   $('resultMeta').textContent=[arenaLabel(G.arena),'Turn '+Math.min(matchTurnLimit(G),Math.max(1,G.turn-1)),tournament?.sandboxPractice?tourCaption():tournament?(tournament.status==='won'?'Tournament won':tournament.status==='lost'?'Tournament defeated':tournament.outcome==='draw'?'Retry this opponent':'Next opponent awaits')+' · '+tourCaption():''].filter(Boolean).join(' · ');
-  if(G.draft){$('resultMeta').textContent+=' · '+draftScoreText(G.draft,G.over);if(draftFinal(G)){$('rbig').textContent='SERIES WON!';$('rmsg').textContent=NAME[winner]+' WINS THE DRAFT!';}}
+  if(G.forge)$('resultMeta').textContent+=' · Fighter Forge'+(net.active?' · '+forgeModeName(G.forgeSettings):'');if(G.draft){$('resultMeta').textContent+=' · '+draftScoreText(G.draft,G.over);if(draftFinal(G)){$('rbig').textContent='SERIES WON!';$('rmsg').textContent=NAME[winner]+' WINS THE DRAFT!';}}
   if(daily?.result){const first=dailyRecord(daily.challenge.date,daily.owner);$('resultMeta').textContent+=' · Daily score '+daily.result.score+' · First score '+(first?.score??daily.result.score);}$('watch').disabled=!history.length;$('ko').hidden=true;$('brk').hidden=true;
   if(!victoryView||victoryView.game!==G||wasHidden){victoryView={game:G,at:performance.now()};closeMatchStats();}
  }else{closeMatchStats();victoryView=null;}
@@ -8760,7 +9103,7 @@ function profileAddResult(current,key,event){if(!current)return undefined;curren
 function profileQueueResult(key,event){if(!profile.uid||!event)return;const uid=profile.uid;const queue={...profileQueueRead(uid),...profileMemoryQueue[uid],[key]:event};profileMemoryQueue[uid]=queue;profileQueueWrite(uid,queue);profileFlushStats().catch(profileFail);}
 async function profileFlushStats(){if(profile.statsWrite){await profile.statsWrite;return profileFlushStats();}if(!profile.uid||!profile.ref)return;const uid=profile.uid,ref=profile.ref,queue={...profileQueueRead(uid),...profileMemoryQueue[uid]};if(!Object.keys(queue).length)return;profile.statsWrite=(async()=>{for(const [key,event] of Object.entries(queue)){const result=await ref.transaction(current=>profileAddResult(current,key,event));if(!result.committed)throw new Error('Match statistics could not be saved.');const rest={...profileQueueRead(uid),...profileMemoryQueue[uid]};delete rest[key];profileMemoryQueue[uid]=rest;profileQueueWrite(uid,rest);}})();try{await profile.statsWrite;}finally{profile.statsWrite=null;}if(Object.keys(profileMemoryQueue[uid]||{}).length)return profileFlushStats();}
 function profileRecordOffline(){const m=profileOfflineMatch;if(m&&m.uid===profile.uid&&$('foe').value==='cpu')profileQueueResult(m.key,profileResult(G,0,'computer'));}
-function profileRecordOnline(match){if(!profile.uid||!match.profileMatchId||match.profileUids?.[net.slot]!==profile.uid||!match.finished)return;profileQueueResult('online_'+match.profileMatchId,profileResult(match.snapshot,net.slot,'online'));}
+function profileRecordOnline(match){if(match.snapshot?.forge)return;if(!profile.uid||!match.profileMatchId||match.profileUids?.[net.slot]!==profile.uid||!match.finished)return;profileQueueResult('online_'+match.profileMatchId,profileResult(match.snapshot,net.slot,'online'));}
 $('profileMenu').onclick=()=>{show('profile');profileRender();if(profile.uid){profileFlushWard().catch(profileFail);profileFlushStats().catch(profileFail);}};
 $('profileLogin').onclick=()=>profileLogin(false);$('profileRegister').onclick=()=>profileLogin(true);$('profileLogout').onclick=profileLogout;$('profileBack').onclick=$('profileGuest').onclick=()=>{if(!profile.busy)show('title');};$('profileRetry').onclick=async()=>{try{await profileFlushWard();await profileFlushStats();profileStatus('Profile synced.');}catch(e){profileFail(e);}};
 window.addEventListener('online',()=>{profileFlushWard().catch(profileFail);profileFlushStats().catch(profileFail);});
@@ -8791,10 +9134,11 @@ let offlineRules=cleanRules();
 const ruleFields=[['turnLimit','Turn limit',[30,50,100]],['health','Starting health',[50,75,100,150,200]],['stamina','Stamina',[true,false]],['fractures','Fractures',[true,false]],['fatalRingOuts','Fatal Ring Outs',[true,false]],['techThrows','Tech Throws',[false,true]],['damage','Damage',[.5,1,1.5,2]],['attackForce','Attack force',[.5,1,1.5,2]],['knockbackForce','Knockback force',[.5,1,1.5,2]],['head','Head size',['normal','big','small']],['arms','Arms',['normal','one','none']],['glass','Glass bones',[false,true]],['fighterSize','Fighter size',['normal','big','tiny']],['wetFloor','Wet Floor',[false,true]],['smashed','Smashed Bros',[false,true]],['gravity','Gravity',['normal','low','high']],['projectiles','Projectiles',['off','some','many','tons']],['rubberBones','Rubber Bones',[false,true]],['unstable','Unstable',[false,true]],['randomMutators','Random Mutators',[false,true]],['hotPotato','Hot Potato',[false,true]]];
 function renderRuleFields(mode,value,disabled=false){const root=$(mode+'RuleFields'),r=cleanRules(value);if(!root.children.length){for(const [k,label,vals] of ruleFields){if(k==='turnLimit'||k==='head'){const h=document.createElement('h3');h.textContent=k==='head'?'Mutators':'Custom rules';root.append(h);}const l=document.createElement('label'),name=document.createElement('span'),el=document.createElement('select');name.textContent=label;el.dataset.rule=k;el.setAttribute('aria-label',label);for(const v of vals){const opt=document.createElement('option');opt.value=String(v);opt.textContent=(k==='gravity'?{normal:'Normal',low:'Low Gravity',high:'High Gravity'}[v]:k==='projectiles'?{off:'Off',some:'Some',many:'Many',tons:'Tons'}[v]:null)||(k==='fighterSize'?{normal:'Normal',big:'Big Fighters (135%)',tiny:'Tiny Fighters (50%)'}[v]:null)||({normal:'Normal',big:'Big Head',small:'Small Head',one:'One Arm',none:'No Arms',true:'On',false:'Off'})[v]||String(v)+(['damage','attackForce','knockbackForce'].includes(k)?'x':'');el.append(opt);}l.append(name,el);root.append(l);el.onchange=()=>{const next=cleanRules(mode==='offline'?offlineRules:net.room?.config?.rules);next[k]=vals.find(v=>String(v)===el.value);if(mode==='offline'){offlineRules=cleanRules(next);renderRuleFields(mode,offlineRules);}else if(net.active&&net.slot===0&&net.room?.status==='waiting'){net.ref.child('config/rules').set(cleanRules(next)).catch(netError);}};}const note=document.createElement('p');note.dataset.ruleNote='';root.append(note);const reset=document.createElement('button');reset.textContent='Restore default rules';reset.type='button';reset.onclick=()=>{if(mode==='offline'){offlineRules=cleanRules();renderRuleFields(mode,offlineRules);}else if(net.active&&net.slot===0&&net.room?.status==='waiting')net.ref.child('config/rules').set(cleanRules()).catch(netError);};root.append(reset);}const arena=mode==='offline'?$('arena').value:(net.room?.config?.arena||$('onlineArena').value);for(const el of root.querySelectorAll('select')){el.value=String(r[el.dataset.rule]);el.disabled=disabled||(el.dataset.rule==='glass'&&!r.fractures)||(el.dataset.rule==='fatalRingOuts'&&!fatalArena(arena));}const warning=smashedWarning(arena,r);root.querySelector('button').disabled=disabled;root.querySelector('[data-rule-note]').textContent=(mode==='offline'&&$('foe').value==='human'?'Local multiplayer: no profile statistics are recorded.':mutated(r)?'Mutators active: no wins/losses saved. KOs still count.':'Wins, losses and KOs count normally.')+(!r.fractures&&r.glass?' Glass Bones has no effect with fractures off.':'')+(r.smashed?' Smashed Bros: damage fills a vulnerability meter from 0–100%; impact and knockback rise from 2× to 3×.':'')+(r.techThrows?' Tech Throws enabled: immediate grab-and-throw, 8-turn cooldown.':' Tech Throws off: grab first, throw on a later turn.')+(r.gravity!=='normal'||arena==='moon'?' Effective gravity: '+Math.round(Sim.arenaGravity({arena,rules:r})/9.8*100)+'% of standard.':'')+(r.projectiles!=='off'?' Extra usable weapons spawn at the start of each round.':'')+(warning?' '+warning:'');}
 renderRuleFields('offline',offlineRules);
-for(const id of ['onlineDraftMode','onlineDraftPoints','onlineDraftArenas','onlineDraftLegendary'])$(id).onchange=draftSettingsChanged;$('draftLeave').onclick=toTitle;
+for(const id of ['onlineDraftMode','onlineDraftPoints','onlineDraftArenas','onlineDraftLegendary','onlineForgeControl','onlineForgeLevel'])$(id).onchange=draftSettingsChanged;
+$('onlineForgeFighter').onchange=()=>{if(net.room?.status==='waiting'&&forgeMode(net.room))renderForgeLobby(net.room);};$('onlineForgeConfirm').onclick=confirmOnlineForgeFighter;$('draftLeave').onclick=toTitle;
 $('onlineArena').onchange=()=>{if(net.active&&net.slot===0&&net.room?.status==='waiting')net.ref.child('config/arena').set(validArena($('onlineArena').value)).catch(netError)};
-$('onlineStyle').onchange=()=>{if(net.active&&net.room?.status==='waiting')net.ref.child('players/'+net.slot+'/style').set(validStyle($('onlineStyle').value)).catch(netError)};
-for(let i=0;i<2;i++)$('lobbyTaunt'+i).onclick=()=>{if(!busOn())return;const o=cleanOutfit(net.room.players[net.slot].outfit),key=i?o.taunt2:o.taunt1;net.ref.child('players/'+net.slot+'/lobbyTaunt').set({key,id:roomCode()+Date.now(),at:firebase.database.ServerValue.TIMESTAMP}).catch(netError)};
+$('onlineStyle').onchange=()=>{if(net.active&&net.room?.status==='waiting'&&!forgeMode(net.room))net.ref.child('players/'+net.slot+'/style').set(validStyle($('onlineStyle').value)).catch(netError)};
+for(let i=0;i<2;i++)$('lobbyTaunt'+i).onclick=()=>{if(!busOn())return;const o=cleanOutfit((forgeMode(net.room)?forgeRoomFighter(net.room.players[net.slot])?.outfit:null)||net.room.players[net.slot].outfit),key=i?o.taunt2:o.taunt1;net.ref.child('players/'+net.slot+'/lobbyTaunt').set({key,id:roomCode()+Date.now(),at:firebase.database.ServerValue.TIMESTAMP}).catch(netError)};
 
 for(const b of document.querySelectorAll('#cards button[data-arena],#bonusCards button[data-arena]'))b.onclick=()=>{$('arena').value=b.dataset.arena;pickCards()};
 for(const b of $('lvrows').querySelectorAll('button'))b.onclick=()=>{$('lv'+b.parentNode.dataset.side).value=b.dataset.lv;pickCards()};
