@@ -221,6 +221,112 @@ body:has(#forge:not([hidden])) #stage{position:fixed;inset:0;width:100%;height:1
 #forge button.forgeTraitInfo:hover{border-color:#d9ac59;color:#f4d38c}
 @media(max-width:390px){#forge .forgeEditorNav{grid-template-columns:repeat(3,minmax(0,1fr))}#forge .forgeTraitTools{grid-template-columns:1fr 1fr}#forgeTraitSearch{grid-column:1/-1}}
 
+/* Multiplayer: a shared frame, with the three locations' own materials. */
+#online{--mp-accent:#edbb64;--mp-ink:#f5f6f7;--mp-muted:#a9b6c7;--mp-surface:#121d2beF;--mp-field:#202f40;--mp-border:#43566a;--mp-back:#0a111b;--mp-edge:#cfa24c;--mp-red:#ff9b8d;--mp-blue:#9cc8ff}
+#online.mp-casino{--mp-accent:#ffe2a2;--mp-muted:#d5bca8;--mp-surface:#351923f5;--mp-field:#21463d;--mp-border:#986d47;--mp-back:#1b1020;--mp-edge:#e1b66a}
+#online.mp-locker{--mp-accent:#c8e8e7;--mp-muted:#b8c6c9;--mp-surface:#243239f5;--mp-field:#35464f;--mp-border:#71848d;--mp-back:#111b22;--mp-edge:#8ec3c9}
+#online.mp-entry{--mp-surface:#121d2bf5}
+body.busLobby #online{background:linear-gradient(0deg,#080d17d9,transparent 30%,transparent 80%,#080d1759);align-items:center;justify-content:center;padding:18px 12px;overflow:hidden}
+body.alleyHub #online>#mpControl,body.busLobby #online>#mpControl{position:relative;width:min(370px,34vw);max-width:none;min-width:0;margin:0;box-sizing:border-box;padding:14px;gap:8px;border:1px solid var(--mp-border);border-top:3px solid var(--mp-edge);background:var(--mp-surface);box-shadow:0 20px 65px #0009,0 0 0 4px #0002;color:var(--mp-ink);max-height:calc(100dvh - 36px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--mp-border) transparent;text-align:left}
+body.alleyHub:not(.busLobby) #online>#mpControl{width:min(440px,100%);margin:auto 0}
+#online .mp-header{display:grid;gap:4px;border-bottom:1px solid var(--mp-border);padding-bottom:9px}
+body.alleyHub #online h1,body.busLobby #online h1{font-size:clamp(25px,2.5vw,38px);line-height:1.02;color:var(--mp-accent);letter-spacing:.01em;margin:0;text-transform:uppercase}
+#online p{color:var(--mp-muted);font-size:12px;line-height:1.4}
+#online #onlineStatus{font-size:11px;border-left:2px solid var(--mp-accent);padding:4px 6px}
+#online #roomPanel{display:grid;gap:8px;min-width:0;width:100%}
+#online #roomPanel[hidden],#online #mpCorners[hidden],#online #hostSettings[hidden],#online #lobbyPlayers[hidden]{display:none!important}
+#online .room-code-wrap{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1px 8px;background:var(--mp-back);border:1px solid var(--mp-border);padding:7px 9px;text-align:left}
+#online .room-code-wrap small{grid-column:1;letter-spacing:.10em;font-size:10px;color:var(--mp-muted)}
+#online .room-code-wrap strong{grid-column:1;font-size:25px;color:var(--mp-accent)}
+#online .room-code-wrap button{grid-column:2;grid-row:1/3}
+#online .online-settings{grid-template-columns:1fr;gap:7px}
+#online .online-settings label{font-size:12px;gap:3px;color:var(--mp-muted)}
+#online .online-settings select,#online input,#online select{font-size:13px;min-height:34px;border:1px solid var(--mp-border);background:var(--mp-field);color:var(--mp-ink);border-radius:3px;padding:6px 8px}
+#online .online-settings label.forgeCheck{display:flex;align-items:center;gap:6px}
+#online .online-settings input[type=checkbox]{width:16px;min-height:16px;accent-color:var(--mp-accent)}
+#online button,#online .stack button{font:700 13px var(--body);min-height:34px;padding:5px 9px;text-align:center;border:1px solid var(--mp-border);background:var(--mp-field);color:var(--mp-ink);border-radius:3px}
+#online button.primary{background:linear-gradient(135deg,var(--mp-accent),var(--mp-edge));border-color:var(--mp-accent);color:#11181f;font-size:16px;font-weight:900;text-transform:uppercase;min-height:44px}
+#online button:not(:disabled):hover{filter:brightness(1.14)}
+#online button:disabled{opacity:.55;cursor:default}
+#online #newRoomCode{font-size:11px;min-height:26px;justify-self:end}
+#online #leaveOnline{width:100%;min-height:33px;background:transparent;border-color:var(--mp-border)}
+#online .online-note{font-size:10px}
+body.busLobby #online .online-note{display:none}
+#online #lobbyArenaName{font-size:11px;text-align:left;color:var(--mp-accent)}
+#online .mp-taunt-label{font-size:11px;color:var(--mp-muted);font-weight:700}
+#online #lobbyTaunts{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#online #lobbyTaunts button{min-height:30px;font-size:11px}
+#online #onlineDraftFields,#online #onlineForgeFields{display:grid;gap:6px;padding:8px;border:1px solid var(--mp-border);background:var(--mp-back)}
+#online #onlineForgeRoster{background:var(--mp-back);border:1px solid var(--mp-border);padding:8px;gap:6px}
+#online #onlineForgePlayers{display:grid;gap:4px}
+#online #onlineForgePlayers>div{background:var(--mp-field);padding:5px}
+#online #onlineForgePlayers small,#online #onlineForgeRoster small{font-size:10px}
+#online #onlineEntry{display:grid;gap:8px}
+#online #onlineEntry[hidden]{display:none}
+#online #onlineEntry .online-join{grid-template-columns:1fr auto}
+#online #onlineEntry #roomCode{letter-spacing:.12em;text-transform:uppercase}
+#online #onlineRulesBox{background:var(--mp-back);border-color:var(--mp-border);padding:5px 8px}
+#online #onlineRulesBox summary{font-size:12px;color:var(--mp-accent)}
+#online .rulebox select{background:var(--mp-field);color:var(--mp-ink)}
+#online #mpCorners{position:absolute;inset:0;pointer-events:none;z-index:-1;background:none;margin:0;padding:0;border:0;width:100%;max-width:none;max-height:none;overflow:visible}
+#online .mp-corner{position:absolute;bottom:4.5%;width:clamp(150px,23vw,330px);box-sizing:border-box;padding:14px 16px;display:grid;gap:4px;background:linear-gradient(120deg,#0c1723ed,var(--mp-surface));border:1px solid var(--mp-border);border-top:3px solid var(--corner);box-shadow:0 12px 36px #0007;text-align:left;min-width:0;overflow:hidden}
+#online .mp-side0{left:7%;--corner:var(--mp-red)}
+#online .mp-side1{right:7%;--corner:var(--mp-blue);text-align:right}
+#online .mp-role{font-size:11px;font-weight:800;color:var(--corner);text-transform:uppercase;letter-spacing:.10em;overflow-wrap:anywhere}
+#online .mp-corner h2{font:italic 900 clamp(22px,3vw,39px)/1 var(--head);margin:2px 0;text-transform:uppercase;color:white;overflow-wrap:anywhere}
+#online .mp-style{font-weight:700;color:var(--mp-accent);font-size:14px}
+#online .mp-corner small{font-size:11px;color:var(--mp-muted);overflow-wrap:anywhere}
+#online .mp-corner .mp-medal{color:#f4d18d}
+#online .mp-presence{font-size:11px;font-weight:700;color:var(--mp-muted);margin-top:4px}
+#online .mp-presence:before{content:'';display:inline-block;width:7px;height:7px;margin:0 5px 1px 0;border-radius:50%;background:#a4a7ad}
+#online .mp-presence.ready:before{background:#73e1a9;box-shadow:0 0 7px #73e1a97a}
+#online .mp-presence.pending:before{background:#edc26b}
+#online .mp-presence.offline:before{background:#ed8b83}
+#mpVersus[hidden]{display:none!important}
+.mp-versus{position:fixed;inset:0;z-index:9;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#fff;--v-accent:#efc476;background:linear-gradient(180deg,#0b111ac9,transparent 42%,#0b111aca);animation:mp-vs-fade 1.7s both}
+.mp-versus.casino{--v-accent:#ffe1a2;background:linear-gradient(180deg,#3b1225dd,transparent 42%,#351723dd)}
+.mp-versus.locker{--v-accent:#c3e6e9;background:linear-gradient(180deg,#1c323bdd,transparent 42%,#182d36dd)}
+.mp-vs-meta{display:grid;gap:4px;position:absolute;top:12%;text-align:center;text-shadow:0 2px 8px #000}
+.mp-vs-meta span{font:800 13px var(--body);color:var(--v-accent);letter-spacing:.16em}
+.mp-vs-meta strong{font:italic 900 clamp(27px,5vw,55px)/1 var(--head);text-transform:uppercase}
+.mp-vs-grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;width:min(1080px,94vw);gap:12px}
+.mp-vs-corner{padding:18px 22px;display:grid;gap:4px;min-height:115px;align-content:center;border-top:3px solid #f19a8b;background:linear-gradient(110deg,#4d2025f5,#151c2de0);box-shadow:0 12px 28px #0006;animation:mp-vs-left .28s ease-out both}
+.mp-vs-corner.second{text-align:right;border-color:#8fbffc;background:linear-gradient(250deg,#203c60f5,#151c2de0);animation:mp-vs-right .28s ease-out both}
+.mp-vs-corner strong{font:italic 900 clamp(24px,4vw,54px)/1 var(--head);text-transform:uppercase;overflow-wrap:anywhere}
+.mp-vs-corner small{color:#d5deeb;font-size:11px;letter-spacing:.08em}
+.mp-vs-corner span{color:var(--v-accent);font-size:16px;font-weight:700}
+.mp-vs-mark{font:italic 900 clamp(35px,7vw,86px)/1 var(--head);color:var(--v-accent);text-shadow:0 4px 18px #000}
+.mp-vs-line{position:absolute;bottom:18%;width:min(440px,60vw);height:3px;background:var(--v-accent);transform-origin:left;animation:mp-vs-timer 1.7s linear both}
+@keyframes mp-vs-left{from{opacity:0;transform:translateX(-65px)}to{opacity:1;transform:none}}
+@keyframes mp-vs-right{from{opacity:0;transform:translateX(65px)}to{opacity:1;transform:none}}
+@keyframes mp-vs-fade{0%{opacity:0}12%,80%{opacity:1}100%{opacity:0}}
+@keyframes mp-vs-timer{to{transform:scaleX(0)}}
+#results.mp-result #band{border-top:2px solid #eac170;background:linear-gradient(90deg,#251f26e8,#111e30ed)}
+#results.mp-draft-result #band{border-color:#e7be79;background:linear-gradient(90deg,#532030e8,#154839ed)}
+#results.mp-forge-result #band{border-color:#a6d7df;background:linear-gradient(90deg,#30414ce8,#122837ed)}
+@media(max-width:850px),(max-aspect-ratio:6/5){
+ body.busLobby #online{padding:0 10px 10px;justify-content:flex-end;background:linear-gradient(0deg,#080d17ec,transparent 82%);align-items:center}
+ body.busLobby #online>#mpControl{width:min(580px,100%);max-height:57dvh;min-height:0;padding:10px;gap:6px}
+ #online #mpCorners{display:block}
+ #online .mp-corner{top:8px;bottom:auto;width:46%;padding:6px 9px;gap:2px;box-shadow:none}
+ #online .mp-side0{left:2%}#online .mp-side1{right:2%}
+ #online .mp-corner h2{font-size:clamp(15px,4vw,23px);margin:0}
+ #online .mp-role{font-size:9px;letter-spacing:.04em}
+ #online .mp-style,#online .mp-presence{font-size:10px;margin:0}
+ #online .mp-corner small{display:none}
+ body.busLobby #online h1,body.alleyHub #online h1{font-size:25px}
+ #online #onlineIntro{font-size:11px}
+ #online .mp-header{padding-bottom:5px}
+ #online .room-code-wrap strong{font-size:20px}
+ #online .online-settings,#online #roomPanel{gap:6px}
+ .mp-vs-grid{gap:5px;width:95vw}
+ .mp-vs-corner{padding:9px;min-height:95px}
+ .mp-vs-corner strong{font-size:clamp(18px,5vw,32px)}
+ .mp-vs-corner span{font-size:12px}
+ .mp-vs-corner small{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.mp-vs-corner,.mp-vs-line{animation:none}.mp-versus{animation:none}}
+
 </style></head><body>
 <title>Turnfight Dojo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -654,7 +760,7 @@ h1,h2,h3{margin:0}
  </section>
 </div>
 
-<div id="busLabels" hidden><span></span><span></span></div><section class="screen" id="title" aria-label="Main menu">
+<div id="mpVersus" class="mp-versus" hidden aria-hidden="true"><div class="mp-vs-meta"><span id="mpVsMode"></span><strong id="mpVsArena"></strong></div><div class="mp-vs-grid"><div class="mp-vs-corner first"><small>AKA · RED CORNER</small><strong id="mpVsName0"></strong><span id="mpVsStyle0"></span><small id="mpVsDetail0"></small></div><div class="mp-vs-mark">VS</div><div class="mp-vs-corner second"><small>AO · BLUE CORNER</small><strong id="mpVsName1"></strong><span id="mpVsStyle1"></span><small id="mpVsDetail1"></small></div></div><div class="mp-vs-line"></div></div><div id="busLabels" hidden><span></span><span></span></div><section class="screen" id="title" aria-label="Main menu">
  <div><h1>Turnfight <span>Dojo</span></h1><p>Plan your move. Watch it land.</p></div>
  <nav class="stack">
   <button class="arc" data-foe="cpu">Vs computer</button>
@@ -778,9 +884,9 @@ h1,h2,h3{margin:0}
 <label>Hands <select id="wardHands"><option value="none">None</option><option value="wraps">Wraps</option><option value="gloves">Gloves</option><option value="fingerless">Fingerless gloves</option><option value="sweatbands">Sweatbands</option><option value="elbowpads">Elbow Pads</option></select></label>
 <label>Footwear <select id="wardShoes"><option value="none">No shoes</option><option value="trainers">Trainers</option><option value="boots">Boots</option><option value="sandals">Sandals</option></select></label>
 <label>Medal <select id="wardMedal"><option value="none">None</option></select></label><small id="wardMedalInfo">Earn medals in tournaments to wear them.</small><div class="wardColors" id="wardColors"></div><label>Taunt 1 <select id="wardTaunt1"></select></label><label>Taunt 2 <select id="wardTaunt2"></select></label><small>Taunts use a full turn while standing.</small><div class="wardActions"><button id="wardRandom">Randomise</button><button id="wardTurn">Rotate preview</button></div><label>Local player 2 <select id="wardP2"><option value="default">Default</option><option value="0">Outfit 1</option><option value="1">Outfit 2</option><option value="2">Outfit 3</option><option value="3">Outfit 4</option></select></label><label>Outfit slot <select id="wardSlot"><option value="0">Outfit 1</option><option value="1">Outfit 2</option><option value="2">Outfit 3</option><option value="3">Outfit 4</option></select></label><div class="wardActions"><button id="wardStore">Save slot</button><button id="wardLoad">Load slot</button></div><small id="wardStatus" aria-live="polite"></small><button id="wardReset">Reset to default</button><button class="arc" id="wardBack">Back</button></div></section>
-<section class="screen" id="online" hidden aria-label="Online multiplayer"><div class="stack center">
- <h1 id="onlineHeading">Online <span class="gold">multiplayer</span></h1>
- <p id="onlineIntro">Play Turnfight Dojo with someone on another device.</p><div id="onlineEntry" style="width:100%">
+<section class="screen" id="online" hidden aria-label="Online multiplayer"><div class="stack center" id="mpControl">
+ <header class="mp-header"><h1 id="onlineHeading">Online <span class="gold">multiplayer</span></h1>
+ <p id="onlineIntro">Play Turnfight Dojo with someone on another device.</p></header><div id="onlineEntry" style="width:100%">
  <label class="online-label" for="onlineName">Your display name</label>
  <input id="onlineName" maxlength="18" value="Player" autocomplete="nickname">
  <div class="online-grid">
@@ -792,17 +898,17 @@ h1,h2,h3{margin:0}
  <p id="onlineStatus" role="status">Choose Create room or enter a room code.</p>
  <div id="roomPanel" hidden>
   <div class="room-code-wrap"><small>ROOM CODE</small><strong id="roomCodeDisplay">------</strong><button id="copyRoomCode">Copy code</button></div>
-  <button class="arc" id="newRoomCode" hidden>Generate new lobby code</button>
+  <button class="arc" id="newRoomCode" hidden>New code</button>
   
   <div class="online-settings" id="hostSettings">
    <label>Match format <select id="onlineDraftMode"><option value="standard">Standard fight</option><option value="draft">Draft Mode</option><option value="forge">Fighter Forge</option></select></label><div id="onlineDraftFields" hidden><label>Points to win <select id="onlineDraftPoints"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>7</option><option>10</option></select></label><label>Arenas <select id="onlineDraftArenas"><option value="rotate">Change each round</option><option value="fixed">Fixed arena</option></select></label><label>Legendary items <select id="onlineDraftLegendary"><option value="off">Disabled</option><option value="on">Enabled</option></select></label></div><div id="onlineForgeFields" hidden><label>Control <select id="onlineForgeControl"><option value="ai">AI vs AI</option><option value="manual">Player vs player</option></select></label><label id="onlineForgeLevelLabel">AI difficulty <select id="onlineForgeLevel"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option><option value="expert">Expert</option></select></label><label class="forgeCheck"><input id="onlineForgeUnrestricted" type="checkbox"> Allow unrestricted fighters (unranked)</label></div><label id="lobbyArenaLabel">Arena <select id="onlineArena"><optgroup label="Main arenas"><option value="dojo">Dojo</option><option value="ring">Ring</option><option value="roof">Rooftop</option><option value="alley">Alley</option><option value="subway">Subway</option><option value="warehouse">Warehouse</option><option value="bar">Bar</option><option value="carpark">Car Park</option><option value="docks">The Docks</option><option value="showdown">Showdown</option><option value="foundry">Foundry</option></optgroup><optgroup label="★ Bonus arenas"><option value="inferno">Inferno Cage</option><option value="busstop">Bus Stop</option><option value="baseplate">Baseplate</option><option value="moon">The Moon</option><option value="backrooms">The Backrooms</option><option value="paddedcell">Padded Cell</option><option value="ruins">Ruins</option><option value="volcano">Volcano</option></optgroup></select></label>
-   <label id="lobbyStyleLabel">Your fighting style <select id="onlineStyle"><option value="kick">Kickboxing</option><option value="box">Boxing</option><option value="wres">Wrestling</option><option value="tkd">Taekwondo</option><option value="brawl">Brawler</option></select></label><div id="lobbyPlayers"></div><div id="onlineForgeRoster" hidden><label>Saved fighter <select id="onlineForgeFighter"></select></label><p id="onlineForgeSummary"></p><button class="arc" id="onlineForgeConfirm">Confirm fighter</button><div id="onlineForgePlayers"></div><p id="onlineForgeStatus" role="status"></p><small>Use Fighter Forge on the main menu to create or edit fighters. Forge fights use standard rules and do not count toward regular online records.</small></div><p id="lobbyArenaName" hidden></p><div id="lobbyTaunts"><button id="lobbyTaunt0"></button><button id="lobbyTaunt1"></button></div>
+   <label id="lobbyStyleLabel">Your fighting style <select id="onlineStyle"><option value="kick">Kickboxing</option><option value="box">Boxing</option><option value="wres">Wrestling</option><option value="tkd">Taekwondo</option><option value="brawl">Brawler</option></select></label><div id="lobbyPlayers"></div><div id="onlineForgeRoster" hidden><label>Saved fighter <select id="onlineForgeFighter"></select></label><p id="onlineForgeSummary"></p><button class="arc" id="onlineForgeConfirm">Confirm fighter</button><div id="onlineForgePlayers"></div><p id="onlineForgeStatus" role="status"></p><small>Use Fighter Forge on the main menu to create or edit fighters. Forge fights use standard rules and do not count toward regular online records.</small></div><p id="lobbyArenaName" hidden></p><div class="mp-taunt-label">Taunts</div><div id="lobbyTaunts"><button id="lobbyTaunt0"></button><button id="lobbyTaunt1"></button></div>
   </div>
   <details id="onlineRulesBox" class="rulebox" hidden><summary>Custom rules &amp; Mutators</summary><div id="onlineRuleFields"></div></details><button class="arc primary" id="startOnline" hidden>Start fight</button>
  </div>
  <button id="leaveOnline">Back to title</button>
  <p class="online-note">Both players need an internet connection. Room codes are private; only share yours with the person you want to play.</p>
-</div></section>
+</div><div id="mpCorners" hidden><article class="mp-corner mp-side0"><div class="mp-role" id="mpRole0"></div><h2 id="mpName0"></h2><div class="mp-style" id="mpStyle0"></div><small id="mpDetail0" hidden></small><small class="mp-medal" id="mpMedal0" hidden></small><div id="mpReady0" class="mp-presence"></div></article><article class="mp-corner mp-side1"><div class="mp-role" id="mpRole1"></div><h2 id="mpName1"></h2><div class="mp-style" id="mpStyle1"></div><small id="mpDetail1" hidden></small><small class="mp-medal" id="mpMedal1" hidden></small><div id="mpReady1" class="mp-presence"></div></article></div></section>
 <section class="screen" id="draft" hidden aria-label="Draft Mode"><div class="draftPanel"><div class="draftKicker">MULTIPLAYER · DRAFT MODE</div><h1 id="draftRound">ITEM DRAFT</h1><p id="draftScore"></p><p id="draftArenaLabel"></p><h2 id="draftPrompt"></h2><div id="draftChoices"></div><div id="draftArenaChoice" hidden><label>Choose next arena <select id="draftArenaSelect"><option value="dojo">Dojo</option><option value="ring">Boxing Ring</option><option value="roof">Rooftop</option><option value="alley">Alleyway</option><option value="subway">Subway</option><option value="warehouse">Warehouse</option><option value="bar">Bar</option><option value="carpark">Car Park</option><option value="docks">The Docks</option><option value="showdown">Showdown</option><option value="foundry">Foundry</option><option value="inferno">Inferno Cage</option><option value="busstop">Bus Stop</option><option value="baseplate">Baseplate</option><option value="moon">The Moon</option><option value="backrooms">The Backrooms</option><option value="paddedcell">Padded Cell</option><option value="ruins">Ruins</option><option value="volcano">Volcano</option></select></label><button class="arc primary" id="draftPickConfirm">Confirm arena &amp; item</button></div><p id="draftStatus" role="status"></p><h3>Series loadouts</h3><div id="draftInventory"></div><button id="draftLeave">Leave series</button></div></section><section class="screen" id="select" hidden aria-label="Choose your arena"><div>
  <div class="headrow"><h1>Choose your <span class="gold">arena</span></h1><span id="modename"></span></div>
  <div id="cards">
@@ -4349,7 +4455,7 @@ function draftInfo(room){
  $('onlineDraftPoints').value=String(d.points);$('onlineDraftArenas').value=d.rotate?'rotate':'fixed';$('onlineDraftLegendary').value=d.legendary?'on':'off';
  $('onlineForgeUnrestricted').checked=f.unrestricted;$('onlineForgeControl').value=f.control;$('onlineForgeLevel').value=f.level;$('onlineForgeLevelLabel').hidden=f.control!=='ai';
  for(const id of ['onlineDraftMode','onlineDraftPoints','onlineDraftArenas','onlineDraftLegendary','onlineForgeControl','onlineForgeLevel','onlineForgeUnrestricted','onlineArena'])$(id).disabled=net.slot!==0;
- $('lobbyStyleLabel').hidden=f.enabled;$('lobbyPlayers').hidden=f.enabled;
+ $('lobbyStyleLabel').hidden=f.enabled;$('lobbyPlayers').hidden=true;
  $('onlineForgeRoster').hidden=!lobby||!f.enabled;
  $('startOnline').textContent=f.enabled?'Start Forge fight':d.enabled?'Start draft series':'Start fight';
  if(lobby&&f.enabled)renderForgeLobby(room);
@@ -4389,6 +4495,43 @@ function draftRender(room){const g=normalizeGameSnapshot(room.match.snapshot),d=
 async function submitDraftPick(id,arena){const room=net.room,d=room?.match?.snapshot?.draft;if(draftPending||d?.stage!=='pick'||!d.offers?.[net.slot]?.includes(id)||net.room?.turns?.[room.match.round]?.[0]?.[net.slot])return;const ref=net.ref,epoch=net.epoch,round=room.match.round,slot=net.slot;const order=Sim.defaultOrders();order.draftPick=id;if(id==='choice')order.draftArena=validArena(arena);draftPending=true;draftRender(room);try{await ref.child('turns/'+round+'/0/'+slot).set(order);}catch(e){if(onlineSession(ref,epoch)){$('draftStatus').textContent='Could not save choice: '+e.message;netError(e);}}finally{draftPending=false;if(onlineSession(ref,epoch)&&net.room?.match?.snapshot?.draft?.stage==='pick')draftRender(net.room);}}
 function syncDraft(room){if(room.match.snapshot?.draft?.stage!=='pick')return false;const round=room.match.round;if(net.round!==round||screen!=='draft'){gen++;thinking=null;live=null;replayCtl=null;settle=false;acc=0;resetFx();clearBlood();clearWounds();G=normalizeGameSnapshot(room.match.snapshot);net.round=round;net.turn=null;net.finishedRound=null;net.rematchPending=null;phase='waiting';$('draftArenaChoice').hidden=true;show('draft');}draftRender(room);const picks=room.turns?.[round]?.[0]||{},d=G.draft;if(net.slot===0&&[0,1].every(i=>validDraftPick(d,i,picks[i]))&&!net.transition)advanceDraft('fight');return true;}
 async function advanceDraft(stage){if(net.slot!==0||!net.ref||net.transition)return;const ref=net.ref,epoch=net.epoch,round=net.round,seed=(Math.random()*4294967296)>>>0;net.transition='draft';try{await ref.transaction(room=>{if(!onlineSession(ref,epoch)||room?.match?.round!==round||room.status!=='playing')return;const old=normalizeGameSnapshot(room.match.snapshot),d=old.draft;if(!d)return;let game;if(stage==='fight'&&d.stage==='pick'){game=draftFightGame(room,room.turns?.[round]?.[0]||{},seed);if(!game)return;}else if(stage==='pick'&&d.stage==='fight'&&room.match.finished&&!draftFinal(old)){game=draftPickGame(room,old,seed);}else return;const next=Math.max(room.roundCounter||0,round)+1;room.roundCounter=next;room.match={...room.match,round:next,turn:0,snapshot:game,history:[],finished:false,message:''};delete room.turns;delete room.rematchRequests;return room;},undefined,false);}catch(e){if(onlineSession(ref,epoch))netError(e);}finally{if(onlineSession(ref,epoch)){net.transition=null;if(net.room?.match?.snapshot?.draft?.stage==='pick')syncDraft(net.room);else consumeOnlineOrders();}}}
+
+function mpTheme(room,lobby){$('online').className='screen mp-'+(lobby?onlineLobbyTheme(room):'entry');}
+function mpPlayerInfo(room,i){
+ const p=room?.players?.[i],forge=forgeMode(room),build=forge?forgeRoomFighter(p):null,style=validStyle(build?.style||p?.style||room?.config?.style),o=cleanOutfit(build?.outfit||p?.outfit);
+ const ready=!!p&&p.connected!==false&&(!forge||!!build&&(!build.unrestricted||onlineForgeSettings(room?.config?.forge).unrestricted));
+ const medal=o.medalTier!=='none'&&typeof TOUR_TIERS!=='undefined'&&TOUR_TIERS[o.medalTier]?TOUR_TIERS[o.medalTier].name+' medal':'';
+ const measures=build&&typeof forgeMeasurements==='function'?forgeMeasurements(build):'';
+ return {name:build?.name||p?.name||(i?'Opponent':'Host'),player:p?.name||'',style:Sim.STYLES[style].name,medal,ready,connected:!!p&&p.connected!==false,status:!p?'Waiting for player':p.connected===false?'Disconnected':forge?(ready?'Fighter confirmed':'Selecting fighter'):'Connected',details:forge?(build?measures+(measures?' · ':'')+build.traits.length+' traits':'No fighter selected'):'',build};
+}
+function mpLobbyCards(room,lobby){
+ mpTheme(room,lobby);$('mpCorners').hidden=!lobby;
+ if(!lobby)return;
+ for(let i=0;i<2;i++){
+  const p=mpPlayerInfo(room,i);
+  $('mpName'+i).textContent=p.name;$('mpRole'+i).textContent=(i?'Guest':'Host')+(net.slot===i?' · You':'')+(p.build?' · '+p.player:'');
+  $('mpStyle'+i).textContent=p.style;$('mpMedal'+i).textContent=p.medal;$('mpMedal'+i).hidden=!p.medal;
+  $('mpDetail'+i).textContent=p.details;$('mpDetail'+i).hidden=!p.details;
+  $('mpReady'+i).textContent=p.status;$('mpReady'+i).className='mp-presence'+(p.ready?' ready':p.connected?' pending':' offline');
+ }
+}
+let mpIntroUntil=0;
+function mpCloseIntro(){mpIntroUntil=0;$('mpVersus').hidden=true;}
+function mpShowIntro(room,g){
+ if(!room||!g||!g.fighters)return;
+ const overlay=$('mpVersus'),mode=g.forge?'FIGHTER FORGE':g.draft?'DRAFT MODE':'STANDARD FIGHT';
+ overlay.className='mp-versus '+(g.forge?'locker':g.draft?'casino':'bus');
+ $('mpVsMode').textContent=mode+(g.draft?' · ROUND '+g.draft.round:'');
+ $('mpVsArena').textContent=arenaLabel(g.arena);
+ for(let i=0;i<2;i++){
+  const p=mpPlayerInfo(room,i),f=g.fighters[i],name=g.forge?g.forgeBuilds?.[i]?.name||p.name:p.player||p.name;
+  $('mpVsName'+i).textContent=name;$('mpVsStyle'+i).textContent=Sim.STYLES[f.style].name;
+  $('mpVsDetail'+i).textContent=g.forge?(Math.round(f.hpMax)+' HP · '+(f.forgeTraits?.length||0)+' traits'):p.medal;
+ }
+ overlay.hidden=true;void overlay.offsetWidth;overlay.hidden=false;mpIntroUntil=Date.now()+1700;
+}
+function mpIntroActive(){return mpIntroUntil>Date.now();}
+
 function showOnlineRoom(){
  $('newRoomCode').hidden=net.slot!==0||net.room?.status!=='waiting';updateRejoin();
  $('roomPanel').hidden=false;$('roomCodeDisplay').textContent=net.code;
@@ -4400,7 +4543,7 @@ function showOnlineRoom(){
  const me=net.room?.players?.[net.slot], other=net.room?.players?.[1-net.slot];
  $('onlineRulesBox').hidden=!lobby||forgeMode(net.room);renderRuleFields('online',net.room?.config?.rules,net.slot!==0);
  $('onlineArena').value=validArena(net.room?.config?.arena);const selectedArena=$('onlineArena').value;const arenaNote=$('lobbyArenaName');arenaNote.hidden=!lobby;arenaNote.textContent=(bonusArena(selectedArena)?'★ Bonus arena · ':'Arena · ')+arenaLabel(selectedArena);arenaNote.classList.toggle('bonus',bonusArena(selectedArena)); $('onlineStyle').value=validStyle(me?.style||net.room?.config?.style);
- $('lobbyPlayers').textContent=other?`${other.name||'Opponent'} • ${Sim.STYLES[validStyle(other.style)].name}${other.connected===false?' (disconnected)':''}`:'';
+ mpLobbyCards(net.room,lobby);$('lobbyPlayers').textContent=other?`${other.name||'Opponent'} • ${Sim.STYLES[validStyle(other.style)].name}${other.connected===false?' (disconnected)':''}`:'';
  const o=cleanOutfit((forgeMode(net.room)?forgeRoomFighter(me)?.outfit:null)||me?.outfit||outfit);[o.taunt1,o.taunt2].forEach((k,i)=>{$('lobbyTaunt'+i).textContent=TAUNTS[k];$('lobbyTaunt'+i).disabled=!lobby;});
  draftInfo(net.room);document.body.classList.toggle('busLobby',busOn());
 }
@@ -4468,6 +4611,7 @@ function attachRoom(code,slot){
    onlineNames();beginPlanning(net.slot);
    if(match.finished||G.over){net.finishedRound=match.round;phase='over';message=match.message||'Match finished';refresh();}
    show(null);
+   if(fresh&&!match.finished&&!G.over&&match.turn===0&&history.length===0)mpShowIntro(net.room,G);
   }catch(e){netError(e);}finally{net.restoring=false;}
  };
  net.syncMatch=syncOnlineMatch;
@@ -4475,7 +4619,7 @@ function attachRoom(code,slot){
  // Separate child listeners can deliver previous-round turns during a transition.
  net.roomHandler=snap=>{
   if(!active())return;
-  const room=snap.val();if(!room||room.status==='closed'||room.players?.[slot]?.uid!==uid){if(phase==='replay')exitReplay(false);detachRoom();if(localStorage.getItem('tfdojoOnlineRoom')===code)localStorage.removeItem('tfdojoOnlineRoom');onlineNames();show('online');$('roomPanel').hidden=true;$('onlineEntry').hidden=false;updateRejoin();netStatus('Room closed or you have left the lobby.');return;}
+  const room=snap.val();if(!room||room.status==='closed'||room.players?.[slot]?.uid!==uid){if(phase==='replay')exitReplay(false);detachRoom();if(localStorage.getItem('tfdojoOnlineRoom')===code)localStorage.removeItem('tfdojoOnlineRoom');onlineNames();show('online');$('roomPanel').hidden=true;$('onlineEntry').hidden=false;mpLobbyCards(null,false);$('onlineHeading').textContent='Online multiplayer';$('onlineIntro').textContent='Create a room, join a friend, or rejoin a previous session.';$('leaveOnline').textContent='Back to title';updateRejoin();netStatus('Room closed or you have left the lobby.');return;}
   if(room.status==='playing'&&(!room.match||room.match.round<=net.closedThrough||room.match.round<net.round))return;
   if(room.status==='waiting'&&Number(room.roundCounter||0)<net.round)return;
   const prior=net.room?.status;net.room=room;onlineNames();
@@ -5519,7 +5663,7 @@ function thinkSlice(){
 const watching=()=>$('foe').value==='watch';
 let held=false, pace=1, wait=0;
 function watchStep(dt){
- if(!watching()||phase!=='plan'||paused()||held||G.over)return;
+ if(mpIntroActive()||!watching()||phase!=='plan'||paused()||held||G.over)return;
  wait+=dt; if(wait<(history.length?.9:1.4)/pace)return;
  wait=0;
  if(net.active){
@@ -9069,22 +9213,22 @@ function lockerLobbyScenery(){
  for(let j=0;j<4;j++){box([0,1.25+j*.16,-3.897],.64,.018,.013,metal);box([-.34,1.25+j*.16,-3.886],.052,.052,.012,j%2?red:blue);}
  for(const x of [-3.1,0,3.1]){box([x,3.92,-1.78],1.70,.12,.45,dark);box([x,3.846,-1.78],1.53,.045,.34,white,1,1);}
  // Each fighter has a contrasting rubber standing mat.
- for(const side of [-1,1]){tile(side*1.12,0,1.66,1.72,[.12,.16,.17],.015);tile(side*1.12,.80,1.66,.035,side<0?red:blue,.02);}
+ for(const side of [-1,1]){tile(side*(cv.clientWidth>850&&cv.clientWidth/cv.clientHeight>=1.2?2.72:1.12),0,1.66,1.72,[.12,.16,.17],.015);tile(side*(cv.clientWidth>850&&cv.clientWidth/cv.clientHeight>=1.2?2.72:1.12),.80,1.66,.035,side<0?red:blue,.02);}
 }
 
 const bus={game:null,keys:['',''],acc:0,seen:['',''],pending:[null,null]};
 function busRender(dt){
- const players=net.room.players,theme=onlineLobbyTheme(net.room),forge=theme==='locker',builds=[0,1].map(i=>forge?forgeRoomFighter(players[i]):null),styles=[0,1].map(i=>builds[i]?.style||validStyle(players[i]?.style)),signature=net.code+':'+JSON.stringify([theme,styles,builds]);
- if(!bus.game||bus.signature!==signature){bus.signature=signature;bus.game=Sim.newGame(theme==='bus'?'alley':'baseplate',styles);bus.game.props=[];bus.game.menuDemo=true;bus.game.practice={freeStamina:true};bus.acc=0;bus.pending=[null,null];bus.game.fighters.forEach((f,i)=>{f.x=(i?1:-1)*(theme==='bus'?.92:1.12);f.z=0;f.fx=(i?-1:1)*(theme==='bus'?.18:.12);f.fz=Math.sqrt(1-f.fx*f.fx);if(builds[i]){const build=builds[i];if(build.traits.includes('amputee'))f.arms='one';f.forgeUnrestricted=build.unrestricted;f.forgeFace=build.face;Sim.setBody(f,build.body);const height=Math.max(...f.p.map(p=>p[1]))+.18*fighterScale(f)*headScale(f),span=Math.max(...f.p.map(p=>Math.abs(p[0]-f.x)))+.20*fighterScale(f)*Math.max(f.body.armL,f.body.armR,f.body.legL,f.body.legR,f.body.torsoWidth,f.body.head);const fit=Math.min(1,2.45/Math.max(.01,height),.95/Math.max(.01,span));if(fit<1){f.bodyBaseScale*=fit;Sim.setBody(f,build.body);}}else f.p=Sim.STYLES[f.style].stand.map(l=>Sim.toWorld(f,l));});}
+ const players=net.room.players,theme=onlineLobbyTheme(net.room),forge=theme==='locker',builds=[0,1].map(i=>forge?forgeRoomFighter(players[i]):null),styles=[0,1].map(i=>builds[i]?.style||validStyle(players[i]?.style)),wide=cv.clientWidth>850&&cv.clientWidth/cv.clientHeight>=1.2,signature=net.code+':'+JSON.stringify([theme,styles,builds,wide]);
+ if(!bus.game||bus.signature!==signature){bus.signature=signature;bus.game=Sim.newGame(theme==='bus'?'alley':'baseplate',styles);bus.game.props=[];bus.game.menuDemo=true;bus.game.practice={freeStamina:true};bus.acc=0;bus.pending=[null,null];bus.game.fighters.forEach((f,i)=>{f.x=(i?1:-1)*(wide?2.72:1.12);f.z=theme==='bus'?.97:0;f.fx=(i?-1:1)*(wide?.25:.12);f.fz=Math.sqrt(1-f.fx*f.fx);if(builds[i]){const build=builds[i];if(build.traits.includes('amputee'))f.arms='one';f.forgeUnrestricted=build.unrestricted;f.forgeFace=build.face;Sim.setBody(f,build.body);const height=Math.max(...f.p.map(p=>p[1]))+.18*fighterScale(f)*headScale(f),span=Math.max(...f.p.map(p=>Math.abs(p[0]-f.x)))+.20*fighterScale(f)*Math.max(f.body.armL,f.body.armR,f.body.legL,f.body.legR,f.body.torsoWidth,f.body.head);const fit=Math.min(1,2.45/Math.max(.01,height),.95/Math.max(.01,span));if(fit<1){f.bodyBaseScale*=fit;Sim.setBody(f,build.body);}}else f.p=Sim.STYLES[f.style].stand.map(l=>Sim.toWorld(f,l));});}
  const old=G,oldH=headHurt;G=bus.game;headHurt=[0,0];
  try{
  G.fighters.forEach((f,i)=>{const p=players[i];f.outfit=cleanOutfit(builds[i]?.outfit||p?.outfit);const ev=p?.lobbyTaunt;if(ev?.id&&bus.seen[i]!==ev.id){bus.seen[i]=ev.id;if([f.outfit.taunt1,f.outfit.taunt2].includes(ev.key)&&Date.now()-(ev.at||0)<10000)bus.pending[i]=ev.key;}});
  bus.acc+=dt/Sim.DT;while(bus.acc>=1){bus.acc--;if(!G.run){const orders=G.fighters.map((f,i)=>{const o=Sim.defaultOrders();if(bus.pending[i])o.taunt=bus.pending[i];bus.pending[i]=null;return o});Sim.startTurn(G,orders);}if(!Sim.tick(G)){G.run=null;G.after=false;G.over=null;}G.events=[];}
- const mobile=cv.clientWidth<=700||cv.clientWidth/cv.clientHeight<1.05;if(theme==='bus'){const eye=mobile?[0,1.85,5.5]:[-2.5,1.9,5.5],target=mobile?[0,1.1,0]:[-1.65,1.1,0];setCamera(eye,target);}else{const width=Math.max(1,cv.clientWidth),height=Math.max(1,cv.clientHeight),asp=width/height,distance=mobile?Math.max(8.4,4.9/(2*Math.tan(.35)*asp)):6.5;setCamera([0,1.93,distance],[0,1.34,0],{x:mobile?0:Math.min(.53,350/width),y:mobile?.45:0});}stepWeather(dt,1);
+ const asp=Math.max(.2,cv.clientWidth/cv.clientHeight),distance=wide?Math.max(5.7,12.2/asp):Math.max(7.2,4.9/(2*Math.tan(.35)*asp));setCamera([0,1.91,distance+(theme==='bus'?.97:0)],[0,1.30,theme==='bus'?.97:0],{x:0,y:wide?.10:.53});stepWeather(dt,1);
  gl.clearColor(...(theme==='casino'?[.085,.032,.047]:theme==='locker'?[.17,.21,.24]:sky()),1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(true);
  if(theme==='casino')casinoLobbyScenery();else if(theme==='locker')lockerLobbyScenery();else busScenery();
  G.fighters.forEach((f,i)=>fighter(f.p,i,1,null));if(theme==='bus')drawWeather();
- const labels=$('busLabels');labels.dataset.theme=theme;labels.hidden=false;G.fighters.forEach((f,i)=>{const [x,y,d]=project(add(f.p[0],[0,.19+.15*fighterScale(f)*headScale(f),0]));const el=labels.children[i];el.textContent=String(builds[i]?.name||players[i]?.name||'Player').slice(0,24);el.style.left=x+'px';el.style.top=y+'px';el.style.display=d>0?'block':'none';});
+ const labels=$('busLabels');labels.dataset.theme=theme;labels.hidden=false;G.fighters.forEach((f,i)=>{const [x,y,d]=project(add(f.p[0],[0,.19+.15*fighterScale(f)*headScale(f),0]));const el=labels.children[i];el.textContent=String(builds[i]?.name||players[i]?.name||'Player').slice(0,24);el.style.left=x+'px';el.style.top=y+'px';el.style.display='none';});
  }finally{G=old;headHurt=oldH;}
 }
 function tourSceneRender(dt){
@@ -9163,6 +9307,7 @@ function hubRender(dt){
 }
 
 function frame(now){
+ if(mpIntroUntil&&(!mpIntroActive()||!net.active||screen||phase==='play'||phase==='over'||phase==='replay'))mpCloseIntro();
  const realDt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
  const r=phase==='replay'?replayCtl:null,dt=realDt*(r?r.speed:1);
  $('app').classList.toggle('cine',!!(fx.fracture||fx.fall||fx.fin));
@@ -9293,6 +9438,7 @@ function sound(){try{
 const paused=()=>screen!==null||!$('helpbox').hidden;
 function syncInert(){$('app').inert=paused();$('results').inert=paused()}
 function show(name){
+ if(name)mpCloseIntro();
  const previousScreen=screen;screen=name;if(name&&name!=='pause'){$('goldenBlack').style.opacity='0';fx.golden=null;}if(name!=='tournament')tourCloseBossIntro();if((name!=='tournament'&&name!=='daily')||previousScreen!==name){$('tourSceneFade').classList.remove('reveal');hub.tourSceneShown=null;hub.tourScene=null;}if(name==='daily'&&previousScreen!==name)hub.dailyFailed=false; drag=null; sticking=false;$('busLabels').hidden=true;document.body.classList.toggle('busLobby',busOn()); document.body.classList.toggle('alleyHub',hubOn());
  for(const id of ['title','select','pause','training','online','wardrobe','settings','profile','tournament','changelog','tutorialSelect','daily','draft','forge'])$(id).hidden=id!==name;
  $('app').classList.toggle('menu',name==='title'||name==='select'||name==='online'||name==='wardrobe'||name==='settings'||name==='profile'||name==='tournament'||name==='changelog'||name==='tutorialSelect'||name==='daily'||name==='draft'||name==='forge');
@@ -9317,7 +9463,7 @@ function openMatchStats(){if(phase!=='over'||screen||$('results').hidden)return;
 function showResults(){
  $('rarena').hidden=!!forgeActive||!!daily||!!tournament||net.active&&net.slot!==0;
  $('rematch').textContent=G.draft?(draftFinal(G)?'New draft series':'Next draft'):daily?'Retry for fun':tournament?.sandboxPractice?'Practice encounters':tournament?(tournament.status==='won'||tournament.status==='lost'?'Tournament results':tournament.outcome==='draw'?'Retry fight':'Next fight'):'Rematch';
- const on=phase==='over'&&!screen, wasHidden=$('results').hidden;$('dailyResultButton').hidden=!daily||!on;$('dailyResultButton').classList.toggle('primary',!!daily);$('rematch').classList.toggle('primary',!daily);
+ const on=phase==='over'&&!screen, wasHidden=$('results').hidden;$('results').classList.toggle('mp-result',!!net.active);$('results').classList.toggle('mp-draft-result',!!net.active&&!!G.draft);$('results').classList.toggle('mp-forge-result',!!net.active&&!!G.forge);$('dailyResultButton').hidden=!daily||!on;$('dailyResultButton').classList.toggle('primary',!!daily);$('rematch').classList.toggle('primary',!daily);
  if(on){
   if(fx.fin)endFinale();const winner=G.over?.winner??-1,fall=G.fighters.some(f=>f.fell),ko=G.fighters.some(f=>f.ko),ring=fall||G.events.some(e=>e.kind==='ringout'&&G.fighters[e.victim]?.hp<=0);
   $('rbig').textContent=G.over?.reason==='goldenComplete'?'VICTORY!':G.over?.reason==='farewell'?'FAREWELL!':winner<0?'DRAW':ring?'RING OUT!':ko?'K.O.':'TIME!';
@@ -9452,7 +9598,7 @@ forgeInit();$('changelogBack').onclick=()=>show('title');
 $('settingsMenu').onclick=()=>{syncSettings();show('settings')};$('settingsBack').onclick=()=>show('title');$('settingsReset').onclick=()=>{preferences={...settingsDefaults};saveSettings();syncSettings()};
 $('wardrobeMenu').onclick=()=>{wardSync();show('wardrobe')};$('wardBack').onclick=()=>{profileFlushWard().catch(profileFail);show('title')};$('wardReset').onclick=()=>{outfit=cleanOutfit(null);wardSave();wardSync()};
 $('onlineMenu').onclick=()=>{
- show('online');$('roomPanel').hidden=true;$('onlineEntry').hidden=false;
+ show('online');$('roomPanel').hidden=true;$('onlineEntry').hidden=false;mpLobbyCards(null,false);
  $('onlineHeading').textContent='Online multiplayer';$('onlineIntro').textContent='Create a room, join a friend, or rejoin a previous session.';$('leaveOnline').textContent='Back to title';
  updateRejoin();netStatus('Choose Create room, Join room or Rejoin.');
 };
