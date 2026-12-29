@@ -131,7 +131,7 @@ body:has(#forge:not([hidden])) #stage{position:fixed;inset:0;width:100%;height:1
 #forge .forgeTopActions{display:flex;gap:12px;align-items:center}#forgeStatus{font-size:11px;color:#a3bd9c;text-align:right}
 #forge .forgeWorkspace{min-height:0;flex:1;display:grid;grid-template-columns:minmax(144px,.7fr) minmax(175px,1.25fr) minmax(365px,1.75fr);gap:12px}
 #forge .forgeRosterPanel,#forge .forgeWorkPanel{border:1px solid #425268;background:linear-gradient(150deg,#1a2535fa,#101a27fa);box-shadow:0 12px 32px #0005;min-width:0;min-height:0;display:flex;flex-direction:column;gap:10px;padding:14px}
-#forge .forgeRosterHeading{display:flex;justify-content:space-between;align-items:center;gap:5px}#forge .forgeRosterHeading h2{font-size:19px}#forgeRosterCount{font-size:11px;color:#9fadc0;white-space:nowrap}
+#forge .forgeRosterHeading{display:flex;justify-content:space-between;align-items:center;gap:5px}#forge .forgeRosterHeading h2{font-size:19px}#forgeSyncInfo{font-size:11px;color:#a3bd9c;line-height:1.25}#forgeRosterCount{font-size:11px;color:#9fadc0;white-space:nowrap}
 #forgeRosterList{display:flex;flex-direction:column;gap:6px;overflow:auto;min-height:0;flex:1;scrollbar-width:thin}
 #forge .forgeRosterCard{text-align:left;min-height:58px;display:grid;grid-template-columns:4px minmax(0,1fr);align-content:center;gap:3px 9px;background:#1e2c3e;border:1px solid #3a4c62;padding:8px;flex-shrink:0}
 #forge .forgeRosterCard::before{content:"";background:#61758c;grid-row:1/3}
@@ -207,14 +207,14 @@ body:has(#forge:not([hidden])) #stage{position:fixed;inset:0;width:100%;height:1
 @media(min-width:1250px){#forge .forgeEditorNav{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:950px){#forge .forgeWorkspace{grid-template-columns:minmax(122px,.65fr) minmax(145px,1fr) minmax(320px,1.6fr);gap:8px}#forge .forgeRosterPanel,#forge .forgeWorkPanel{padding:9px}#forge .forgeStudio{gap:8px}#forge .forgeRosterHeading h2{font-size:15px}#forge .forgeRosterCount{display:none}}
 @media(max-width:740px),(max-height:480px){#forge{padding:6px}#forge .forgeStudio{gap:5px}#forge .forgeTop{padding:6px 8px}#forge h1{font-size:23px}#forgePageLabel,#forgeStatus{display:none}#forge .forgeTopActions{gap:5px}#forge .forgeTopActions button{font-size:11px;padding:6px}
-#forge .forgeWorkspace{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(98px,28vh) minmax(0,1fr);gap:5px}#forge .forgeRosterPanel{flex-direction:row;padding:5px;align-items:center;gap:5px}#forge .forgeRosterHeading,#forgeRosterList{display:none}#forge .forgeMobileSlot{display:flex;align-items:center;gap:4px;min-width:0;flex:1;font-size:0}#forge .forgeMobileSlot select{font-size:12px;padding:6px}#forge .forgeRosterPanel button{font-size:10px;white-space:nowrap;padding:5px}
+#forge .forgeWorkspace{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(98px,28vh) minmax(0,1fr);gap:5px}#forge .forgeRosterPanel{flex-direction:row;padding:5px;align-items:center;gap:5px}#forge .forgeRosterHeading,#forgeRosterList,#forgeSyncInfo{display:none}#forge .forgeMobileSlot{display:flex;align-items:center;gap:4px;min-width:0;flex:1;font-size:0}#forge .forgeMobileSlot select{font-size:12px;padding:6px}#forge .forgeRosterPanel button{font-size:10px;white-space:nowrap;padding:5px}
 #forge .forgeShowcase{gap:2px}#forge .forgePreviewHeading{position:absolute;left:4px;top:3px;text-align:left;z-index:1;max-width:40%;padding:3px;background:none}#forgePreviewName{font-size:20px}#forgePreviewStyle{font-size:10px}
 #forge .forgeViewControls{position:absolute;right:3px;bottom:3px;width:auto;padding:2px;z-index:1}#forge .forgeViewControls button{font-size:10px;padding:3px 5px;min-height:26px}
 #forge .forgeWorkPanel{padding:7px;gap:5px}#forge .forgeEditorNav{grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding-bottom:4px}#forge .forgeEditorNav button{font-size:10px;min-height:28px;padding:3px 1px}#forge .forgePage{gap:7px}#forge h2{font-size:19px}
 #forge .forgeFooter{padding-top:5px}#forge .forgeFooter .arc{min-height:34px;font-size:17px}#forge .forgeTraitPage{gap:5px}#forge .forgeTraitColumns{min-height:110px}#forge .forgeTraitDetail{min-height:54px;max-height:100px;padding:5px 7px}#forge .forgeEquipped .forgeChips{max-height:42px}
 #forge .forgeDossierMeta>div{padding:5px 7px}#forge .forgeDossierActions button{min-height:29px}#forge .forgePageTitle button{min-height:26px}
 }
-@media(max-height:480px) and (min-width:741px){#forge .forgeWorkspace{grid-template-columns:minmax(130px,.65fr) minmax(0,1fr) minmax(320px,1.7fr);grid-template-rows:minmax(0,1fr)}#forge .forgeRosterPanel{flex-direction:column;align-items:stretch}#forge .forgeMobileSlot{flex:0}#forge .forgeShowcase .forgePreviewHeading{max-width:100%;position:relative;text-align:center}#forge .forgeViewControls{position:static}#forge .forgeEditorNav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-height:480px) and (min-width:741px){#forge .forgeWorkspace{grid-template-columns:minmax(130px,.65fr) minmax(0,1fr) minmax(320px,1.7fr);grid-template-rows:minmax(0,1fr)}#forge .forgeRosterPanel{flex-direction:column;align-items:stretch}#forge .forgeMobileSlot{flex:0}#forgeSyncInfo{display:block}#forge .forgeShowcase .forgePreviewHeading{max-width:100%;position:relative;text-align:center}#forge .forgeViewControls{position:static}#forge .forgeEditorNav{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #forge .forgeTraitEntry{display:flex;gap:3px;flex-shrink:0;min-width:0;align-items:stretch}
 #forge .forgeTraitEntry .forgeTrait{flex:1;min-width:0}
 #forge button.forgeTraitInfo{padding:2px;min-height:27px;min-width:24px;flex-shrink:0;color:#c2d2e5;font-weight:800;font-size:12px;background:#1b283a;border-color:#3c4f65}
@@ -676,6 +676,7 @@ h1,h2,h3{margin:0}
   <div class="forgeWorkspace">
    <aside class="forgeRosterPanel">
     <div class="forgeRosterHeading"><h2>Your fighters</h2><small id="forgeRosterCount"></small></div>
+    <div id="forgeSyncInfo" aria-live="polite"></div>
     <label class="forgeMobileSlot">Saved fighter <select id="forgeSlot"></select></label>
     <div id="forgeRosterList" aria-label="Saved fighters"></div>
     <button id="forgeNew" class="forgeNew" type="button">+ New fighter</button>
@@ -4363,7 +4364,7 @@ function updateForgeStartButton(){
 function renderForgeLobby(room){
  const select=$('onlineForgeFighter'),me=room.players?.[net.slot];
  // Reload only upon entering a new lobby, so network callbacks cannot undo a pending selection.
- if(net.forgeLobbyEpoch!==net.epoch){net.forgeLobbyEpoch=net.epoch;forgeLoad();const previous=forgeRoomFighter(me),prior=previous?forgeRoster.findIndex(f=>JSON.stringify(forgeClean(f))===JSON.stringify(previous)):-1;select.replaceChildren(...forgeRoster.map((f,i)=>new Option(f.name+' · '+Sim.STYLES[f.style].name,String(i))));select.value=String(prior>=0?prior:forgeIndex);}
+ if(net.forgeLobbyEpoch!==net.epoch){net.forgeLobbyEpoch=net.epoch;forgeLoad();if(forgeAccount){forgeQueueChanges(forgeAccount);forgePersist(forgeAccount);forgeSchedule(forgeAccount);}const previous=forgeRoomFighter(me),prior=previous?forgeRoster.findIndex(f=>JSON.stringify(forgeClean(f))===JSON.stringify(previous)):-1;select.replaceChildren(...forgeRoster.map((f,i)=>new Option(f.name+' · '+Sim.STYLES[f.style].name,String(i))));select.value=String(prior>=0?prior:forgeIndex);}
  const candidate=forgeRoster[Number(select.value)]||forgeRoster[0];
  const confirmation=forgeRoomFighter(me);const same=!!candidate&&!!confirmation&&JSON.stringify(forgeClean(candidate))===JSON.stringify(confirmation);
  $('onlineForgeConfirm').disabled=net.forgeSelecting||!candidate||same;
@@ -5049,10 +5050,127 @@ let forgeActive=null,forgePrevious=null,forgeAngle=.32,forgeIndex=0,forgeRoster=
 const forgeStyles=['kick','box','wres','tkd','brawl'];
 const forgeGroups=[['Frame',[['height','Overall size'],['head','Head size'],['neck','Neck length'],['torso','Torso length'],['torsoWidth','Torso thickness'],['shoulders','Shoulder width'],['hips','Hip width']]],['Arms',[['upperL','Upper arm L'],['upperR','Upper arm R'],['foreL','Forearm L'],['foreR','Forearm R'],['armL','Arm thickness L'],['armR','Arm thickness R'],['handL','Hand size L'],['handR','Hand size R']]],['Legs',[['thighL','Thigh L'],['thighR','Thigh R'],['shinL','Shin L'],['shinR','Shin R'],['legL','Leg thickness L'],['legR','Leg thickness R'],['footL','Foot size L'],['footR','Foot size R']]]];
 function forgeClean(x){return {name:String(x?.name||'New fighter').slice(0,24),style:forgeStyles.includes(x?.style)?x.style:'kick',body:Sim.cleanBody(x?.body),stats:cleanForgeStats(x?.stats),traits:cleanForgeTraits(x?.traits),outfit:cleanOutfit(x?.outfit)};}
-function forgeLoad(){try{const a=JSON.parse(localStorage.getItem('tfdojoForgeRoster')||'[]');forgeRoster=Array.isArray(a)?a.slice(0,40).map(forgeClean):[];}catch(e){forgeRoster=[];}if(!forgeRoster.length)forgeRoster=[forgeClean({name:'Fighter 1',outfit})];forgeIndex=Math.min(forgeIndex,forgeRoster.length-1);}
-function forgeSave(){forgeDossierRefresh();try{localStorage.setItem('tfdojoForgeRoster',JSON.stringify(forgeRoster));$('forgeStatus').textContent='Saved on this device.';}catch(e){$('forgeStatus').textContent='Local storage unavailable. Changes are kept until you close the game.';}}
+const FORGE_SYNC_LIMIT=15,FORGE_GUEST_KEY='tfdojoForgeRoster';
+let forgeAccount=null;
+const forgeJson=x=>JSON.stringify(x);
+function forgeId(){return 'f_'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'_'+Math.random().toString(36).slice(2)+'_'+Math.random().toString(36).slice(2));}
+function forgeValidId(v){return typeof v==='string'&&/^f_[a-zA-Z0-9_-]{1,100}$/.test(v);}
+function forgeEntry(x,storage='local',id=null,createdAt=null){return {...forgeClean(x),forgeId:forgeValidId(id)?id:forgeId(),forgeCreated:Number.isFinite(createdAt)?createdAt:Date.now(),forgeStorage:storage};}
+function forgeRecord(f){return {createdAt:f.forgeCreated,fighter:forgeClean(f)};}
+function forgeRead(key,fallback){try{return JSON.parse(localStorage.getItem(key)||'null')??fallback;}catch(e){return fallback;}}
+function forgeGuestEntries(){const a=forgeRead(FORGE_GUEST_KEY,[]);return Array.isArray(a)?a.slice(0,40).map((x,i)=>forgeEntry(x,'local',x?.forgeId,x?.forgeCreated??i)):[];}
+function forgeCacheKey(uid){return 'tfdojoForgeRoster:'+uid;}
+function forgeRemoteRecords(value){const out={};for(const [id,r] of Object.entries(value||{})){if(!forgeValidId(id)||!r?.fighter)continue;const f=forgeEntry(restoreFirebaseArrays(r.fighter),'cloud',id,r.createdAt);out[id]=forgeRecord(f);}return out;}
+function forgeBase(a){a.baseline=Object.fromEntries(forgeRoster.map(f=>[f.forgeId,forgeJson(forgeRecord(f))]));}
+function forgeStatusUpdate(){
+ const a=forgeAccount,cloud=forgeRoster.filter(f=>f.forgeStorage==='cloud').length,pending=forgeRoster.filter(f=>f.forgeStorage==='pending').length,local=forgeRoster.length-cloud-pending;
+ const info=$('forgeSyncInfo');if(info)info.textContent=a?cloud+'/15 synced'+(pending?' · '+pending+' pending':'')+(local?' · '+local+' local':''):'Guest · device only';
+ $('forgeStatus').textContent=a?.localError?'Local storage unavailable.':a?.error?'Cloud sync unavailable · saved on this device.':a?(Object.keys(a.queue).length?'Saving to profile…':'Profile synced.'): 'Saved on this device.';
+}
+function forgeStorageLabel(f){return forgeAccount?(f.forgeStorage==='cloud'?'Synced':f.forgeStorage==='pending'?'Pending sync':'Device only'):'Device only';}
+function forgePersist(a){try{if(a)localStorage.setItem(forgeCacheKey(a.uid),forgeJson({entries:forgeRoster,queue:a.queue}));else localStorage.setItem(FORGE_GUEST_KEY,forgeJson(forgeRoster));if(a)a.localError=false;return true;}catch(e){if(a)a.localError=true;else $('forgeStatus').textContent='Local storage unavailable. Changes are kept until you close the game.';return false;}}
+function forgeMake(x){const a=forgeAccount,used=forgeRoster.filter(f=>f.forgeStorage!=='local').length;return forgeEntry(x,a&&used<FORGE_SYNC_LIMIT?'pending':'local');}
+function forgeLoad(){
+ if(!forgeAccount)forgeRoster=forgeGuestEntries();
+ if(!forgeRoster.length)forgeRoster=[forgeMake({name:'Fighter 1',outfit})];
+ forgeIndex=Math.max(0,Math.min(forgeIndex,forgeRoster.length-1));
+}
+function forgeQueueChanges(a){
+ const ids=new Set(forgeRoster.map(f=>f.forgeId));
+ for(const id of Object.keys(a.baseline))if(!ids.has(id)&&(a.remote[id]||a.queue[id]?.kind==='create'))a.queue[id]={kind:'delete'};
+ for(const f of forgeRoster){
+  const id=f.forgeId;if(f.forgeStorage==='local')continue;
+  const value=forgeRecord(f);if(a.baseline[id]===forgeJson(value)&&a.queue[id])continue;
+  if(f.forgeStorage==='pending'||a.queue[id]?.kind==='create')a.queue[id]={kind:'create',value};
+  else if(a.baseline[id]!==forgeJson(value))a.queue[id]={kind:'update',value};
+ }
+ forgeBase(a);
+}
+function forgeSave(){
+ forgeDossierRefresh();const a=forgeAccount;if(a)forgeQueueChanges(a);
+ if(forgePersist(a)||a)forgeStatusUpdate();
+ if(a)forgeSchedule(a);
+}
+function forgeRefreshSynced(previous,oldSelection){
+ const changed=previous!==forgeJson(forgeRoster);
+ if(oldSelection){const i=forgeRoster.findIndex(f=>f.forgeId===oldSelection);if(i>=0)forgeIndex=i;}
+ forgeIndex=Math.max(0,Math.min(forgeIndex,forgeRoster.length-1));
+ if(typeof screen!=='undefined'&&screen==='forge'){
+  if(!forgeRoster.length){forgeRoster=[forgeMake({name:'Fighter 1',outfit})];forgeSave();}
+  if(changed)forgeRefresh();else forgeOptions();
+ }
+ if(changed&&typeof net!=='undefined'&&typeof screen!=='undefined'&&screen==='online'&&net.room&&forgeMode(net.room)){net.forgeLobbyEpoch=null;renderForgeLobby(net.room);}
+ forgeStatusUpdate();
+}
+function forgeMerge(a,value,settled={}){
+ if(forgeAccount!==a)return;
+ const previous=forgeJson(forgeRoster),selected=forgeRoster[forgeIndex]?.forgeId;
+ a.remote=forgeRemoteRecords(value);
+ // Acknowledge only the captured version of each operation; newer edits stay queued.
+ for(const [id,op] of Object.entries(settled)){
+  if(forgeJson(a.queue[id])!==forgeJson(op))continue;
+  delete a.queue[id];
+  const f=forgeRoster.find(v=>v.forgeId===id);
+  if(f&&op.kind!=='delete'&&!a.remote[id])f.forgeStorage='local';
+ }
+ const old=new Map(forgeRoster.map(f=>[f.forgeId,f])),next=[];
+ for(const [id,r] of Object.entries(a.remote).sort((a,b)=>a[1].createdAt-b[1].createdAt||a[0].localeCompare(b[0]))){
+  const q=a.queue[id];if(q?.kind==='delete')continue;
+  const record=q?.value||r;next.push(forgeEntry(record.fighter,'cloud',id,record.createdAt));old.delete(id);
+ }
+ for(const f of old.values()){
+  const q=a.queue[f.forgeId];
+  if(f.forgeStorage==='local'||q?.kind==='create')next.push(f);
+  else if(q?.kind==='update'){f.forgeStorage='local';delete a.queue[f.forgeId];next.push(f);}
+ }
+ forgeRoster=next;forgeBase(a);forgePersist(a);forgeRefreshSynced(previous,selected);
+}
+function forgeAccountEnter(uid,ref,value){
+ if(forgeAccount?.uid===uid){forgeMerge(forgeAccount,value);return;}
+ const previous=forgeJson(forgeRoster),selected=forgeRoster[forgeIndex]?.forgeId;
+ const cache=forgeRead(forgeCacheKey(uid),null);
+ const a={uid,ref:ref.child('forgeRoster'),remote:{},queue:{},baseline:{},timer:null,write:null,error:false,localError:false};
+ forgeAccount=a;
+ if(cache&&Array.isArray(cache.entries)){
+  forgeRoster=cache.entries.map(f=>forgeEntry(f,['cloud','pending','local'].includes(f.forgeStorage)?f.forgeStorage:'local',f.forgeId,f.forgeCreated));
+  for(const [id,q] of Object.entries(cache.queue||{}))if(forgeValidId(id)&&['create','update','delete'].includes(q?.kind)&&(q.kind==='delete'||q.value?.fighter))a.queue[id]=q;
+  // Recover a pending creation saved before its queue was persisted.
+  for(const f of forgeRoster)if(f.forgeStorage==='pending'&&!a.queue[f.forgeId])a.queue[f.forgeId]={kind:'create',value:forgeRecord(f)};
+ }else{
+  const owner=forgeRead('tfdojoForgeLegacyOwner',null),remote=forgeRemoteRecords(value);
+  const free=Math.max(0,FORGE_SYNC_LIMIT-Object.keys(remote).length);
+  forgeRoster=!owner||owner===uid?forgeGuestEntries():[];
+  forgeRoster.forEach((f,i)=>{if(remote[f.forgeId]){f.forgeStorage='cloud';return;}if(i<free){f.forgeStorage='pending';a.queue[f.forgeId]={kind:'create',value:forgeRecord(f)};}});
+  if(forgeRoster.length&&forgePersist(a)){try{localStorage.setItem('tfdojoForgeLegacyOwner',JSON.stringify(uid));}catch(e){}}
+ }
+ forgeMerge(a,value);forgeRefreshSynced(previous,selected);forgeSchedule(a);
+}
+function forgeAccountRemote(value){const a=forgeAccount;if(a&&!a.write&&forgeJson(a.remote)!==forgeJson(forgeRemoteRecords(value)))forgeMerge(a,value);}
+function forgeAccountLeave(){const a=forgeAccount;if(a){clearTimeout(a.timer);forgePersist(a);}forgeAccount=null;forgeRoster=forgeGuestEntries();forgeIndex=0;forgeStatusUpdate();}
+function forgeSchedule(a){if(forgeAccount!==a||a.write||!Object.keys(a.queue).length)return;clearTimeout(a.timer);a.timer=setTimeout(()=>forgeFlush(a),900);}
+async function forgeFlush(a=forgeAccount){
+ if(!a||forgeAccount!==a)return;clearTimeout(a.timer);
+ if(a.write)return a.write;
+ const batch=JSON.parse(forgeJson(a.queue));if(!Object.keys(batch).length)return;
+ a.error=false;
+ a.write=(async()=>{
+  try{
+   const result=await a.ref.transaction(current=>{
+    const records=forgeRemoteRecords(current);
+    for(const [id,q] of Object.entries(batch))if(q.kind==='delete')delete records[id];
+    for(const [id,q] of Object.entries(batch))if(q.kind==='update'&&records[id])records[id]=q.value;
+    for(const [id,q] of Object.entries(batch).filter(([,q])=>q.kind==='create').sort((a,b)=>a[1].value.createdAt-b[1].value.createdAt)){if(records[id]||Object.keys(records).length<FORGE_SYNC_LIMIT)records[id]=q.value;}
+    return Object.keys(records).length?records:null;
+   },undefined,false);
+   if(!result.committed)throw new Error('Fighter sync not committed');
+   if(forgeAccount===a)forgeMerge(a,result.snapshot.val(),batch);
+  }catch(e){a.error=true;console.warn('Fighter Forge sync failed',e);}
+  finally{a.write=null;if(forgeAccount===a){forgeStatusUpdate();if(!a.error)forgeSchedule(a);}}
+ })();
+ return a.write;
+}
 const forgeCurrent=()=>forgeRoster[forgeIndex];
-function forgeOptions(){const x=$('forgeSlot'),o=$('forgeOpponent'),last=o.value;x.replaceChildren(...forgeRoster.map((f,i)=>new Option(f.name||'Unnamed fighter',String(i))));x.value=String(forgeIndex);o.replaceChildren(new Option('Standard fighter','standard'),new Option('Random body','random'),new Option('Random body & stats','randomStats'),...forgeRoster.map((f,i)=>new Option(f.name+' (saved)',String(i))));if([...o.options].some(v=>v.value===last))o.value=last;forgeRosterRefresh();}
+function forgeOptions(){const x=$('forgeSlot'),o=$('forgeOpponent'),last=o.value;x.replaceChildren(...forgeRoster.map((f,i)=>new Option((f.name||'Unnamed fighter')+' · '+forgeStorageLabel(f),String(i))));x.value=String(forgeIndex);o.replaceChildren(new Option('Standard fighter','standard'),new Option('Random body','random'),new Option('Random body & stats','randomStats'),...forgeRoster.map((f,i)=>new Option(f.name+' (saved)',String(i))));if([...o.options].some(v=>v.value===last))o.value=last;forgeRosterRefresh();}
 function forgeRefresh(){const f=forgeCurrent();if(Object.keys(f.body).some(k=>k.endsWith('L')&&f.body[k]!==f.body[k.slice(0,-1)+'R']))$('forgeMirror').checked=false;forgeOptions();$('forgeName').value=f.name;$('forgeStyle').value=f.style;for(const [key] of forgeGroups.flatMap(g=>g[1])){const el=$('forge_'+key);el.value=Math.round(f.body[key]*100);$('forge_value_'+key).textContent=el.value+'%';}forgeMirrorUI();forgeStatsRefresh();forgeTraitsRefresh();forgeWearSync();forgeDossierRefresh();hub.forgePreview=null;}
 function forgeMirrorUI(){const yes=$('forgeMirror').checked;for(const [,fields] of forgeGroups)for(const [key] of fields){const row=$('forge_'+key).parentElement;row.hidden=yes&&key.endsWith('R');row.querySelector('span').textContent=key.endsWith('L')&&yes?fields.find(v=>v[0]===key)[1].replace(/ L$/,''):fields.find(v=>v[0]===key)[1];}}
 function forgeApply(key,value){const f=forgeCurrent();f.body[key]=value;if($('forgeMirror').checked&&/[LR]$/.test(key)){const other=key.slice(0,-1)+(key.endsWith('L')?'R':'L');f.body[other]=value;$('forge_'+other).value=Math.round(value*100);$('forge_value_'+other).textContent=Math.round(value*100)+'%';}f.body=Sim.cleanBody(f.body);$('forge_value_'+key).textContent=Math.round(f.body[key]*100)+'%';hub.forgePreview=null;forgeSave();}
@@ -5060,7 +5178,7 @@ function forgeRandomBody(){const b=Sim.cleanBody(null);for(const k of Object.key
 function forgeOpen(){forgeLoad();forgeSelect(forgeIndex);forgeFilterTraits(true);forgeSetPage('dossier');forgeSave();show('forge');}
 function forgeSnapshot(){const f=forgeClean(forgeCurrent()),v=$('forgeOpponent').value,opp=v==='standard'?forgeClean({name:'Computer',style:forgeStyles[Math.random()*forgeStyles.length|0]}):['random','randomStats'].includes(v)?forgeClean({name:'Random fighter',style:forgeStyles[Math.random()*forgeStyles.length|0],body:forgeRandomBody(),stats:v==='randomStats'?forgeRandomStats():null}):forgeClean(forgeRoster[Number(v)]);return {fighters:[f,opp],arena:$('forgeArena').value,control:$('forgeControl').value,level:$('forgeLevel').value};}
 function forgeStart(retry=false){if(!retry){forgePrevious={foe:$('foe').value,arena:$('arena').value,style:$('style').value,fs:styles(),lv:[0,1].map(i=>$('lv'+i).value),names:NAME.slice(),rules:offlineRules};forgeActive=forgeSnapshot();}const c=forgeActive;if(!c)return;daily=null;tournament=null;$('foe').value=c.control;$('arena').value=c.arena;$('style').value='both';for(let i=0;i<2;i++){$('fs'+i).value=c.fighters[i].style;$('lv'+i).value=c.level;NAME[i]=c.fighters[i].name;}newFight();show(null);}
-function forgeExitFight(){if(!forgeActive)return false;forgeActive=null;const p=forgePrevious;forgePrevious=null;if(p){$('foe').value=p.foe;$('arena').value=p.arena;$('style').value=p.style;for(let i=0;i<2;i++){$('fs'+i).value=p.fs[i];$('lv'+i).value=p.lv[i];NAME[i]=p.names[i];}offlineRules=p.rules;}newFight();forgeSetPage('dossier');forgeDossierRefresh();show('forge');return true;}
+function forgeExitFight(){if(!forgeActive)return false;forgeActive=null;const p=forgePrevious;forgePrevious=null;if(p){$('foe').value=p.foe;$('arena').value=p.arena;$('style').value=p.style;for(let i=0;i<2;i++){$('fs'+i).value=p.fs[i];$('lv'+i).value=p.lv[i];NAME[i]=p.names[i];}offlineRules=p.rules;}newFight();forgeLoad();forgeSelect(forgeIndex);forgeSetPage('dossier');forgeSave();show('forge');return true;}
 function forgeSceneRender(){
  const fdata=forgeCurrent();if(!fdata)return;
  if(!hub.forgePreview){const game=Sim.newGame('ring',[fdata.style,fdata.style]);const f=game.fighters[0];f.x=0;f.z=0;f.outfit=cleanOutfit(fdata.outfit);if(fdata.traits.includes('amputee'))f.arms='one';Sim.setBody(f,fdata.body);game.fighters[1].fell=true;hub.forgePreview=game;}
@@ -5100,7 +5218,7 @@ function forgeSetBodyTab(tab){forgeBodyTab=tab;for(const b of document.querySele
 function forgeSetWearTab(tab){forgeWearTab=tab;for(const b of document.querySelectorAll('#forge [data-forge-wear]'))b.setAttribute('aria-pressed',String(b.dataset.forgeWear===tab));for(const [key,id] of Object.entries({clothes:'forgeClothes',colors:'forgeColors',extras:'forgeExtras'}))$(id).hidden=key!==tab;}
 function forgeRosterRefresh(){
  const list=$('forgeRosterList');list.replaceChildren();$('forgeRosterCount').textContent=forgeRoster.length+'/40';
- forgeRoster.forEach((f,i)=>{const b=document.createElement('button'),name=document.createElement('strong'),style=document.createElement('small');b.type='button';b.className='forgeRosterCard';b.setAttribute('aria-pressed',String(i===forgeIndex));name.textContent=f.name||'Unnamed fighter';style.textContent=(TOUR_STYLE[f.style]||f.style)+' · '+f.traits.length+' trait'+(f.traits.length===1?'':'s');b.append(name,style);b.onclick=()=>{forgeSelect(i);const next=list.children[i];if(next)next.focus({preventScroll:true});};list.append(b);});
+ forgeRoster.forEach((f,i)=>{const b=document.createElement('button'),name=document.createElement('strong'),style=document.createElement('small');b.type='button';b.className='forgeRosterCard';b.setAttribute('aria-pressed',String(i===forgeIndex));name.textContent=f.name||'Unnamed fighter';style.textContent=(TOUR_STYLE[f.style]||f.style)+' · '+f.traits.length+' trait'+(f.traits.length===1?'':'s')+' · '+forgeStorageLabel(f);b.append(name,style);b.onclick=()=>{forgeSelect(i);const next=list.children[i];if(next)next.focus({preventScroll:true});};list.append(b);});
  $('forgeNew').disabled=forgeRoster.length>=40;
  const active=list.children[forgeIndex];if(active&&list.clientHeight&&active.offsetTop+active.offsetHeight>list.scrollTop+list.clientHeight)active.scrollIntoView({block:'nearest'});
 }
@@ -5200,7 +5318,7 @@ function forgeInit(){
  forgeStatsInit();forgeTraitsInit();
  $('forgeZoomOut').onclick=()=>{forgeZoom=Math.max(.6,forgeZoom*.8);};$('forgeZoomIn').onclick=()=>{forgeZoom=Math.min(3,forgeZoom*1.25);};$('forgeFit').onclick=()=>{forgeZoom=1;};
  const host=$('forgeBodyFields');for(const [title,fields] of forgeGroups){const details=document.createElement('details');details.open=true;details.dataset.group=title;const summary=document.createElement('summary');summary.textContent=title;details.append(summary);for(const [key,label] of fields){const row=document.createElement('label');row.className='forgeField';const name=document.createElement('span');name.textContent=label;const el=document.createElement('input');el.type='range';el.id='forge_'+key;el.min=key==='height'?65:40;el.max=key==='height'?140:185;el.step='5';el.value='100';el.setAttribute('aria-label',label);const out=document.createElement('output');out.id='forge_value_'+key;out.textContent='100%';el.oninput=()=>forgeApply(key,Number(el.value)/100);row.append(name,el,out);details.append(row);}host.append(details);}
- $('forgeArena').replaceChildren(...DRAFT_ARENAS.map(a=>new Option(arenaLabel(a),a)));$('forgeMenu').onclick=forgeOpen;$('forgeBack').onclick=()=>{forgeSave();show('title');};$('forgeSlot').onchange=()=>forgeSelect(Number($('forgeSlot').value));$('forgeName').oninput=()=>{forgeCurrent().name=$('forgeName').value;forgeOptions();forgeSave();};$('forgeStyle').onchange=()=>{forgeCurrent().style=$('forgeStyle').value;hub.forgePreview=null;forgeRosterRefresh();forgeSave();};$('forgeNew').onclick=()=>{if(forgeRoster.length>=40){$('forgeStatus').textContent='Maximum 40 fighters.';return;}forgeRoster.push(forgeClean({name:'Fighter '+(forgeRoster.length+1),outfit}));forgeSelect(forgeRoster.length-1);forgeSetPage('identity');forgeSave();};$('forgeDelete').onclick=()=>{if(!confirm('Delete '+forgeCurrent().name+'?'))return;forgeRoster.splice(forgeIndex,1);if(!forgeRoster.length)forgeRoster.push(forgeClean({name:'Fighter 1',outfit}));forgeSelect(Math.min(forgeIndex,forgeRoster.length-1));forgeSetPage('dossier');forgeSave();};$('forgeReset').onclick=()=>{forgeCurrent().body=Sim.cleanBody(null);forgeRefresh();forgeSave();};$('forgeRandom').onclick=()=>{forgeCurrent().body=forgeRandomBody();forgeRefresh();forgeSave();};$('forgeMirror').onchange=()=>{if($('forgeMirror').checked){for(const k of Object.keys(forgeCurrent().body))if(k.endsWith('L'))forgeCurrent().body[k.slice(0,-1)+'R']=forgeCurrent().body[k];forgeRefresh();forgeSave();}else forgeMirrorUI();};$('forgeOutfit').onclick=()=>{forgeCurrent().outfit=resolveWardMedal(outfit);hub.forgePreview=null;forgeWearSync();forgeSave();};$('forgeRotate').onclick=()=>{forgeAngle+=Math.PI/4;};$('forgeStart').onclick=()=>forgeStart();forgeStudioInit();
+ $('forgeArena').replaceChildren(...DRAFT_ARENAS.map(a=>new Option(arenaLabel(a),a)));$('forgeMenu').onclick=forgeOpen;$('forgeBack').onclick=()=>{forgeSave();show('title');};$('forgeSlot').onchange=()=>forgeSelect(Number($('forgeSlot').value));$('forgeName').oninput=()=>{forgeCurrent().name=$('forgeName').value;forgeOptions();forgeSave();};$('forgeStyle').onchange=()=>{forgeCurrent().style=$('forgeStyle').value;hub.forgePreview=null;forgeRosterRefresh();forgeSave();};$('forgeNew').onclick=()=>{if(forgeRoster.length>=40){$('forgeStatus').textContent='Maximum 40 fighters.';return;}forgeRoster.push(forgeMake({name:'Fighter '+(forgeRoster.length+1),outfit}));forgeSelect(forgeRoster.length-1);forgeSetPage('identity');forgeSave();};$('forgeDelete').onclick=()=>{if(!confirm('Delete '+forgeCurrent().name+'?'))return;forgeRoster.splice(forgeIndex,1);if(!forgeRoster.length)forgeRoster.push(forgeMake({name:'Fighter 1',outfit}));forgeSelect(Math.min(forgeIndex,forgeRoster.length-1));forgeSetPage('dossier');forgeSave();};$('forgeReset').onclick=()=>{forgeCurrent().body=Sim.cleanBody(null);forgeRefresh();forgeSave();};$('forgeRandom').onclick=()=>{forgeCurrent().body=forgeRandomBody();forgeRefresh();forgeSave();};$('forgeMirror').onchange=()=>{if($('forgeMirror').checked){for(const k of Object.keys(forgeCurrent().body))if(k.endsWith('L'))forgeCurrent().body[k.slice(0,-1)+'R']=forgeCurrent().body[k];forgeRefresh();forgeSave();}else forgeMirrorUI();};$('forgeOutfit').onclick=()=>{forgeCurrent().outfit=resolveWardMedal(outfit);hub.forgePreview=null;forgeWearSync();forgeSave();};$('forgeRotate').onclick=()=>{forgeAngle+=Math.PI/4;};$('forgeStart').onclick=()=>forgeStart();forgeStudioInit();
 }
 
 function newFight(){profileOfflineMatch=!forgeActive&&!daily&&!tournament&&profile.uid&&$('foe').value==='cpu'?{uid:profile.uid,key:'offline_'+profileRandomId()}:null;gen++;thinking=null;wait=0;held=false;settle=false;live=null;drag=null;for(const el of document.querySelectorAll('.pop'))el.remove();cam.touched=false;cam.pitch=.2;resetFx();clearBlood();clearWounds();G=Sim.newGame($('arena').value,styles(),forgeActive?cleanRules():daily?daily.challenge.rules:tournament?tourRules(tournament.roster[tournament.index]):['cpu','human'].includes($('foe').value)?offlineRules:undefined,daily?dailyBossSeed(daily.challenge.date,'projectiles'):(Math.random()*4294967296)>>>0);G.fighters[0].outfit=resolveWardMedal(tournament?tournament.outfit:outfit);if(tournament){const o=tournament.roster[tournament.index];G.fighters[1].outfit=o.special==='mirror'?cleanOutfit(G.fighters[0].outfit):tourOutfit(o);Sim.configureSpecial(G,o.special);if(o.bossId){Sim.configureBoss(G.fighters[1],o.bossId);G.fighters[1].hp=G.fighters[1].hpMax||G.fighters[1].hp;}tourApplyHealth(G,tournament.difficulty,o);if(o.bossId==='maier')G.maierSeed=(Math.random()*0x100000000)>>>0;if(o.bossId==='kershaw')G.kershawSeed=(Math.random()*0x100000000)>>>0;if(o.bossId==='goldenliam'){if(tournament.difficulty==='testsubject')G.tourTestSubject=true;Sim.configureGolden(G,goldenPlan(G),o.outfit);}if(tournament.fightAssist)Sim.applyAssist(G,tournament.fightAssist);}if(daily){dailyConfigureEncounter(G,daily.challenge,NAME[0]);if(daily.assist)Sim.applyAssist(G,daily.assist);}if($('foe').value==='human'){try{const slot=wardP2;if(['0','1','2','3'].includes(slot))G.fighters[1].outfit=resolveWardMedal(slots[+slot]);}catch(e){}}if(forgeActive)setupForgeGame(G,forgeActive.fighters,{control:forgeActive.control==='watch'?'ai':'manual',level:forgeActive.level,computer:forgeActive.control==='cpu'});if(practice())G.practice={freeStamina:endless};history=[];orders=[null,null];message='';live=null;limb='rh';tool='strike';cam.yaw=0;beginPlanning(0)}
@@ -9152,11 +9270,11 @@ function profileWardChanged(){if(!profile.uid){try{localStorage.setItem('tfdojoO
 async function profileFlushWard(){clearTimeout(profile.wardTimer);if(profile.wardWrite){await profile.wardWrite;if(profile.wardDirty)return profileFlushWard();return;}if(!profile.uid||!profile.wardDirty||!profile.ref)return;const ref=profile.ref,ward=profileWard();profile.wardDirty=false;profile.wardWrite=ref.child('wardrobe').set(ward);try{await profile.wardWrite;}catch(e){profile.wardDirty=true;throw e;}finally{profile.wardWrite=null;}if(profile.wardDirty)return profileFlushWard();}
 function profileRender(){dailyProfileRender();if(screen==='wardrobe')wardMedalSync();if(screen==='tournament'&&!$('tourSetup').hidden)tourSelectionUI();const signed=!!profile.uid;$('profileMenu').textContent=signed?'Profile · '+profile.username:'Profile · Guest';$('profileEntry').hidden=signed;$('profileAccount').hidden=!signed;$('profileName').textContent=profile.username;for(const id of ['profileLogin','profileRegister','profileLogout','profileRetry','profileBack','profileGuest'])$(id).disabled=profile.busy;tourMedalRender('guestTourStats','guestMedals',tourGuestData());if(!signed)return;tourMedalRender('profileTourStats','profileMedals',profile.data?.tournament);const s=profileStats(profile.data?.stats);const render=(id,m)=>{const fights=m.wins+m.losses;const values=[['Fights',fights],['Wins',m.wins],['Losses',m.losses],['Win rate',fights?Math.round(100*m.wins/fights)+'%':'—'],['Knockouts',m.knockouts]];$(id).replaceChildren(...values.map(([label,value])=>{const d=document.createElement('div'),n=document.createElement('strong'),l=document.createElement('small');n.textContent=value;l.textContent=label;d.append(n,l);return d}));};render('profileComputer',s.computer);render('profileOnline',s.online);$('profileLegacy').hidden=!(s.legacy.wins+s.legacy.losses+s.legacy.knockouts);render('profileLegacyStats',s.legacy);}
 function profileInit(){if(!profile.ready)profile.ready=(async()=>{if(!window.firebase||!onlineReady())throw new Error('Firebase is unavailable. Guest play still works.');profile.app=firebase.apps.find(a=>a.name==='fighterProfiles')||firebase.initializeApp(FIREBASE_CONFIG,'fighterProfiles');profile.auth=profile.app.auth();profile.db=profile.app.database();await new Promise((resolve,reject)=>{let off=profile.auth.onAuthStateChanged(()=>{off();resolve()},reject)});})();return profile.ready;}
-async function profileLoad(user,seed){const username=profileUsername(user.email.split('@')[0]);const ref=profile.db.ref('profiles/'+user.uid);const result=await ref.transaction(current=>current===null?{version:2,username,wardrobe:seed,stats:profileStats(),createdAt:firebase.database.ServerValue.TIMESTAMP}:current.wardrobe?current:{...current,wardrobe:seed});if(!result.snapshot.exists())throw new Error('Profile could not be loaded.');const data=result.snapshot.val();profile.uid=user.uid;profile.username=username;profile.ref=ref;profile.data=data;profileApplyWard(data.wardrobe);$('onlineName').value=username;profile.listener=snap=>{if(profile.ref!==ref)return;profile.data=snap.val()||{};profileRender();};ref.on('value',profile.listener,profileFail);profileStatus('Signed in · cloud saves enabled.');profileRender();if(screen==='tournament'&&!tournament)tourMenu();profileFlushStats().catch(profileFail);}
-function profileClear(){if(profile.ref&&profile.listener)profile.ref.off('value',profile.listener);profile.uid=null;profile.username='';profile.ref=null;profile.listener=null;profile.data=null;profile.wardDirty=false;profileApplyWard(profileGuestWard());$('onlineName').value='Player';profileRender();}
+async function profileLoad(user,seed){const username=profileUsername(user.email.split('@')[0]);const ref=profile.db.ref('profiles/'+user.uid);const result=await ref.transaction(current=>current===null?{version:2,username,wardrobe:seed,stats:profileStats(),createdAt:firebase.database.ServerValue.TIMESTAMP}:current.wardrobe?current:{...current,wardrobe:seed});if(!result.snapshot.exists())throw new Error('Profile could not be loaded.');const data=result.snapshot.val();profile.uid=user.uid;profile.username=username;profile.ref=ref;profile.data=data;profileApplyWard(data.wardrobe);forgeAccountEnter(user.uid,ref,data.forgeRoster);$('onlineName').value=username;profile.listener=snap=>{if(profile.ref!==ref)return;profile.data=snap.val()||{};forgeAccountRemote(profile.data.forgeRoster);profileRender();};ref.on('value',profile.listener,profileFail);profileStatus('Signed in · cloud saves enabled.');profileRender();if(screen==='tournament'&&!tournament)tourMenu();profileFlushStats().catch(profileFail);}
+function profileClear(){forgeAccountLeave();if(profile.ref&&profile.listener)profile.ref.off('value',profile.listener);profile.uid=null;profile.username='';profile.ref=null;profile.listener=null;profile.data=null;profile.wardDirty=false;profileApplyWard(profileGuestWard());$('onlineName').value='Player';profileRender();}
 async function profileBoot(){try{await profileInit();if(profile.auth.currentUser){profile.busy=true;profileRender();await profileLoad(profile.auth.currentUser,profileGuestWard());}}catch(e){profileFail(e);}finally{profile.busy=false;profileRender();}}
 async function profileLogin(register){if(profile.busy||profile.uid)return;profile.busy=true;profileRender();try{const n=profileUsername($('profileUser').value),pw=$('profilePass').value;if(pw.length<6)throw new Error('Password must have at least 6 characters.');const seed=profileWard();profileStatus(register?'Creating account…':'Signing in…');await profileInit();const cred=register?await profile.auth.createUserWithEmailAndPassword(profileEmail(n),pw):await profile.auth.signInWithEmailAndPassword(profileEmail(n),pw);await profileLoad(cred.user,seed);$('profilePass').value='';}catch(e){if(!profile.uid&&profile.auth?.currentUser)await profile.auth.signOut().catch(()=>{});profileFail(e);}finally{profile.busy=false;profileRender();}}
-async function profileLogout(){if(profile.busy)return;profile.busy=true;profileRender();try{await profileFlushWard();await profileFlushStats();await profile.auth.signOut();profileClear();profileStatus('Signed out · guest wardrobe restored.');}catch(e){profileFail(e);}finally{profile.busy=false;profileRender();}}
+async function profileLogout(){if(profile.busy)return;profile.busy=true;profileRender();try{await profileFlushWard();await profileFlushStats();await Promise.race([forgeFlush(),new Promise(resolve=>setTimeout(resolve,1500))]);await profile.auth.signOut();profileClear();profileStatus('Signed out · guest wardrobe restored.');}catch(e){profileFail(e);}finally{profile.busy=false;profileRender();}}
 function profileQueueRead(uid){try{return JSON.parse(localStorage.getItem('tfdojoPendingStats:'+uid)||'{}')||{};}catch(e){return {};}}
 function profileQueueWrite(uid,queue){try{localStorage.setItem('tfdojoPendingStats:'+uid,JSON.stringify(queue));}catch(e){console.warn('Pending stats could not be saved locally',e);}}
 const profileMemoryQueue={};
@@ -9166,9 +9284,9 @@ function profileQueueResult(key,event){if(!profile.uid||!event)return;const uid=
 async function profileFlushStats(){if(profile.statsWrite){await profile.statsWrite;return profileFlushStats();}if(!profile.uid||!profile.ref)return;const uid=profile.uid,ref=profile.ref,queue={...profileQueueRead(uid),...profileMemoryQueue[uid]};if(!Object.keys(queue).length)return;profile.statsWrite=(async()=>{for(const [key,event] of Object.entries(queue)){const result=await ref.transaction(current=>profileAddResult(current,key,event));if(!result.committed)throw new Error('Match statistics could not be saved.');const rest={...profileQueueRead(uid),...profileMemoryQueue[uid]};delete rest[key];profileMemoryQueue[uid]=rest;profileQueueWrite(uid,rest);}})();try{await profile.statsWrite;}finally{profile.statsWrite=null;}if(Object.keys(profileMemoryQueue[uid]||{}).length)return profileFlushStats();}
 function profileRecordOffline(){const m=profileOfflineMatch;if(m&&m.uid===profile.uid&&$('foe').value==='cpu')profileQueueResult(m.key,profileResult(G,0,'computer'));}
 function profileRecordOnline(match){if(match.snapshot?.forge)return;if(!profile.uid||!match.profileMatchId||match.profileUids?.[net.slot]!==profile.uid||!match.finished)return;profileQueueResult('online_'+match.profileMatchId,profileResult(match.snapshot,net.slot,'online'));}
-$('profileMenu').onclick=()=>{show('profile');profileRender();if(profile.uid){profileFlushWard().catch(profileFail);profileFlushStats().catch(profileFail);}};
-$('profileLogin').onclick=()=>profileLogin(false);$('profileRegister').onclick=()=>profileLogin(true);$('profileLogout').onclick=profileLogout;$('profileBack').onclick=$('profileGuest').onclick=()=>{if(!profile.busy)show('title');};$('profileRetry').onclick=async()=>{try{await profileFlushWard();await profileFlushStats();profileStatus('Profile synced.');}catch(e){profileFail(e);}};
-window.addEventListener('online',()=>{profileFlushWard().catch(profileFail);profileFlushStats().catch(profileFail);});
+$('profileMenu').onclick=()=>{show('profile');profileRender();if(profile.uid){profileFlushWard().catch(profileFail);profileFlushStats().catch(profileFail);forgeFlush();}};
+$('profileLogin').onclick=()=>profileLogin(false);$('profileRegister').onclick=()=>profileLogin(true);$('profileLogout').onclick=profileLogout;$('profileBack').onclick=$('profileGuest').onclick=()=>{if(!profile.busy)show('title');};$('profileRetry').onclick=async()=>{try{await profileFlushWard();await profileFlushStats();await forgeFlush();profileStatus(forgeAccount?.error?'Fighter sync unavailable · saved locally.':'Profile synced.');}catch(e){profileFail(e);}};
+window.addEventListener('online',()=>{profileFlushWard().catch(profileFail);profileFlushStats().catch(profileFail);forgeFlush();});
 
 const settingFields={master:'setMaster',sfx:'setSfx',ambient:'setAmbient',quality:'setQuality',blood:'setBlood',shake:'setShake',flash:'setFlash',legacyReplay:'setLegacyReplay'};
 function syncSettings(){for(const [k,id] of Object.entries(settingFields)){const el=$(id);if(el.type==='checkbox')el.checked=preferences[k];else el.value=preferences[k];}}
